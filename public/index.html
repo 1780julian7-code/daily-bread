@@ -1362,6 +1362,158 @@ body.radiant .view.on>*:nth-child(2){animation-delay:.05s}body.radiant .view.on>
 @keyframes radIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){body.radiant *{animation:none!important}}
 
+
+/* =================== SANCTUARY DESIGN (inspired by devotional apps: calm, warm, guided) =================== */
+body.sanctuary[data-theme]{
+  --bg:#0c0915;--bg2:#15101f;--card:#16111f;--card2:rgba(255,255,255,.055);--line:rgba(255,255,255,.08);
+  --text:#f7f2ff;--text2:#e2dcef;--muted:#a59cba;--dock:rgba(12,9,21,.94);--sheet:#15101f;
+  --accent:#e8c27a;--accent2:#c9a0ff;--gold:#e8c27a;--gold2:#e8c27a;--rose:#e8c27a;--violet:#c9a0ff;
+  --grad:linear-gradient(135deg,#f3d48f,#d9a54e);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--scripture:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sh:0 1px 0 rgba(255,255,255,.04);--r:22px;
+}
+html:has(body.sanctuary){background:#0c0915!important}
+body.sanctuary:not(.haspic){--bg:#0c0915}
+/* quiet background: one warm glow at the top, like candlelight */
+body.sanctuary #mesh i{animation-duration:40s!important;filter:blur(90px)}
+body.sanctuary #mesh i:nth-child(1){background:#5b2a86!important;opacity:.45!important}
+body.sanctuary #mesh i:nth-child(2){background:#b5793a!important;opacity:.22!important}
+body.sanctuary #mesh i:nth-child(3),body.sanctuary #mesh i:nth-child(4){background:#241a3d!important;opacity:.5!important}
+/* cards: solid, soft, no glass */
+body.sanctuary:not(.haspic) .card,body.sanctuary .card{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 20px 40px -30px rgba(0,0,0,.9)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:var(--r)}
+body.sanctuary:not(.haspic) .stats-strip,body.sanctuary .stats-strip{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
+body.sanctuary .label{color:var(--muted);letter-spacing:.14em;font-weight:700;font-size:11px}
+body.sanctuary .label .dot{background:var(--gold);box-shadow:none}
+/* serif type, like a printed devotional */
+body.sanctuary .sec-h,body.sanctuary .plan-title,body.sanctuary .chapter h2,body.sanctuary .devo h2,body.sanctuary .hello,body.sanctuary .brand h1,body.sanctuary .course h4{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text)!important;animation:none!important}
+body.sanctuary .sec-h{font-size:23px;margin:30px 4px 12px}
+body.sanctuary .sec-h::after{content:"";display:block;width:28px;height:2px;border-radius:2px;background:var(--gold);margin-top:8px}
+body.sanctuary #v-today .greet .hello{font-size:34px!important;line-height:1.1}
+body.sanctuary .greet .date{color:var(--gold)!important;letter-spacing:.18em;font-weight:700;font-size:11px}
+body.sanctuary .tod{background:rgba(232,194,122,.12)!important;box-shadow:inset 0 0 0 1px rgba(232,194,122,.25)!important}
+/* header */
+body.sanctuary .brand .logo{background:var(--grad);box-shadow:0 6px 18px -6px rgba(232,194,122,.6)}
+body.sanctuary .brand .logo svg{stroke:#2a1a05}
+body.sanctuary .brand h1 span{color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important;margin-left:4px}
+body.sanctuary .streak{background:rgba(232,194,122,.1);border:1px solid rgba(232,194,122,.25);color:var(--gold)}
+body.sanctuary .streak .sl{color:var(--muted)}
+body.sanctuary .theme-btn{background:var(--card2);border:1px solid var(--line)}
+body.sanctuary.scrolled header.top{background:rgba(12,9,21,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+/* ---- TAB BAR: app-style bar along the bottom ---- */
+body.sanctuary:not(.nav-top) nav.tabs{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+  background:rgba(12,9,21,.94)!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;box-shadow:0 -10px 30px rgba(0,0,0,.4)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body.sanctuary nav.tabs button{position:relative;color:#8e86a6!important;background:none!important;box-shadow:none!important;font-size:11px;font-weight:600;letter-spacing:.02em;padding:7px 0 9px!important}
+body.sanctuary nav.tabs button svg{width:24px;height:24px;stroke-width:1.6}
+body.sanctuary nav.tabs button.on{color:var(--gold)!important}
+body.sanctuary nav.tabs button.on svg{fill:rgba(232,194,122,.18);transform:translateY(-1px);filter:drop-shadow(0 0 10px rgba(232,194,122,.45))!important}
+body.sanctuary nav.tabs button::after{content:"";position:absolute;bottom:1px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+body.sanctuary nav.tabs button.on::after{transform:scale(1)}
+body.sanctuary.nav-top nav.tabs{background:var(--card)!important;border:1px solid var(--line)!important}
+/* ---- inner tabs (Topics / Courses / People…, levels): underline style ---- */
+body.sanctuary .seg{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0!important;gap:4px;overflow-x:auto;scrollbar-width:none}
+body.sanctuary .seg::-webkit-scrollbar{display:none}
+body.sanctuary .seg button{background:none!important;box-shadow:none!important;border-radius:0!important;color:var(--muted)!important;padding:10px 10px 11px!important;position:relative;white-space:nowrap;font-weight:600}
+body.sanctuary .seg button.on{color:var(--text)!important}
+body.sanctuary .seg button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;border-radius:2px;background:var(--gold)}
+/* buttons, chips, inputs */
+body.sanctuary .btn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:14px}
+body.sanctuary .btn.gold,body.sanctuary .smart-go,body.sanctuary .song-play,body.sanctuary .vplay2,body.sanctuary #readBar #rbToggle,body.sanctuary .sd-bar #sdToggle,body.sanctuary .install-banner .ib-go,body.sanctuary .mchip.on{background:var(--grad)!important;color:#2a1a05!important;border:0!important;box-shadow:0 8px 20px -10px rgba(232,194,122,.7)!important;font-weight:700}
+body.sanctuary #musicFab{background:#1f1830!important;color:var(--gold)!important;border:1px solid rgba(232,194,122,.35)!important;box-shadow:0 10px 24px -8px rgba(0,0,0,.8)!important}
+body.sanctuary:not(.nav-top) #musicFab{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+body.sanctuary .chip{background:var(--card2);border:1px solid var(--line);color:var(--text2)}
+body.sanctuary .chip.on,body.sanctuary .chip:hover{background:rgba(232,194,122,.14);color:var(--gold);border-color:rgba(232,194,122,.35)}
+body.sanctuary select,body.sanctuary input[type=text],body.sanctuary textarea{background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--text)}
+body.sanctuary select option{background:#16111f}
+body.sanctuary .smart{background:var(--card)!important;border:1px solid var(--line);box-shadow:none!important;border-radius:18px}
+body.sanctuary .smart input{background:transparent!important;border:0!important}
+body.sanctuary .smart:focus-within{border-color:rgba(232,194,122,.45)}
+/* stats as a slim row */
+body.sanctuary .stats-strip{display:flex!important;gap:8px;margin:2px 0 14px}
+body.sanctuary .ss{flex:1;display:flex!important;flex-direction:row!important;align-items:center;gap:6px;padding:9px 11px!important;border-radius:14px;background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:0!important}
+body.sanctuary .ss-ic{position:static!important;font-size:15px;opacity:1}
+body.sanctuary .ss b{font-size:18px!important;color:var(--text)!important;-webkit-text-fill-color:currentColor;background:none!important}
+body.sanctuary .ss small{font-size:10.5px;color:var(--muted);line-height:1.1;text-transform:none;letter-spacing:0}
+/* verse of the day: a picture card */
+body.sanctuary .card.hero.votd{min-height:400px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px 24px 26px!important;border:0!important;overflow:hidden;
+  background:linear-gradient(180deg,rgba(10,7,20,.25),rgba(10,7,20,.55) 60%,rgba(10,7,20,.9)),var(--votdpic,linear-gradient(160deg,#3a2463,#7a3e5c 60%,#d98a4e))!important;background-size:cover!important;background-position:center bottom!important;animation:none!important;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.95)!important}
+body.sanctuary .votd .label{justify-content:center;color:rgba(255,255,255,.8)}
+body.sanctuary .votd .label .dot{background:var(--gold)}
+body.sanctuary .votd .verse{color:#fff;font-family:var(--scripture);font-size:25px;line-height:1.45;font-weight:500;text-shadow:0 2px 20px rgba(0,0,0,.6);margin:14px 0 16px}
+body.sanctuary .votd .ref{align-self:center;background:rgba(232,194,122,.16)!important;color:var(--gold)!important;border:1px solid rgba(232,194,122,.4)!important;letter-spacing:.12em;font-size:12px;backdrop-filter:blur(6px)}
+body.sanctuary .hero-quote{display:none}
+body.sanctuary .votd .hero-actions{justify-content:center;margin-top:18px}
+body.sanctuary .votd .btn.glass{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;border-radius:999px;backdrop-filter:blur(8px)}
+body.sanctuary .card.hero.votd::before,body.sanctuary .card.hero.votd::after{display:none!important}
+/* Discover: big swipeable cards */
+body.sanctuary .tiles{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px 8px!important;padding:2px 18px 6px!important;background:none!important;border:0!important;box-shadow:none!important;scrollbar-width:none;backdrop-filter:none!important}
+body.sanctuary .tiles::-webkit-scrollbar{display:none}
+body.sanctuary .tile{flex:0 0 132px;scroll-snap-align:start;min-height:168px!important;justify-content:flex-end;padding:14px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 16px 30px -18px rgba(0,0,0,.9)!important;color:#fff!important}
+body.sanctuary .tile .ti{position:absolute;top:14px;left:14px;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:34px!important;border-radius:0}
+body.sanctuary .tile b{font-family:var(--serif);font-size:18px;font-weight:600}
+body.sanctuary .tile small{color:rgba(255,255,255,.75)!important}
+body.sanctuary .t-read{background:linear-gradient(160deg,#5b3a1a,#c27a34)!important}
+body.sanctuary .t-devo{background:linear-gradient(160deg,#6b4a12,#e0a93b)!important}
+body.sanctuary .t-ask{background:linear-gradient(160deg,#2e1d5c,#7b5cd6)!important}
+body.sanctuary .t-plans{background:linear-gradient(160deg,#123d3a,#2f9e8a)!important}
+body.sanctuary .t-courses{background:linear-gradient(160deg,#16264f,#4a74c9)!important}
+body.sanctuary .t-trivia{background:linear-gradient(160deg,#4f1838,#c8487f)!important}
+body.sanctuary .t-people{background:linear-gradient(160deg,#3b1a4f,#9d5cc0)!important}
+body.sanctuary .t-places{background:linear-gradient(160deg,#173b22,#4c9e5c)!important}
+body.sanctuary .t-videos{background:linear-gradient(160deg,#4a1616,#c24a3a)!important}
+/* Courses: series cards with cover art */
+body.sanctuary .course{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px;padding:12px!important;gap:14px}
+body.sanctuary .course .ic{width:78px;height:78px;border-radius:16px;font-size:34px;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+body.sanctuary .course:nth-of-type(6n+1) .ic{background:linear-gradient(150deg,#3a2463,#8a5cd6)}
+body.sanctuary .course:nth-of-type(6n+2) .ic{background:linear-gradient(150deg,#5b3a1a,#e0a93b)}
+body.sanctuary .course:nth-of-type(6n+3) .ic{background:linear-gradient(150deg,#123d3a,#2fb39a)}
+body.sanctuary .course:nth-of-type(6n+4) .ic{background:linear-gradient(150deg,#4f1838,#d0588a)}
+body.sanctuary .course:nth-of-type(6n+5) .ic{background:linear-gradient(150deg,#16264f,#5a84d9)}
+body.sanctuary .course:nth-of-type(6n) .ic{background:linear-gradient(150deg,#4a1616,#d0603a)}
+body.sanctuary .course h4{font-size:19px}
+body.sanctuary .course:hover{border-color:rgba(232,194,122,.4)!important}
+/* lists, progress */
+body.sanctuary .fy,body.sanctuary .kv,body.sanctuary .dayrow,body.sanctuary .active-plan,body.sanctuary .evt,body.sanctuary .song,body.sanctuary .vrow,body.sanctuary .mchip,body.sanctuary .hl-note,body.sanctuary .check,body.sanctuary .reflect,body.sanctuary .pcard,body.sanctuary .vcard,body.sanctuary .opt-row,body.sanctuary .tcard,body.sanctuary .bgcard{background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--text)}
+body.sanctuary .fy-ic,body.sanctuary .avatar,body.sanctuary .music-orb{background:rgba(232,194,122,.12);color:var(--gold)}
+body.sanctuary .dayrow.next,body.sanctuary .song.now,body.sanctuary .vrow.on,body.sanctuary .tcard.on,body.sanctuary .bgcard.on,body.sanctuary .opt-row.on{border-color:rgba(232,194,122,.5)!important;background:rgba(232,194,122,.08)!important}
+body.sanctuary .ring-fg{stroke:var(--gold);filter:none}body.sanctuary .ring-bg{stroke:rgba(255,255,255,.08)}
+body.sanctuary .bar{background:rgba(255,255,255,.08)}body.sanctuary .bar i{background:var(--grad)}
+body.sanctuary .scripture,body.sanctuary #chText{color:#f1ecfa;font-family:var(--scripture)}
+body.sanctuary .vh,body.sanctuary .scripture sup,body.sanctuary #chText sup{color:var(--gold)}
+body.sanctuary .devo .scrip,body.sanctuary .scrip-lite{border-left:3px solid var(--gold);background:rgba(232,194,122,.07)}
+body.sanctuary .sheet{background:#15101f!important;border-top:1px solid var(--line)!important}
+body.sanctuary .toast{background:#f7f2ff;color:#15101f}
+body.sanctuary #readBar,body.sanctuary #songDock{background:rgba(21,16,31,.96);border:1px solid var(--line)}
+body.sanctuary a{color:var(--gold)}
+body.sanctuary .err{color:#ff9a8a}
+body.sanctuary .view.on>.card,body.sanctuary .view.on>.tiles{animation:stagIn .5s cubic-bezier(.2,.8,.2,1) both}
+
+
+/* sanctuary: win over the Clean design's stronger rules */
+body.sanctuary.modern nav.tabs button.on,body.sanctuary.modern nav.tabs button{background:none!important;box-shadow:none!important}
+body.sanctuary.modern nav.tabs button.on{color:var(--gold)!important}
+body.sanctuary.modern .seg button.on,body.sanctuary.modern.dark .seg button.on{background:none!important;box-shadow:none!important;color:var(--text)!important}
+body.sanctuary.modern:not(.haspic) .tiles{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+/* =================== DAILY WALK (guided quiet time, all designs) =================== */
+.walk-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.walk-ring{flex:none;width:54px;height:54px;position:relative}
+.walk-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.walk-ring circle{fill:none;stroke-width:5}.walk-ring .wb{stroke:var(--line)}.walk-ring .wf{stroke:var(--accent,var(--gold));stroke-linecap:round;stroke-dasharray:138;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.walk-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800}
+.walk-h h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15;margin:0}
+.walk-h small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.walk-steps{position:relative;margin:0;padding:0;list-style:none}
+.walk-steps::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.wstep{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:9px 6px 9px 0;background:none;border:0;color:var(--text);font:inherit;cursor:pointer}
+.wstep .wdot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--card2);border:1.5px solid var(--line);z-index:1;transition:all .3s}
+.wstep .wt{flex:1;min-width:0}.wstep .wt b{display:block;font-size:15.5px}.wstep .wt small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.wstep .wgo{color:var(--muted);font-size:20px}
+.wstep.done .wdot{background:var(--accent,var(--gold));border-color:transparent;color:#1b1206;font-size:17px;font-weight:900}
+.wstep.done .wt b{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.wstep.next .wdot{border-color:var(--accent,var(--gold));box-shadow:0 0 0 5px color-mix(in srgb,var(--accent,var(--gold)) 15%,transparent)}
+.wstep.next .wt b{color:var(--accent,var(--gold))}
+.walk-done{margin-top:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent,var(--gold)) 12%,transparent);font-size:14px;line-height:1.45;text-align:center}
+
 /* =================== READER STUDY AIDS =================== */
 #snBtn.on{background:color-mix(in srgb,var(--accent,var(--gold)) 16%,transparent)!important;color:var(--accent,var(--gold))!important}
 .snote{display:block;margin:8px 0 12px;padding:10px 12px;border-radius:12px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--text2,var(--text));background:color-mix(in srgb,var(--accent,var(--gold)) 8%,transparent);border-left:3px solid var(--accent,var(--gold));animation:stagIn .4s ease both}
@@ -1444,6 +1596,8 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
         <button class="btn sm glass tts-only" id="votdSpeak" hidden>🔊 Listen</button>
       </div>
     </div>
+
+    <div class="card walk" id="walkCard"></div>
 
     <div class="sec-h">Explore</div>
     <div class="tiles">
@@ -2684,7 +2838,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="gestures")return gestureGuide();
   if(t.classList.contains("tile")){const ti=t.querySelector(".ti");if(ti){ti.classList.remove("hop");void ti.offsetWidth;ti.classList.add("hop")}}
   if(t.dataset.themePick){S.theme=t.dataset.themePick;S.themeChosen=true;applyTheme(S.theme);save();document.querySelectorAll(".tcard").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(t.dataset.style){S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern()||isRadiant();$("#bgSection").hidden=isModern();return}
+  if(t.dataset.style){S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern()||isRadiant()||isSanct();$("#bgSection").hidden=isModern();return}
   if(t.dataset.mode){S.appearance=t.dataset.mode;save();applyStyle();buzz(10);document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.picPick){const k=t.dataset.picPick;if(k==="photo"&&!myPhoto())return $("#picFile").click();S.bgPic=k;save();applyPic();buzz(10);document.querySelectorAll(".piccard").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.act==="changePhoto")return $("#picFile").click();
@@ -3277,7 +3431,7 @@ function applyPic(){
   const m=document.querySelector('meta[name="theme-color"]');if(m&&u)m.content="#071033";
   if(typeof bgFx==="function"){bgFx();if(u)shootLoop()}
 }
-function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(!S.lookV4){S.lookV4=1;S.style="radiant";ch=true}if(ch)try{save()}catch(e){}}
+function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(!S.lookV4){S.lookV4=1;S.style="radiant";ch=true}if(!S.lookV5){S.lookV5=1;S.style="sanctuary";S.navPos="bottom";ch=true}if(ch)try{save()}catch(e){}}
 function setPhoto(file){
   if(!file)return;const r=new FileReader();
   r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
@@ -3286,17 +3440,21 @@ function setPhoto(file){
   r.readAsDataURL(file);
 }
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function isModern(){const st=S.style||"radiant";return st==="modern"||st==="radiant"}
-function isRadiant(){return (S.style||"radiant")==="radiant"}
+function isModern(){const st=S.style||"sanctuary";return st==="modern"||st==="radiant"||st==="sanctuary"}
+function isRadiant(){return S.style==="radiant"}
+function isSanct(){return (S.style||"sanctuary")==="sanctuary"}
+const TAB_NAMES={std:{today:"Today",read:"Read",study:"Study",ask:"Helper",journal:"Journal"},sanct:{today:"Home",read:"Bible",study:"Discover",ask:"Guide",journal:"Me"}};
 const RAD={glory:["#3b6dff","#ff3b5c","#a63bff"],royal:["#f2b33d","#ff5e3a","#c0399a"],aurora:["#8b5cff","#ff4fa3","#2fd9c4"],galilee:["#1fa2ff","#2ee6c8","#5a5cff"],eden:["#22c55e","#facc15","#14b8a6"],sunrise:["#ff8a3d","#ff2d75","#b84dff"],parchment:["#e9a23b","#c2410c","#d0567a"],snow:["#4facfe","#e0457b","#6a4bff"]};
 function applyStyle(){
-  const modern=isModern(),rad=isRadiant(),mode=S.appearance||"auto",dark=modern&&(rad||mode==="dark"||(mode==="auto"&&mqDark.matches));
-  document.body.classList.toggle("modern",modern);document.body.classList.toggle("dark",dark);document.body.classList.toggle("radiant",rad);
+  const modern=isModern(),rad=isRadiant(),sanct=isSanct(),mode=S.appearance||"auto",dark=modern&&(rad||sanct||mode==="dark"||(mode==="auto"&&mqDark.matches));
+  document.body.classList.toggle("modern",modern);document.body.classList.toggle("dark",dark);document.body.classList.toggle("radiant",rad);document.body.classList.toggle("sanctuary",sanct);
+  {const nm=TAB_NAMES[sanct?"sanct":"std"];document.querySelectorAll("nav.tabs button[data-tab]").forEach(b=>{const t=b.lastChild;if(t&&t.nodeType===3&&nm[b.dataset.tab])t.nodeValue=nm[b.dataset.tab]})}
   {const rc=RAD[document.body.dataset.theme]||RAD.glory;["--r1","--r2","--r3"].forEach((v,i)=>document.body.style.setProperty(v,rc[i]))}
   const th=document.body.dataset.theme||"royal";
   document.body.style.setProperty("--accent",(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   document.body.style.setProperty("--accent2",(dark?ACCENT2_DARK:ACCENT2)[th]||(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
-  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=rad?"#07051a":dark?"#000000":"#f5f5f7";
+  if(sanct){document.body.style.setProperty("--accent","#e8c27a");document.body.style.setProperty("--accent2","#c9a0ff")}
+  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=sanct?"#0c0915":rad?"#07051a":dark?"#000000":"#f5f5f7";
   applyPic();
   if(typeof BGX!=="undefined"){if(modern){if(BGX.mode!=="minimal")BGX.set("minimal")}else if(BGX.mode!==(S.bg||"constellation"))BGX.set(S.bg||"constellation")}
 }
@@ -3306,8 +3464,8 @@ function themePicker(first){
   const modern=isModern(),mode=S.appearance||"auto";
   openSheet(`<div style="font-size:38px">🎨</div><div class="plan-title" style="font-size:26px;margin:4px 0">${first?"Pick your new look":"Appearance"}</div>
    <div class="sub" style="margin-top:10px">Design</div>
-   <div class="seg" style="margin:0"><button data-style="radiant" class="${isRadiant()?"on":""}">🔥 Radiant</button><button data-style="modern" class="${modern&&!isRadiant()?"on":""}">✨ Clean</button><button data-style="glow" class="${!modern?"on":""}">🌌 Glow</button></div>
-   <div id="modeRow" ${modern&&!isRadiant()?"":"hidden"}><div class="sub">Light or dark</div>
+   <div class="seg" style="margin:0"><button data-style="sanctuary" class="${isSanct()?"on":""}">🕯️ Sanctuary</button><button data-style="radiant" class="${isRadiant()?"on":""}">🔥 Radiant</button><button data-style="modern" class="${modern&&!isRadiant()&&!isSanct()?"on":""}">✨ Clean</button><button data-style="glow" class="${!modern?"on":""}">🌌 Glow</button></div>
+   <div id="modeRow" ${modern&&!isRadiant()&&!isSanct()?"":"hidden"}><div class="sub">Light or dark</div>
    <div class="seg" style="margin:0">${[["auto","📱 Auto"],["light","☀️ Light"],["dark","🌙 Dark"]].map(([k,l])=>`<button data-mode="${k}" class="${mode===k?"on":""}">${l}</button>`).join("")}</div></div>
    <div class="sub">${modern?"Accent color":"Theme"}</div>
    <p class="muted" style="font-size:13.5px;line-height:1.5;margin-bottom:4px">Tap to preview instantly.</p>
@@ -4111,6 +4269,40 @@ show(location.hash.slice(1)||"today",false);
 })();
 /* If the app stays open past midnight, pick the new day's verse */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!(S.votd&&S.votd.date===todayKey())&&!votdPending)ensureVotd()});
+</script>
+<script>
+/* ---------- Daily Walk: a guided 4-step quiet time (verse → reading → devotional → prayer) ---------- */
+function walkDay(){S.walk=S.walk||{};const k=todayKey();for(const d of Object.keys(S.walk))if(d<k&&Object.keys(S.walk).length>14)delete S.walk[d];return S.walk[k]||(S.walk[k]={})}
+function renderWalk(){
+  const el=document.getElementById("walkCard");if(!el)return;
+  const w=(S.walk||{})[todayKey()]||{},P=planInfo();
+  const nx=(P.today||[]).find(([b,c])=>!S.readCh[readKey(b,c)])||(P.today||[])[0];
+  const steps=[
+    {k:"verse",ic:"✦",t:"Verse of the day",s:"Read it slowly · 1 min",done:!!w.verse,a:`data-walk="verse"`},
+    {k:"read",ic:"📖",t:P.today&&P.today.length?`Read ${rangeLabel(P.today)}`:"Read today's chapter",s:"Today's Scripture · 5 min",done:!!(S.done&&S.done[P.day])||!!w.read,a:nx?`data-walk="read" data-open="${nx[0]}:${nx[1]}"`:`data-walk="read"`},
+    {k:"devo",ic:"☀️",t:"Devotional",s:"A word for today · 3 min",done:!!(S.devos&&S.devos[todayKey()])||!!w.devo,a:`data-walk="devo" data-go="devo"`},
+    {k:"pray",ic:"🙏",t:"Pray",s:"Bring it to God · 2 min",done:!!w.pray,a:`data-walk="pray"`}
+  ];
+  const n=steps.filter(s=>s.done).length,ni=steps.findIndex(s=>!s.done);
+  const h=new Date().getHours(),when=h<12?"Morning":h<17?"Afternoon":"Evening";
+  el.innerHTML=`<div class="walk-h"><div class="walk-ring"><svg viewBox="0 0 50 50"><circle class="wb" cx="25" cy="25" r="22"/><circle class="wf" cx="25" cy="25" r="22" style="stroke-dashoffset:${138-138*n/4}"/></svg><b>${n}/4</b></div>
+    <div><h3>Your Daily Walk</h3><small>${when} quiet time with God · about 10 min</small></div></div>
+    <div class="walk-steps">${steps.map((s,i)=>`<button class="wstep ${s.done?"done":""} ${i===ni?"next":""}" ${s.a}><span class="wdot">${s.done?"✓":s.ic}</span><span class="wt"><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span><span class="wgo">›</span></button>`).join("")}</div>
+    ${n===4?`<div class="walk-done">🎉 <b>Daily Walk complete.</b> “Draw near to God, and he will draw near to you.” — James 4:8</div>`:""}`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-walk]");if(!b)return;
+  const k=b.dataset.walk,w=walkDay();
+  if(k==="verse"){w.verse=1;save();renderWalk();const v=document.querySelector(".card.hero.votd");if(v){v.scrollIntoView({behavior:"smooth",block:"center"});v.classList.add("pulse-once");setTimeout(()=>v.classList.remove("pulse-once"),1400)}}
+  if(k==="read"){w.read=1;save()}
+  if(k==="devo"){w.devo=1;save();renderWalk()}
+  if(k==="pray"){w.pray=1;save();renderWalk();try{prayerSheet()}catch(err){}}
+},true);
+["votdExplain","votdSave","votdSpeak"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",()=>{walkDay().verse=1;save();renderWalk()})});
+const _renderToday=renderToday;renderToday=function(){_renderToday.apply(this,arguments);renderWalk()};
+/* picture behind the verse of the day changes with the time of day */
+function votdPic(){const h=new Date().getHours(),id=h>=5&&h<11?"sea":h>=11&&h<19?"sunset":"night";const u=picURL(id);document.querySelectorAll(".card.hero.votd").forEach(c=>c.style.setProperty("--votdpic",u||"none"))}
+votdPic();renderWalk();
 </script>
 <script>
 /* ---------- Cloud backup & restore ----------
