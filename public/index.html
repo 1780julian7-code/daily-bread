@@ -1494,6 +1494,23 @@ body.sanctuary.modern nav.tabs button.on,body.sanctuary.modern nav.tabs button{b
 body.sanctuary.modern nav.tabs button.on{color:var(--gold)!important}
 body.sanctuary.modern .seg button.on,body.sanctuary.modern.dark .seg button.on{background:none!important;box-shadow:none!important;color:var(--text)!important}
 body.sanctuary.modern:not(.haspic) .tiles{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+
+/* instant tab switching: no fade-in delays */
+body.sanctuary .stag,body.radiant .stag{animation:none!important;opacity:1!important;transform:none!important}
+body.sanctuary .view.on>.card,body.sanctuary .view.on>.tiles{animation:none!important}
+body.sanctuary .view.on.slide-l,body.sanctuary .view.on.slide-r{animation-duration:.14s!important}
+
+/* =================== ICON TABS (Discover sections): all 7 fit on screen =================== */
+#studyMode.icotabs,body.modern #studyMode.icotabs,body.sanctuary #studyMode.icotabs{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important;overflow:visible!important;padding:5px!important;margin:0 0 16px!important;
+  background:var(--card2)!important;border:1px solid var(--line)!important;border-radius:20px!important}
+#studyMode.icotabs button,body.modern #studyMode.icotabs button,body.sanctuary #studyMode.icotabs button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 0 7px!important;border-radius:15px!important;
+  font-size:10.5px!important;font-weight:600;letter-spacing:0;white-space:nowrap;color:var(--muted)!important;background:none!important;box-shadow:none!important;transition:background .2s,color .2s,transform .15s}
+#studyMode.icotabs button i{font-style:normal;font-size:20px;line-height:1;filter:grayscale(.6);opacity:.75;transition:all .2s}
+#studyMode.icotabs button.on,body.modern #studyMode.icotabs button.on,body.sanctuary.modern #studyMode.icotabs button.on,body.modern.dark #studyMode.icotabs button.on{color:var(--accent,var(--gold))!important;background:color-mix(in srgb,var(--accent,var(--gold)) 15%,transparent)!important}
+#studyMode.icotabs button.on i{filter:none;opacity:1;transform:scale(1.12)}
+#studyMode.icotabs button::after,body.sanctuary #studyMode.icotabs button.on::after{display:none!important}
+#studyMode.icotabs button:active{transform:scale(.94)}
+@media (max-width:350px){#studyMode.icotabs button{font-size:9.5px!important}#studyMode.icotabs button i{font-size:18px}}
 /* =================== DAILY WALK (guided quiet time, all designs) =================== */
 .walk-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .walk-ring{flex:none;width:54px;height:54px;position:relative}
@@ -1706,8 +1723,8 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
 
   <!-- STUDY -->
   <section class="view" id="v-study">
-    <div class="seg" id="studyMode" style="margin-top:0">
-      <button data-m="topics" class="on">📖 Topics</button><button data-m="courses">🎓 Courses</button><button data-m="people">👤 People</button><button data-m="places">📍 Places</button><button data-m="trivia">🎯 Trivia</button><button data-m="plans">🗓 Plans</button><button data-m="videos">▶ Videos</button>
+    <div class="seg icotabs" id="studyMode" style="margin-top:0">
+      <button data-m="topics" class="on"><i>📖</i>Topics</button><button data-m="courses"><i>🎓</i>Courses</button><button data-m="people"><i>👤</i>People</button><button data-m="places"><i>📍</i>Places</button><button data-m="trivia"><i>🎯</i>Trivia</button><button data-m="plans"><i>🗓</i>Plans</button><button data-m="videos"><i>▶️</i>Videos</button>
     </div>
     <div id="studyPlans" hidden></div>
     <div id="studyVideos" hidden></div>
@@ -1959,8 +1976,23 @@ const SYS=()=>`You are a warm, wise, theologically careful Bible study companion
 async function askJSON(prompt,tier="default"){
   await getSample();
   if(!sample)throw {code:"unavailable",message:"The AI helper couldn't start here. Open Daily Bread from claude.ai (signed in) and allow Claude access when asked."};
-  return await sample.json(SYS()+"\n\n"+prompt,{modelTier:tier});
+  const full=SYS()+"\n\n"+prompt,key=aiKey(tier+"|"+full);
+  if(!(window.__aiFresh>Date.now()-5000)){const hit=aiGet(key);if(hit)return hit}
+  const r=await sample.json(full,{modelTier:tier});
+  aiPut(key,r);return r;
 }
+/* Saved AI answers: anything opened once opens instantly next time (kept on this phone, oldest cleared first) */
+function aiKey(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return "dbc:"+(h>>>0).toString(36)+t.length.toString(36)}
+function aiIdx(){try{return JSON.parse(localStorage.getItem("dbc-index"))||[]}catch(e){return []}}
+function aiGet(k){try{const v=localStorage.getItem(k);if(!v)return null;const ix=aiIdx(),e=ix.find(x=>x.k===k);if(e){e.t=Date.now();localStorage.setItem("dbc-index",JSON.stringify(ix))}return JSON.parse(v)}catch(e){return null}}
+function aiPut(k,r){
+  if(!r)return;let v;try{v=JSON.stringify(r)}catch(e){return}
+  let ix=aiIdx().filter(x=>x.k!==k);ix.push({k,t:Date.now(),n:v.length});
+  ix.sort((a,b)=>a.t-b.t);let tot=ix.reduce((a,x)=>a+x.n,0);
+  while(tot>1800000&&ix.length>1){const o=ix.shift();tot-=o.n;try{localStorage.removeItem(o.k)}catch(e){}}
+  for(let i=0;i<3;i++){try{localStorage.setItem(k,v);localStorage.setItem("dbc-index",JSON.stringify(ix));return}catch(e){const o=ix.shift();if(!o||o.k===k)return;try{localStorage.removeItem(o.k)}catch(e2){}}}
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button,a");if(b&&/↻/.test(b.textContent||""))window.__aiFresh=Date.now()},true);
 function errHTML(e){
   if(window.DB_STANDALONE)return `<div class="err">${esc((e&&e.message)||"Something went wrong. Please try again.")}</div>`;
   const c=e&&e.code;
@@ -4264,6 +4296,9 @@ show(location.hash.slice(1)||"today",false);
     const tab=location.hash.slice(1)||"today";if(tab==="today")renderToday();if(tab==="journal")renderJournal();
   }catch(e){console.warn(e);$("#syncNote").textContent="Saved on this device only."}
   ensureVotd();initMic();
+  /* get today's things ready in the background so they open instantly */
+  try{prefetchChapters(cur.bi,cur.c)}catch(e){}
+  setTimeout(()=>{if(navigator.onLine!==false&&!S.devos[todayKey()]&&!$("#devoGen:disabled"))genDevo().catch(()=>{})},2500);
   if(S.themeChosen)gestureTip();
   if(!S.themeChosen)setTimeout(()=>{if(!S.themeChosen&&!$("#sheet").classList.contains("on"))themePicker(true)},900);
 })();
@@ -4313,7 +4348,7 @@ votdPic();renderWalk();
   const CODE_KEY="db-sync-code",LAST_KEY="db-sync-last",SKIP=new Set([CODE_KEY,LAST_KEY,"db-app-code","db-restore-dismissed"]);
   const ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-  const isData=k=>/^(db-|dbx:)/.test(k)&&!SKIP.has(k);
+  const isData=k=>/^(db-|dbx:)/.test(k)&&!SKIP.has(k)&&!/^db-(ch2|bookintro|sn|ww)-/.test(k);
   const esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function newCode(){const r=crypto.getRandomValues(new Uint8Array(12));let s="";r.forEach((b,i)=>{s+=ABC[b%ABC.length];if(i===3||i===7)s+="-"});return "DB-"+s}
   function normCode(c){const s=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^DB/,"");return s.length===12?`DB-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`:""}
