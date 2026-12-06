@@ -1689,6 +1689,70 @@ body.cathedral .scene-hero .greet .date{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 body.cathedral.sanctuary.modern .scene-hero #hello{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
 body.cathedral.on-today #cathSky .scene{opacity:0}
 #cathSky .scene{transition:opacity .6s}
+
+/* ---- Home header painting: The Good Shepherd (Plockhorst, 1878, public domain) ---- */
+body.cathedral .scene-hero{height:min(78vh,560px)!important}
+body.cathedral .sh-art{top:0!important;height:auto!important}
+body.cathedral .sh-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:shKen 26s ease-in-out infinite alternate}
+@keyframes shKen{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-2%)}}
+body.cathedral .sh-color{position:absolute;inset:0;background:linear-gradient(135deg,#7c3aed,#ec4899 30%,#f59e0b 55%,#06b6d4 80%,#7c3aed);background-size:400% 400%;mix-blend-mode:soft-light;opacity:.75;animation:shTint 18s ease-in-out infinite alternate}
+@keyframes shTint{0%{background-position:0 0}100%{background-position:100% 100%}}
+body.cathedral .sh-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,13,.72) 0%,rgba(6,5,13,.15) 32%,rgba(6,5,13,0) 60%,rgba(6,5,13,.75) 100%)}
+body.cathedral .sh-halo{position:absolute;left:50%;top:56%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.55),rgba(255,210,140,.18) 45%,transparent 70%);mix-blend-mode:screen;animation:haloPulse2 4s ease-in-out infinite alternate}
+@keyframes haloPulse2{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+body.cathedral .sh-credit{position:absolute;right:14px;bottom:10px;z-index:2;font-size:10px;color:rgba(255,255,255,.7);text-shadow:0 1px 4px #000}
+body.cathedral .sh-sun{bottom:auto!important;top:-60px;opacity:.6;mix-blend-mode:screen}
+body.cathedral .sh-sky{display:block}
+
+/* =================== OCEAN LIGHT colors (sunset gold over deep sea teal) =================== */
+body.cathedral[data-theme]{--bg:#03121a;--line:rgba(45,212,191,.2);--text:#f4fbfc;--text2:#d9eef0;--muted:#9fc3c9;
+  --gold:#f6b73c;--gold2:#f6b73c;--accent:#f6b73c;--accent2:#2dd4bf;
+  --ruby:#ff7a45;--ameth:#f6b73c;--sapph:#14b8c4;--emer:#2dd4bf;
+  --jewel:linear-gradient(120deg,#ff7a45,#f6b73c 35%,#2dd4bf 68%,#0e7490);
+  --foil:linear-gradient(100deg,#ffe6a8 0%,#f6b73c 25%,#fff4d6 45%,#ff9a4a 62%,#f6b73c 80%,#ffe6a8 100%)}
+html:has(body.cathedral){background:#03121a!important}
+body.cathedral #cathSky{background:linear-gradient(180deg,#2b1a3d 0%,#7a2e45 10%,#d4572e 20%,#f5a83e 28%,#1b7a86 38%,#0d4a5a 55%,#062a36 75%,#03121a 100%)!important;background-size:100% 160%!important;animation:oceanSky 30s ease-in-out infinite alternate!important}
+@keyframes oceanSky{from{background-position:0 0}to{background-position:0 100%}}
+#cathSky .tint{background:linear-gradient(180deg,rgba(3,18,26,.35),rgba(3,18,26,.55) 50%,rgba(3,18,26,.75))!important}
+body.cathedral #cathSky .glow{background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,122,69,.25) 40%,transparent 70%)!important;top:-10vh!important;bottom:auto!important}
+body.cathedral.sanctuary.modern .card{background:linear-gradient(160deg,rgba(8,42,54,.86),rgba(3,18,26,.9))!important;border-color:rgba(45,212,191,.22)!important}
+body.cathedral.sanctuary .card.hero.votd{background:linear-gradient(160deg,rgba(8,42,54,.9),rgba(3,18,26,.92))!important;border-color:rgba(246,183,60,.45)!important}
+body.cathedral .label{color:#bfe3e6}
+body.cathedral .label .dot{box-shadow:0 0 10px #2dd4bf!important}
+body.cathedral.sanctuary:not(.nav-top) nav.tabs{background:rgba(3,22,30,.85)!important;border-color:rgba(246,183,60,.3)!important}
+body.cathedral .nav-orb{box-shadow:0 8px 24px -6px rgba(255,122,69,.8),0 0 18px rgba(45,212,191,.45)!important}
+body.cathedral.sanctuary.modern nav.tabs button{color:#9fc3c9!important}
+body.cathedral.sanctuary.modern nav.tabs button.on{color:#06222b!important}
+body.cathedral.sanctuary.modern nav.tabs button.on svg{filter:none!important}
+body.cathedral #studyMode.icotabs{background:rgba(3,22,30,.75)!important}
+body.cathedral #studyMode.icotabs button.on,body.cathedral.sanctuary.modern #studyMode.icotabs button.on{color:#06222b!important;box-shadow:0 8px 20px -8px rgba(255,122,69,.8)!important}
+body.cathedral .streak{background:linear-gradient(135deg,rgba(255,122,69,.25),rgba(246,183,60,.18))!important;border-color:rgba(246,183,60,.45)!important;color:#ffe0a8!important}
+body.cathedral .ss.s1{border-color:rgba(255,122,69,.5)!important}body.cathedral .ss.s2{border-color:rgba(246,183,60,.5)!important}body.cathedral .ss.s3{border-color:rgba(45,212,191,.5)!important}
+body.cathedral .ss{background:rgba(3,22,30,.75)!important}
+body.cathedral .smart{background:rgba(3,22,30,.8)!important;border-color:rgba(246,183,60,.3)!important}
+body.cathedral .smart:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,.35),0 0 30px rgba(45,212,191,.3)!important}
+body.cathedral .chip.on,body.cathedral .chip:hover{background:linear-gradient(120deg,rgba(255,122,69,.3),rgba(45,212,191,.3))!important;border-color:rgba(45,212,191,.6)!important}
+body.cathedral #musicFab{animation:cathEdge 6s linear infinite!important}
+body.cathedral .brand .logo{box-shadow:0 0 22px rgba(255,122,69,.55)!important}
+body.cathedral .sh-sky{background:linear-gradient(180deg,#2b1a3d,#d4572e 25%,#f5a83e 40%,#1b7a86 60%,#062a36)!important;background-size:100% 200%!important}
+body.cathedral .sh-color{background:linear-gradient(135deg,#ff7a45,#f6b73c 30%,#2dd4bf 60%,#0e7490 85%,#ff7a45)!important;background-size:400% 400%!important;opacity:.55!important}
+body.cathedral .sh-art::after{background:linear-gradient(180deg,rgba(3,18,26,.7) 0%,rgba(3,18,26,.1) 30%,rgba(3,18,26,0) 60%,rgba(3,18,26,.8) 100%)!important}
+body.cathedral .sh-halo{background:radial-gradient(circle,rgba(255,244,210,.6),rgba(246,183,60,.2) 45%,transparent 70%)!important}
+body.cathedral .sh-motes i{box-shadow:0 0 10px #fff,0 0 20px #2dd4bf!important}
+/* Explore tiles in sunset and ocean tones */
+body.cathedral .t-read{background:linear-gradient(150deg,#ff9a4a,#c2410c)!important}
+body.cathedral .t-devo{background:linear-gradient(150deg,#ffd166,#f08a24)!important}
+body.cathedral .t-ask{background:linear-gradient(150deg,#2dd4bf,#0e7490)!important}
+body.cathedral .t-plans{background:linear-gradient(150deg,#38bdf8,#0c4a6e)!important}
+body.cathedral .t-courses{background:linear-gradient(150deg,#f6b73c,#b45309)!important}
+body.cathedral .t-trivia{background:linear-gradient(150deg,#fb7185,#9f1239)!important}
+body.cathedral .t-people{background:linear-gradient(150deg,#14b8a6,#134e4a)!important}
+body.cathedral .t-places{background:linear-gradient(150deg,#f97316,#7c2d12)!important}
+body.cathedral .t-videos{background:linear-gradient(150deg,#0891b2,#083344)!important}
+body.cathedral .walk-steps::before{background:linear-gradient(180deg,#ff7a45,#f6b73c,#2dd4bf,#0e7490)}
+body.cathedral .wstep.done:nth-child(1) .wdot{background:#ff7a45;color:#ff7a45}body.cathedral .wstep.done:nth-child(2) .wdot{background:#f6b73c;color:#f6b73c}body.cathedral .wstep.done:nth-child(3) .wdot{background:#2dd4bf;color:#2dd4bf}body.cathedral .wstep.done:nth-child(4) .wdot{background:#0e9fb5;color:#0e9fb5}
+body.cathedral.sanctuary .sheet{background:linear-gradient(180deg,#0a3442,#03121a)!important;border-top-color:rgba(246,183,60,.45)!important}
+body.cathedral .sh-pick{position:absolute;right:12px;top:12px;z-index:3;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(3,18,26,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* page change: a beam of light sweeps across */
 #cathBeam{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 body.cathedral #cathBeam{display:block}
@@ -1820,7 +1884,7 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
 
   <!-- TODAY -->
   <section class="view" id="v-today">
-    <div class="scene-hero" id="sceneHero"><div class="sh-sky"></div><div class="sh-sun"></div><div class="sh-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="hhalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="hhill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#0c0716"/></linearGradient><linearGradient id="hhill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d2a"/><stop offset="1" stop-color="#07040d"/></linearGradient><linearGradient id="hrobe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2350"/><stop offset="1" stop-color="#140a1f"/></linearGradient><linearGradient id="hrim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".25" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><radialGradient id="hwool" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3e9dc"/><stop offset="1" stop-color="#d8c6b4"/></radialGradient></defs><path d="M0 300 C60 270 120 262 190 270 C260 278 330 262 400 248 L400 420 L0 420Z" fill="url(#hhill1)" opacity=".85"/><circle class="sc-halo" cx="186" cy="214" r="46" fill="url(#hhalo)"/><circle cx="186" cy="214" r="24" fill="none" stroke="#ffe3a0" stroke-width="2.2" opacity=".85"/><g><path d="M176 202 C176 190 186 184 195 188 C203 191 205 201 202 210 C200 218 196 224 190 227 C184 229 178 224 176 216 C175 211 175 206 176 202Z" fill="#1d1129"/><path d="M174 205 C170 214 168 228 172 238 L182 232 C178 224 177 214 178 206Z" fill="#1d1129"/><path d="M190 226 C194 230 198 236 197 242 L186 240Z" fill="#1d1129"/><path d="M168 236 C178 228 200 228 210 238 C222 250 232 268 246 282 C254 290 258 296 254 302 C248 306 238 300 230 292 L222 286 C226 300 230 318 232 336 L252 340 C258 342 258 350 250 352 L146 352 C138 352 136 344 142 338 C146 322 150 300 154 282 C156 264 160 246 168 236Z" fill="url(#hrobe)"/><path d="M210 238 C222 250 232 268 246 282 C254 290 258 296 254 302" fill="none" stroke="url(#hrim)" stroke-width="3"/><path d="M232 336 L252 340 C258 342 258 350 250 352" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="2"/><path d="M246 282 C252 288 260 292 268 292 C274 292 276 298 270 300 C262 302 252 300 246 296Z" fill="#2b1838"/></g><g><ellipse cx="300" cy="320" rx="38" ry="24" fill="url(#hwool)"/><circle cx="276" cy="312" r="10" fill="#fff"/><circle cx="290" cy="302" r="11" fill="#fff"/><circle cx="308" cy="300" r="11" fill="#fbf4ea"/><circle cx="324" cy="308" r="10" fill="#f3e9dc"/><circle cx="332" cy="322" r="9" fill="#efe3d4"/><ellipse cx="272" cy="302" rx="12" ry="14" fill="#f6ede2" transform="rotate(-20 272 302)"/><ellipse cx="266" cy="306" rx="7" ry="9" fill="#e8d9c8" transform="rotate(-20 266 306)"/><ellipse cx="282" cy="292" rx="7" ry="3.5" fill="#e6d4c0" transform="rotate(-35 282 292)"/><circle cx="268" cy="300" r="1.8" fill="#2a1a12"/><rect x="282" y="336" width="6" height="16" rx="3" fill="#e6d8c8"/><rect x="296" y="338" width="6" height="14" rx="3" fill="#e6d8c8"/><rect x="312" y="337" width="6" height="15" rx="3" fill="#e0d0be"/><rect x="324" y="334" width="6" height="18" rx="3" fill="#e0d0be"/></g><path d="M0 346 C80 336 150 344 220 350 C290 356 350 344 400 338 L400 420 L0 420Z" fill="url(#hhill2)"/><path d="M40 346 l3-10 2 10M70 343 l2-8 3 8M120 345 l3-9 2 9M330 342 l2-9 3 9M365 340 l3-10 2 10" stroke="#2a1640" stroke-width="2" fill="none"/></svg></div><div class="sh-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="scene-hero" id="sceneHero"><div class="sh-sky"></div><div class="sh-sun"></div><div class="sh-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Po_vodam_1888.jpg?width=900" alt="Walking on Water by Ivan Aivazovsky" loading="eager" decoding="async" onerror="this.style.display='none'"><div class="sh-color"></div><div class="sh-halo"></div><small class="sh-credit">Walking on Water · Ivan Aivazovsky, 1888</small><button class="sh-pick" type="button" id="heroPick" aria-label="Change header picture">📷 Change picture</button><input type="file" id="heroFile" accept="image/*" hidden></div><div class="sh-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="greet">
       <div class="tod" id="todOrb" aria-hidden="true"><span id="todEm">☀️</span></div>
       <div class="greet-txt">
@@ -2585,7 +2649,7 @@ async function saveCourseLessons(id){
 }
 
 const CCATS=[["⭐ Start here",["systematic","creeds","hermeneutics"]],["✝️ Jesus & salvation",["christology","salvation","spirit"]],["📜 The big story",["covenants","eschatology","history"]],["🛡️ Faith in real life",["apologetics","ethics"]]];
-const CPAL=[["#ff7a59","#b8205a"],["#ffb347","#e0436e"],["#a855f7","#3b1d8e"],["#2dd4bf","#1e3a8a"],["#fbbf24","#c2410c"],["#f472b6","#7c3aed"],["#60a5fa","#4338ca"],["#fb7185","#9f1239"],["#34d399","#0f766e"],["#f97316","#7c2d12"],["#c084fc","#be185d"]];
+const CPAL=[["#ff9a4a","#c2410c"],["#2dd4bf","#0e7490"],["#ffd166","#e07a1f"],["#38bdf8","#0c4a6e"],["#fb7185","#b4234a"],["#14b8a6","#134e4a"],["#f6b73c","#9a4a0c"],["#0891b2","#083344"],["#ff7a45","#7c2d12"],["#5eead4","#0f766e"],["#fdba74","#c2410c"]];
 function ccard(c,i){const pr=cprog(c.id),d=Object.values(pr.done).filter(Boolean).length,n=c.lessons.length,pc=Math.round(d/n*100),[a,b]=CPAL[i%CPAL.length];
   return `<button class="ccard" data-course="${c.id}" style="--a:${a};--b:${b}"><span class="cc-art"><span class="cc-ic">${c.ic}</span><span class="cc-n">${n} lessons</span></span>
    <span class="cc-body"><b>${esc(c.title)}</b><small>${esc(c.desc)}</small>
@@ -3006,19 +3070,7 @@ function placeHTML(r,saved){
   const L=a=>Array.isArray(a)?a:[];
   const q=encodeURIComponent(`${r.name} ${/uncertain/i.test(r.modern||"")?"Bible":r.modern||""}`.trim());
   return `<div class="card">
-   <div class="scene">${sceneSVG(r.terrain)}<div class="cap"><div class="plan-title">${esc(r.name)}</div><div class="muted">📍 ${esc(r.modern)}${r.meaning?` · “${esc(r.meaning)}”`:""}</div></div></div>
-   <div class="row" style="margin-bottom:12px"><a class="btn sm gold" href="https://www.google.com/search?tbm=isch&q=${q}" rel="noopener" data-ext="1">📷 See photos ↗</a><a class="btn sm" href="https://www.google.com/maps/search/${q}" rel="noopener" data-ext="1">🗺 Map ↗</a><a class="btn sm ghost" href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(r.name)}" rel="noopener" data-ext="1">Learn more ↗</a></div>
-   <div class="prose">${paras(r.overview)}</div>
-   ${r.geography?`<div class="sub">The land</div><div class="prose"><p>${esc(r.geography)}</p></div>`:""}
-   ${L(r.events).length?`<div class="sub">What happened here</div>${L(r.events).map((e,i)=>`<div class="evt"><div class="n">${i+1}</div><div><h5>${esc(e.title)}</h5><p>${esc(e.note)}</p>${e.ref?refLink(e.ref):""}</div></div>`).join("")}`:""}
-   ${L(r.people).length?`<div class="sub">People connected here</div><div class="chips">${L(r.people).map(p=>`<button class="chip pchip" data-person="${esc(p)}"><span class="avatar sm">${esc(initial(p))}</span>${esc(p)}</button>`).join("")}</div>`:""}
-   ${r.today?`<div class="sub">Today</div><div class="prose"><p>${esc(r.today)}</p></div>`:""}
-   ${r.archaeology?`<div class="sub">Archaeology</div><div class="kv"><div class="nt">⛏ ${esc(r.archaeology)}</div></div>`:""}
-   ${r.christ?`<div class="sub">Pointing to Christ</div><div class="prayer" style="font-style:normal;font-family:var(--sans);font-size:15px">${esc(r.christ)}</div>`:""}
-   ${r.lesson?`<div class="sub">For today</div><div class="reflect">${esc(r.lesson)}</div>`:""}
-   ${L(r.questions).length?`<div class="sub">Reflect</div><ol class="qs">${L(r.questions).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
-   ${L(r.related).length?`<div class="sub">Travel on to</div><div class="chips">${L(r.related).map(p=>`<button class="chip" data-place="${esc(p)}"><span class="pin"></span> ${esc(p)}</button>`).join("")}</div>`:""}
-   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="savePlace">${saved?"★ Saved":"☆ Save place"}</button><a class="btn sm" rel="noopener" data-ext="1" href="${yt(r.name+" Bible archaeology")}">▶ Videos</a><button class="btn sm" data-act="askPlace">💬 Ask Helper</button><button class="btn sm ghost" data-act="closePlace">✕ Close</button></div></div>`;
+   `;
 }
 /* Turn "Genesis 12:1–9" into a tappable link that opens the reader */
 function parseRef(ref){
@@ -3751,7 +3803,7 @@ function applyStyle(){
   document.body.style.setProperty("--accent",(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   document.body.style.setProperty("--accent2",(dark?ACCENT2_DARK:ACCENT2)[th]||(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   if(sanct){const c=isCath();document.body.style.setProperty("--accent",c?"#f5c86a":"#e8c27a");document.body.style.setProperty("--accent2",c?"#c084fc":"#c9a0ff")}
-  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=isCath()?"#06050d":sanct?"#0c0915":rad?"#07051a":dark?"#000000":"#f5f5f7";
+  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=isCath()?"#03121a":sanct?"#0c0915":rad?"#07051a":dark?"#000000":"#f5f5f7";
   applyPic();
   if(typeof BGX!=="undefined"){if(modern){if(BGX.mode!=="minimal")BGX.set("minimal")}else if(BGX.mode!==(S.bg||"constellation"))BGX.set(S.bg||"constellation")}
 }
@@ -4633,10 +4685,10 @@ votdPic();renderWalk();
   }
   function facetsURL(){const r=rng(97531);const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 170" preserveAspectRatio="none"><g stroke="rgba(0,0,0,.55)" stroke-width="1.6">${shards(140,170,3,4,r,()=>`rgba(255,255,255,${(r()*.5).toFixed(2)})`)}</g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
   // build layers
-  const sky=document.createElement("div");sky.id="cathSky";sky.setAttribute("aria-hidden","true");sky.innerHTML=`<div class="tint"></div><div class="glow"></div><div class="rays"></div><canvas></canvas><div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#0c0716"/></linearGradient><linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d2a"/><stop offset="1" stop-color="#07040d"/></linearGradient><linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2350"/><stop offset="1" stop-color="#140a1f"/></linearGradient><linearGradient id="rim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".25" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><radialGradient id="wool" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3e9dc"/><stop offset="1" stop-color="#d8c6b4"/></radialGradient></defs><path d="M0 300 C60 270 120 262 190 270 C260 278 330 262 400 248 L400 420 L0 420Z" fill="url(#hill1)" opacity=".85"/><circle class="sc-halo" cx="186" cy="214" r="46" fill="url(#halo)"/><circle cx="186" cy="214" r="24" fill="none" stroke="#ffe3a0" stroke-width="2.2" opacity=".85"/><g><path d="M176 202 C176 190 186 184 195 188 C203 191 205 201 202 210 C200 218 196 224 190 227 C184 229 178 224 176 216 C175 211 175 206 176 202Z" fill="#1d1129"/><path d="M174 205 C170 214 168 228 172 238 L182 232 C178 224 177 214 178 206Z" fill="#1d1129"/><path d="M190 226 C194 230 198 236 197 242 L186 240Z" fill="#1d1129"/><path d="M168 236 C178 228 200 228 210 238 C222 250 232 268 246 282 C254 290 258 296 254 302 C248 306 238 300 230 292 L222 286 C226 300 230 318 232 336 L252 340 C258 342 258 350 250 352 L146 352 C138 352 136 344 142 338 C146 322 150 300 154 282 C156 264 160 246 168 236Z" fill="url(#robe)"/><path d="M210 238 C222 250 232 268 246 282 C254 290 258 296 254 302" fill="none" stroke="url(#rim)" stroke-width="3"/><path d="M232 336 L252 340 C258 342 258 350 250 352" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="2"/><path d="M246 282 C252 288 260 292 268 292 C274 292 276 298 270 300 C262 302 252 300 246 296Z" fill="#2b1838"/></g><g><ellipse cx="300" cy="320" rx="38" ry="24" fill="url(#wool)"/><circle cx="276" cy="312" r="10" fill="#fff"/><circle cx="290" cy="302" r="11" fill="#fff"/><circle cx="308" cy="300" r="11" fill="#fbf4ea"/><circle cx="324" cy="308" r="10" fill="#f3e9dc"/><circle cx="332" cy="322" r="9" fill="#efe3d4"/><ellipse cx="272" cy="302" rx="12" ry="14" fill="#f6ede2" transform="rotate(-20 272 302)"/><ellipse cx="266" cy="306" rx="7" ry="9" fill="#e8d9c8" transform="rotate(-20 266 306)"/><ellipse cx="282" cy="292" rx="7" ry="3.5" fill="#e6d4c0" transform="rotate(-35 282 292)"/><circle cx="268" cy="300" r="1.8" fill="#2a1a12"/><rect x="282" y="336" width="6" height="16" rx="3" fill="#e6d8c8"/><rect x="296" y="338" width="6" height="14" rx="3" fill="#e6d8c8"/><rect x="312" y="337" width="6" height="15" rx="3" fill="#e0d0be"/><rect x="324" y="334" width="6" height="18" rx="3" fill="#e0d0be"/></g><path d="M0 346 C80 336 150 344 220 350 C290 356 350 344 400 338 L400 420 L0 420Z" fill="url(#hill2)"/><path d="M40 346 l3-10 2 10M70 343 l2-8 3 8M120 345 l3-9 2 9M330 342 l2-9 3 9M365 340 l3-10 2 10" stroke="#2a1640" stroke-width="2" fill="none"/></svg></div>`;document.body.prepend(sky);
+  const sky=document.createElement("div");sky.id="cathSky";sky.setAttribute("aria-hidden","true");sky.innerHTML=`<div class="tint"></div><div class="glow"></div><div class="rays"></div><canvas></canvas>`;document.body.prepend(sky);
   const beam=document.createElement("div");beam.id="cathBeam";beam.innerHTML="<i></i>";document.body.appendChild(beam);
   const defs=document.createElementNS("http://www.w3.org/2000/svg","svg");defs.setAttribute("width","0");defs.setAttribute("height","0");defs.style.position="absolute";
-  defs.innerHTML=`<defs><linearGradient id="cathRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82ff"/></linearGradient></defs>`;document.body.appendChild(defs);
+  defs.innerHTML=`<defs><linearGradient id="cathRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f6b73c"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>`;document.body.appendChild(defs);
   document.body.style.setProperty("--facets",facetsURL());
   function paintGlass(){const u=glassURL();document.querySelectorAll(".card.hero.votd").forEach(c=>c.style.setProperty("--glass",u))}
   function setSky(){const h=new Date().getHours();document.body.dataset.sky=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night"}
@@ -4644,7 +4696,7 @@ votdPic();renderWalk();
   // floating motes of light
   const cv=sky.querySelector("canvas"),cx=cv.getContext("2d");let W=0,H=0,motes=[];
   function size(){const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-  function spawn(y){const cols=["255,236,190","255,255,255","200,170,255","255,170,200","170,210,255"];return {x:Math.random()*W,y:y??H+10,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,dr:Math.random()*Math.PI*2,c:cols[Math.floor(Math.random()*cols.length)],tw:Math.random()*Math.PI*2}}
+  function spawn(y){const cols=["255,236,190","255,255,255","150,240,225","255,190,140","170,230,255"];return {x:Math.random()*W,y:y??H+10,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,dr:Math.random()*Math.PI*2,c:cols[Math.floor(Math.random()*cols.length)],tw:Math.random()*Math.PI*2}}
   size();addEventListener("resize",size);for(let i=0;i<46;i++)motes.push(spawn(Math.random()*H));
   function frame(){
     if(on()&&!document.hidden&&!RMo){cx.clearRect(0,0,W,H);
@@ -4668,7 +4720,7 @@ votdPic();renderWalk();
   ["pointerleave","pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest(".tile,.card.hero.votd");if(t)t.style.transform=""},true));
   // sparkles when tapping buttons
   document.addEventListener("pointerdown",e=>{if(!on()||RMo)return;const b=e.target.closest&&e.target.closest("button,.tile,.fy,a.btn");if(!b)return;
-    const cols=["#f5c86a","#ff2e63","#a855f7","#3b82ff","#14d39a"];for(let i=0;i<7;i++){const s=document.createElement("i");s.className="cath-spark";const a=Math.random()*Math.PI*2,d=18+Math.random()*26;
+    const cols=["#f6b73c","#ff7a45","#2dd4bf","#38bdf8","#fff4d6"];for(let i=0;i<7;i++){const s=document.createElement("i");s.className="cath-spark";const a=Math.random()*Math.PI*2,d=18+Math.random()*26;
       s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");s.style.setProperty("--c",cols[i%5]);document.body.appendChild(s);setTimeout(()=>s.remove(),750)}},{passive:true});
 })();
 </script>
@@ -4779,6 +4831,27 @@ votdPic();renderWalk();
 })();
 </script>
 <script>
+/* ---------- Home header picture: use your own photo (kept on this phone + your private backup) ---------- */
+(function(){
+  const img=document.querySelector("#sceneHero .sh-art img"),credit=document.querySelector("#sceneHero .sh-credit");if(!img)return;
+  const DEF=img.getAttribute("src");
+  function apply(){let p="";try{p=localStorage.getItem("db-heropic")||""}catch(e){}
+    if(p){img.style.display="";img.src=p;if(credit)credit.hidden=true}else{img.src=DEF;if(credit)credit.hidden=false}}
+  apply();
+  document.addEventListener("click",e=>{
+    if(e.target.closest&&e.target.closest("#heroPick")){e.stopPropagation();let has=false;try{has=!!localStorage.getItem("db-heropic")}catch(x){}
+      openSheet(`<div class="label"><span class="dot"></span>Home header picture</div><p style="line-height:1.5;margin:8px 0 14px">Pick any picture from your phone for the top of Home. It stays private on your phone (and in your backup).</p>
+        <button class="btn gold" id="heroChoose" style="width:100%">📷 Choose from my photos</button>${has?`<button class="btn" id="heroReset" style="width:100%;margin-top:8px">↺ Use the default painting</button>`:""}`)}
+    if(e.target.closest&&e.target.closest("#heroChoose")){document.getElementById("heroFile").click()}
+    if(e.target.closest&&e.target.closest("#heroReset")){try{localStorage.removeItem("db-heropic")}catch(x){}apply();closeSheet();toast("Default picture back ✓")}
+  });
+  document.getElementById("heroFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      let d=c.toDataURL("image/jpeg",.82);try{localStorage.setItem("db-heropic",d)}catch(x){d=c.toDataURL("image/jpeg",.6);try{localStorage.setItem("db-heropic",d)}catch(y){toast("That picture is too big — try another");return}}
+      apply();closeSheet();toast("Header picture set ✓")};im.src=r.result};r.readAsDataURL(f);e.target.value=""});
+})();
+</script>
+<script>
 /* ---------- Cloud backup & restore ----------
    Every save is copied to the cloud under this phone's private backup code (DB-XXXX-XXXX-XXXX).
    On a new phone, or after browser data is cleared, enter the code to bring everything back.
@@ -4797,7 +4870,7 @@ votdPic();renderWalk();
     const out={};
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isData(k))out[k]=localStorage.getItem(k)}
     // A big custom background photo is skipped if it would make the backup too large
-    if(out["db-bgphoto"]&&JSON.stringify(out).length>3500000)delete out["db-bgphoto"];
+    if(out["db-bgphoto"]&&JSON.stringify(out).length>3500000)delete out["db-bgphoto"];if(out["db-heropic"]&&JSON.stringify(out).length>3800000)delete out["db-heropic"];
     return out;
   }
   function applyData(data){
