@@ -661,7 +661,7 @@ body.scrolled .brand small{opacity:0;height:0}
 
 /* =================== FUN TAPS =================== */
 .scripture{font-size:calc(22px*var(--fs,1))!important}
-.votd,#hello,#chTitle,.brand,#streak,.ring-wrap{cursor:pointer;-webkit-user-select:none;user-select:none}
+#hello,#chTitle,.brand,#streak,.ring-wrap{cursor:pointer;-webkit-user-select:none;user-select:none}.votd{cursor:pointer}
 #hello.flip{animation:flip .45s ease}
 @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0)}}
 .spin1{animation:spin1 .7s cubic-bezier(.3,1.4,.5,1)}
@@ -1666,6 +1666,27 @@ body.cathedral.sanctuary .sheet{background:linear-gradient(180deg,#1d1640,#0c0a1
 .cath-spark{position:fixed;z-index:60;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 20px var(--c,#f5c86a);animation:cathSpark .7s ease-out forwards}
 @keyframes cathSpark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){body.cathedral *,#cathSky *{animation:none!important}#cathBeam{display:none!important}}
+
+/* Explore: all 9 fit on screen as a 3×3 grid */
+body.sanctuary .tiles,body.sanctuary.modern:not(.haspic) .tiles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;overflow:visible!important;margin:0 0 8px!important;padding:0!important;scroll-snap-type:none}
+body.sanctuary .tile{flex:none!important;min-height:104px!important;padding:12px 10px!important;border-radius:20px!important;justify-content:flex-end;align-items:flex-start}
+body.sanctuary .tile .ti{top:10px!important;left:10px!important;font-size:28px!important}
+body.sanctuary .tile b{font-size:15px!important;line-height:1.15}
+body.sanctuary .tile small{display:none!important}
+@media (max-width:350px){body.sanctuary .tile{min-height:92px!important}body.sanctuary .tile b{font-size:13.5px!important}}
+/* =================== HIGHLIGHT ANYTHING =================== */
+mark.umark{color:inherit;border-radius:4px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;transition:background .3s}
+mark.umark.hl-pop{animation:hlPop .6s ease}
+@keyframes hlPop{30%{filter:brightness(1.6);box-shadow:0 0 0 3px currentColor}}
+#markBar{position:fixed;z-index:70;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:999px;background:rgba(20,16,36,.96);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.55);color:#fff;font-size:13px;opacity:0;transform:translateY(6px) scale(.96)}
+#markBar.in{opacity:1;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.3,1.4,.5,1)}
+#markBar .mb-l{font-weight:700;font-size:12px;opacity:.8;padding:0 2px}
+#markBar .mb-dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0}
+#markBar .mb-dot.hl-yellow{background:#ffd640}#markBar .mb-dot.hl-green{background:#50dc8c}#markBar .mb-dot.hl-blue{background:#5aaaff}#markBar .mb-dot.hl-pink{background:#ff6eaa}#markBar .mb-dot.hl-purple{background:#aa78ff}
+#markBar .mb-dot.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+#markBar .mb-b{white-space:nowrap;background:rgba(255,255,255,.1);border:0;color:#fff;font:inherit;font-weight:600;padding:6px 10px;border-radius:999px}
+#markBar .mb-x{color:#ff9a9a}
+.scripture,.prose,.devo,.verse,.snote,#chText,#sheetBody{-webkit-user-select:text;user-select:text}
 /* =================== DAILY WALK (guided quiet time, all designs) =================== */
 .walk-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .walk-ring{flex:none;width:54px;height:54px;position:relative}
@@ -4561,6 +4582,112 @@ votdPic();renderWalk();
   document.addEventListener("pointerdown",e=>{if(!on()||RMo)return;const b=e.target.closest&&e.target.closest("button,.tile,.fy,a.btn");if(!b)return;
     const cols=["#f5c86a","#ff2e63","#a855f7","#3b82ff","#14d39a"];for(let i=0;i<7;i++){const s=document.createElement("i");s.className="cath-spark";const a=Math.random()*Math.PI*2,d=18+Math.random()*26;
       s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");s.style.setProperty("--c",cols[i%5]);document.body.appendChild(s);setTimeout(()=>s.remove(),750)}},{passive:true});
+})();
+</script>
+<script>
+/* ---------- Highlight anything: select words or sentences anywhere, pick a color, it's saved ---------- */
+(function(){
+  const COLORS=["yellow","green","blue","pink","purple"];
+  const norm=s=>String(s||"").replace(/\s+/g," ");
+  const list=()=>(S.marks=S.marks||[]);
+  const bar=document.createElement("div");bar.id="markBar";bar.hidden=true;document.body.appendChild(bar);
+  let pending=null,editing=null;
+  function rootOf(node){const el=node&&(node.nodeType===1?node:node.parentElement);if(!el)return null;
+    if(el.closest("input,textarea,select,button,nav,header,#markBar,.toast,#hlList,.hl-item"))return null;
+    return el.closest("#sheetBody")||el.closest(".view")}
+  function where(el){
+    const sec=el.closest(".view");const tab=sec?sec.id.slice(2):"";
+    if(el.closest("#chText")&&typeof refName==="function")return {w:refName(),go:`data-open="${cur.bi}:${cur.c}"`};
+    if(el.closest("#devoCard")){const t=(document.querySelector("#devoBody h2")||{}).textContent||"";return {w:`Devotional${t?" · "+t:""} · ${todayKey()}`,go:`data-go="devo"`}}
+    if(el.closest(".votd"))return {w:"Verse of the day · "+((document.getElementById("votdRef")||{}).textContent||""),go:""};
+    if(el.closest("#sheetBody")){const h=document.querySelector("#sheetBody h2,#sheetBody .plan-title,#sheetBody .label,#sheetBody h3");return {w:(h?h.textContent.trim():"Saved from a page").slice(0,80),go:""}}
+    const names={today:"Home",read:"Bible",study:"Discover",ask:"Guide",journal:"Me"};
+    const h=sec&&[...sec.querySelectorAll("h2,.hello,.plan-title")].find(x=>x.offsetParent&&x.getBoundingClientRect().top<el.getBoundingClientRect().top);
+    return {w:[names[tab]||"Daily Bread",h&&h.textContent.trim()].filter(Boolean).join(" · ").slice(0,90),go:tab?`data-tab-go="${tab}"`:""};
+  }
+  // collect text nodes of a root with running offsets
+  function textMap(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("input,textarea,button,script,style,#markBar,nav,select")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];let s="",n;while((n=w.nextNode())){nodes.push([n,s.length]);s+=n.nodeValue}return {nodes,s}}
+  function wrapRange(nodes,start,end,m){
+    for(const [n,o] of nodes){const L=n.nodeValue.length;if(o+L<=start||o>=end)continue;
+      const a=Math.max(0,start-o),b=Math.min(L,end-o);if(b<=a||!n.nodeValue.slice(a,b).trim())continue;
+      let t=n;if(a>0)t=t.splitText(a);if(b-a<t.nodeValue.length)t.splitText(b-a);
+      const mk=document.createElement("mark");mk.className="umark hl-"+m.c;mk.dataset.mid=m.id;t.parentNode.insertBefore(mk,t);mk.appendChild(t)}
+  }
+  function apply(){
+    const roots=[document.querySelector(".view.on"),document.getElementById("sheetBody")].filter(Boolean);
+    roots.forEach(root=>{
+      root.querySelectorAll("mark.umark").forEach(mk=>{if(!list().some(m=>m.id===mk.dataset.mid)){const p=mk.parentNode;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);mk.remove();p.normalize()}});
+      const ms=list();if(!ms.length)return;
+      for(const m of ms){if(root.querySelector(`mark.umark[data-mid="${m.id}"]`))continue;
+        const {nodes,s}=textMap(root);if(!s.includes(m.t))continue;
+        let idx=-1,best=-1,from=0;while((idx=s.indexOf(m.t,from))>=0){const pre=norm(s.slice(Math.max(0,idx-40),idx)),suf=norm(s.slice(idx+m.t.length,idx+m.t.length+40));
+          const score=(m.pre&&pre.endsWith(norm(m.pre).slice(-25))?2:0)+(m.suf&&suf.startsWith(norm(m.suf).slice(0,25))?2:0);if(best<0||score>best.score)best={i:idx,score};from=idx+1}
+        if(best&&best.i>=0&&(best.score>0||m.t.length>=12))wrapRange(nodes,best.i,best.i+m.t.length,m)}
+    });
+  }
+  let apT=null,applying=false;function schedule(){clearTimeout(apT);apT=setTimeout(()=>{applying=true;try{apply()}catch(e){}applying=false},250)}
+  new MutationObserver(()=>{if(!applying)schedule()}).observe(document.body,{childList:true,subtree:true,characterData:false});
+  // toolbar
+  function showBar(rect,html){bar.innerHTML=html;bar.hidden=false;const bw=bar.offsetWidth,bh=bar.offsetHeight;
+    let top=rect.bottom+12;if(top+bh>innerHeight-100)top=Math.max(70,rect.top-bh-12);
+    bar.style.top=top+"px";bar.style.left=Math.max(8,Math.min(innerWidth-bw-8,rect.left+rect.width/2-bw/2))+"px";bar.classList.remove("in");void bar.offsetWidth;bar.classList.add("in")}
+  function hideBar(){bar.hidden=true;pending=null;editing=null}
+  const dots=(sel)=>COLORS.map(c=>`<button class="mb-dot hl-${c} ${sel===c?"on":""}" data-mc="${c}" aria-label="${c}"></button>`).join("");
+  document.addEventListener("selectionchange",()=>{clearTimeout(showBar.t);showBar.t=setTimeout(()=>{
+    const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){if(pending&&!bar.contains(document.activeElement))hideBar();return}
+    const r=sel.getRangeAt(0),txt=r.toString();if(txt.trim().length<2||txt.length>1500)return;
+    const root=rootOf(r.commonAncestorContainer);if(!root)return;
+    const {nodes,s}=textMap(root);const pos=(node,off)=>{const e=nodes.find(([n])=>n===node);return e?e[1]+off:-1};
+    let st=pos(r.startContainer,r.startOffset),en=pos(r.endContainer,r.endOffset);
+    if(st<0||en<0){st=s.indexOf(txt);en=st+txt.length}if(st<0)return;
+    while(st<en&&/\s/.test(s[st]))st++;while(en>st&&/\s/.test(s[en-1]))en--;
+    const el=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+    pending={root,t:s.slice(st,en),pre:s.slice(Math.max(0,st-40),st),suf:s.slice(en,en+40),...where(el)};editing=null;
+    showBar(r.getBoundingClientRect(),`<span class="mb-l">Highlight</span>${dots()}<button class="mb-b" data-mact="copy">Copy</button>`);
+  },350)});
+  function addMark(c,withNote){
+    if(!pending)return;const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:pending.t,pre:pending.pre,suf:pending.suf,c,w:pending.w,go:pending.go,at:todayKey(),ts:Date.now()};
+    list().unshift(m);if(list().length>600)S.marks.length=600;markActive();save();
+    try{getSelection().removeAllRanges()}catch(e){}hideBar();applying=true;try{apply()}catch(e){}applying=false;
+    buzz&&buzz(12);toast("Highlighted ✓ · saved to Me → Highlights");
+    const mk=document.querySelector(`mark.umark[data-mid="${m.id}"]`);if(mk){mk.classList.add("hl-pop")}
+    if(withNote)noteFor(m.id);
+  }
+  function noteFor(id){const m=list().find(x=>x.id===id);if(!m)return;
+    openSheet(`<div class="label"><span class="dot"></span>Note on your highlight</div><div class="saved-v hl hl-${m.c}" style="font-size:17px;margin:8px 0 12px">“${esc(m.t)}”</div>
+      <textarea id="mNoteIn" rows="4" placeholder="Why this stood out, a prayer, a question…">${esc(m.n||"")}</textarea>
+      <button class="btn gold" id="mNoteSave" style="width:100%;margin-top:10px">Save note</button>`);
+    document.getElementById("mNoteSave").onclick=()=>{m.n=document.getElementById("mNoteIn").value.trim();save();closeSheet();toast("Note saved ✓");if(typeof renderHighlights==="function")renderHighlights()}}
+  document.addEventListener("click",e=>{
+    const mb=e.target.closest&&e.target.closest("#markBar [data-mc],#markBar [data-mact]");
+    if(mb){e.preventDefault();e.stopPropagation();
+      if(mb.dataset.mc){if(editing){const m=list().find(x=>x.id===editing);if(m){m.c=mb.dataset.mc;save();document.querySelectorAll(`mark.umark[data-mid="${m.id}"]`).forEach(x=>x.className="umark hl-"+m.c)}hideBar();return}return addMark(mb.dataset.mc)}
+      const a=mb.dataset.mact;
+      if(a==="copy"){const t=pending?pending.t:(list().find(x=>x.id===editing)||{}).t;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Copied ✓"));hideBar()}
+      if(a==="note"){const id=editing;hideBar();noteFor(id)}
+      if(a==="del"){S.marks=list().filter(x=>x.id!==editing);save();hideBar();applying=true;try{apply()}catch(err){}applying=false;toast("Highlight removed")}
+      return}
+    const mk=e.target.closest&&e.target.closest("mark.umark");
+    if(mk&&!(getSelection()&&!getSelection().isCollapsed)){e.preventDefault();e.stopPropagation();const m=list().find(x=>x.id===mk.dataset.mid);if(!m)return;editing=m.id;pending=null;
+      showBar(mk.getBoundingClientRect(),`${dots(m.c)}<button class="mb-b" data-mact="note">${m.n?"📝 Note":"＋ Note"}</button><button class="mb-b" data-mact="copy">Copy</button><button class="mb-b mb-x" data-mact="del">Remove</button>`);return}
+    if(!bar.hidden&&!bar.contains(e.target))setTimeout(()=>{const s=getSelection();if(!s||s.isCollapsed)hideBar()},10);
+    const tg=e.target.closest&&e.target.closest("[data-tab-go]");if(tg){show(tg.dataset.tabGo)}
+  },true);
+  addEventListener("scroll",()=>{if(!bar.hidden&&editing)hideBar()},{passive:true});
+  // show them in Me → Highlights & notes
+  const _rh=renderHighlights;renderHighlights=function(){
+    _rh.apply(this,arguments);const el=document.getElementById("hlList");if(!el)return;
+    const f=el.dataset.f||"all",ms=list().filter(m=>f==="all"||(f==="notes"?m.n:m.c===f));if(!ms.length)return;
+    if(el.querySelector(".muted")&&!el.querySelector(".hl-item"))el.innerHTML="";
+    el.insertAdjacentHTML("afterbegin",`<div class="sub" style="margin-top:0">My highlights · ${ms.length}</div>`+ms.slice(0,150).map(m=>`<div class="hl-item bar-${m.c}">
+      <div class="d">${esc(m.w||"Daily Bread")} · ${esc(m.at||"")}</div>
+      <div class="saved-v hl hl-${m.c}" style="font-size:16.5px">“${esc(m.t)}”</div>${m.n?`<div class="hl-note">📝 ${esc(m.n)}</div>`:""}
+      <div class="row" style="margin-top:6px">${m.go?`<button class="btn sm" ${m.go}>↗ Go there</button>`:""}<button class="btn sm" data-mnote="${m.id}">${m.n?"Edit note":"＋ Note"}</button><button class="btn sm ghost" data-mdel="${m.id}">Remove</button></div></div>`).join("")+(el.querySelector(".hl-item:not([data-um])")?`<div class="sub">Verses & notes</div>`:""));
+  };
+  document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest("[data-mdel],[data-mnote]");if(!d)return;
+    if(d.dataset.mdel){S.marks=list().filter(x=>x.id!==d.dataset.mdel);save();toast("Removed");renderHighlights()}else noteFor(d.dataset.mnote)});
+  schedule();
 })();
 </script>
 <script>
