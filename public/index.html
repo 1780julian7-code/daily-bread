@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Daily Bread — Bible Companion</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
 <script>
 /* Standalone adapter: gives the app the same AI, storage, user and speech
    features it uses inside Claude, backed by this site's own /api/ai function
@@ -1809,6 +1809,10 @@ body.sanctuary .tile small{display:none!important}
 .cc-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--b);font-size:17px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5);animation:ccPulse 2.4s ease-in-out infinite}
 @keyframes ccPulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.18),0 8px 20px -6px rgba(0,0,0,.5)}}
 @media (prefers-reduced-motion:reduce){.cc-ic,.cc-art::after,.cc-play{animation:none!important}}
+
+/* =================== LOGO: black cross, red heart on white =================== */
+.brand .logo,body.modern .brand .logo,body.sanctuary .brand .logo,body.cathedral .brand .logo,body.radiant .brand .logo{background:#fff!important;animation:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.6)!important;padding:3px}
+.brand .logo svg.logo-mark{width:100%!important;height:100%!important;stroke:none!important;filter:none!important}
 /* =================== HIGHLIGHT ANYTHING =================== */
 mark.umark{color:inherit;border-radius:4px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;transition:background .3s}
 mark.umark.hl-pop{animation:hlPop .6s ease}
@@ -1876,7 +1880,7 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5v19M6.5 8h11"/></svg></div>
+      <div class="logo"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M54 41 C60 31 70 26.5 76.5 28.5 C85.5 32 85.5 45 79 55.5 C72.5 67 62.5 77.5 53.5 88 C60 76 69.5 63.5 74 53 C78 43.5 76.5 35.5 70.5 34.5 C64.5 33.6 58.5 38 54 41 Z" fill="#d61f2c"/><rect x="46" y="5" width="8.6" height="81" rx="1.2" fill="#111"/><rect x="27" y="18.5" width="46.5" height="8" rx="1.2" fill="#111"/><path d="M67 51.5 C57 49 47 30 34.5 29.5 C21.5 29 15.5 42.5 21.5 56.5 C28 71 44.5 83 53 97 C47.5 84.5 33.5 72 28.5 58.5 C24.5 47.5 28 36.5 36 36.5 C44.5 36.5 54 49.5 67 51.5 Z" fill="#d61f2c" stroke="#fff" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round"/></svg></div>
       <div><h1>Daily<span>Bread</span></h1><small>Bible companion</small></div>
     </div>
     <div class="hdr-r"><button class="theme-btn" data-act="themes" aria-label="Change theme">🎨</button><div class="streak" id="streak"><span class="flame">🔥</span><span id="streakN">0</span><span class="sl">day streak</span></div></div>
