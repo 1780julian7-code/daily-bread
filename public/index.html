@@ -1705,54 +1705,54 @@ body.cathedral .sh-sun{bottom:auto!important;top:-60px;opacity:.6;mix-blend-mode
 body.cathedral .sh-sky{display:block}
 
 /* =================== OCEAN LIGHT colors (sunset gold over deep sea teal) =================== */
-body.cathedral[data-theme]{--bg:#03121a;--line:rgba(45,212,191,.2);--text:#f4fbfc;--text2:#d9eef0;--muted:#9fc3c9;
-  --gold:#f6b73c;--gold2:#f6b73c;--accent:#f6b73c;--accent2:#2dd4bf;
-  --ruby:#ff7a45;--ameth:#f6b73c;--sapph:#14b8c4;--emer:#2dd4bf;
-  --jewel:linear-gradient(120deg,#ff7a45,#f6b73c 35%,#2dd4bf 68%,#0e7490);
-  --foil:linear-gradient(100deg,#ffe6a8 0%,#f6b73c 25%,#fff4d6 45%,#ff9a4a 62%,#f6b73c 80%,#ffe6a8 100%)}
-html:has(body.cathedral){background:#03121a!important}
-body.cathedral #cathSky{background:linear-gradient(180deg,#2b1a3d 0%,#7a2e45 10%,#d4572e 20%,#f5a83e 28%,#1b7a86 38%,#0d4a5a 55%,#062a36 75%,#03121a 100%)!important;background-size:100% 160%!important;animation:oceanSky 30s ease-in-out infinite alternate!important}
+body.cathedral[data-theme]{--bg:var(--obg);--line:color-mix(in srgb,var(--o3) 20%,transparent);--text:#f4fbfc;--text2:#d9eef0;--muted:#9fc3c9;
+  --gold:var(--o2);--gold2:var(--o2);--accent:var(--o2);--accent2:var(--o3);
+  --ruby:var(--o1);--ameth:var(--o2);--sapph:var(--o3);--emer:var(--o3);
+  --jewel:linear-gradient(120deg,var(--o1),var(--o2) 35%,var(--o3) 68%,var(--o4));
+  --foil:linear-gradient(100deg,#ffe6a8 0%,var(--o2) 25%,#fff4d6 45%,#ff9a4a 62%,var(--o2) 80%,#ffe6a8 100%)}
+
+body.cathedral #cathSky{background:linear-gradient(180deg,color-mix(in srgb,var(--obg) 70%,var(--o1)) 0%,color-mix(in srgb,var(--o1) 55%,var(--obg)) 10%,var(--o1) 20%,var(--o2) 28%,color-mix(in srgb,var(--o3) 55%,var(--obg)) 38%,color-mix(in srgb,var(--o4) 70%,var(--obg)) 55%,color-mix(in srgb,var(--o4) 35%,var(--obg)) 75%,var(--obg) 100%)!important;background-size:100% 160%!important;animation:oceanSky 30s ease-in-out infinite alternate!important}
 @keyframes oceanSky{from{background-position:0 0}to{background-position:0 100%}}
-#cathSky .tint{background:linear-gradient(180deg,rgba(3,18,26,.35),rgba(3,18,26,.55) 50%,rgba(3,18,26,.75))!important}
-body.cathedral #cathSky .glow{background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,122,69,.25) 40%,transparent 70%)!important;top:-10vh!important;bottom:auto!important}
-body.cathedral.sanctuary.modern .card{background:linear-gradient(160deg,rgba(8,42,54,.86),rgba(3,18,26,.9))!important;border-color:rgba(45,212,191,.22)!important}
-body.cathedral.sanctuary .card.hero.votd{background:linear-gradient(160deg,rgba(8,42,54,.9),rgba(3,18,26,.92))!important;border-color:rgba(246,183,60,.45)!important}
+#cathSky .tint{background:linear-gradient(180deg,rgba(var(--obgr),.35),rgba(var(--obgr),.55) 50%,rgba(var(--obgr),.75))!important}
+body.cathedral #cathSky .glow{background:radial-gradient(circle,rgba(255,214,140,.55),color-mix(in srgb,var(--o1) 25%,transparent) 40%,transparent 70%)!important;top:-10vh!important;bottom:auto!important}
+body.cathedral.sanctuary.modern .card{background:linear-gradient(160deg,rgba(var(--ocard),.86),rgba(var(--obgr),.9))!important;border-color:color-mix(in srgb,var(--o3) 22%,transparent)!important}
+body.cathedral.sanctuary .card.hero.votd{background:linear-gradient(160deg,rgba(var(--ocard),.9),rgba(var(--obgr),.92))!important;border-color:color-mix(in srgb,var(--o2) 45%,transparent)!important}
 body.cathedral .label{color:#bfe3e6}
-body.cathedral .label .dot{box-shadow:0 0 10px #2dd4bf!important}
-body.cathedral.sanctuary:not(.nav-top) nav.tabs{background:rgba(3,22,30,.85)!important;border-color:rgba(246,183,60,.3)!important}
-body.cathedral .nav-orb{box-shadow:0 8px 24px -6px rgba(255,122,69,.8),0 0 18px rgba(45,212,191,.45)!important}
+body.cathedral .label .dot{box-shadow:0 0 10px var(--o3)!important}
+body.cathedral.sanctuary:not(.nav-top) nav.tabs{background:rgba(var(--obgr),.85)!important;border-color:color-mix(in srgb,var(--o2) 30%,transparent)!important}
+body.cathedral .nav-orb{box-shadow:0 8px 24px -6px color-mix(in srgb,var(--o1) 80%,transparent),0 0 18px color-mix(in srgb,var(--o3) 45%,transparent)!important}
 body.cathedral.sanctuary.modern nav.tabs button{color:#9fc3c9!important}
 body.cathedral.sanctuary.modern nav.tabs button.on{color:#06222b!important}
 body.cathedral.sanctuary.modern nav.tabs button.on svg{filter:none!important}
-body.cathedral #studyMode.icotabs{background:rgba(3,22,30,.75)!important}
-body.cathedral #studyMode.icotabs button.on,body.cathedral.sanctuary.modern #studyMode.icotabs button.on{color:#06222b!important;box-shadow:0 8px 20px -8px rgba(255,122,69,.8)!important}
-body.cathedral .streak{background:linear-gradient(135deg,rgba(255,122,69,.25),rgba(246,183,60,.18))!important;border-color:rgba(246,183,60,.45)!important;color:#ffe0a8!important}
-body.cathedral .ss.s1{border-color:rgba(255,122,69,.5)!important}body.cathedral .ss.s2{border-color:rgba(246,183,60,.5)!important}body.cathedral .ss.s3{border-color:rgba(45,212,191,.5)!important}
-body.cathedral .ss{background:rgba(3,22,30,.75)!important}
-body.cathedral .smart{background:rgba(3,22,30,.8)!important;border-color:rgba(246,183,60,.3)!important}
-body.cathedral .smart:focus-within{box-shadow:0 0 0 3px rgba(45,212,191,.35),0 0 30px rgba(45,212,191,.3)!important}
-body.cathedral .chip.on,body.cathedral .chip:hover{background:linear-gradient(120deg,rgba(255,122,69,.3),rgba(45,212,191,.3))!important;border-color:rgba(45,212,191,.6)!important}
+body.cathedral #studyMode.icotabs{background:rgba(var(--obgr),.75)!important}
+body.cathedral #studyMode.icotabs button.on,body.cathedral.sanctuary.modern #studyMode.icotabs button.on{color:#06222b!important;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--o1) 80%,transparent)!important}
+body.cathedral .streak{background:linear-gradient(135deg,color-mix(in srgb,var(--o1) 25%,transparent),color-mix(in srgb,var(--o2) 18%,transparent))!important;border-color:color-mix(in srgb,var(--o2) 45%,transparent)!important;color:#ffe0a8!important}
+body.cathedral .ss.s1{border-color:color-mix(in srgb,var(--o1) 50%,transparent)!important}body.cathedral .ss.s2{border-color:color-mix(in srgb,var(--o2) 50%,transparent)!important}body.cathedral .ss.s3{border-color:color-mix(in srgb,var(--o3) 50%,transparent)!important}
+body.cathedral .ss{background:rgba(var(--obgr),.75)!important}
+body.cathedral .smart{background:rgba(var(--obgr),.8)!important;border-color:color-mix(in srgb,var(--o2) 30%,transparent)!important}
+body.cathedral .smart:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--o3) 35%,transparent),0 0 30px color-mix(in srgb,var(--o3) 30%,transparent)!important}
+body.cathedral .chip.on,body.cathedral .chip:hover{background:linear-gradient(120deg,color-mix(in srgb,var(--o1) 30%,transparent),color-mix(in srgb,var(--o3) 30%,transparent))!important;border-color:color-mix(in srgb,var(--o3) 60%,transparent)!important}
 body.cathedral #musicFab{animation:cathEdge 6s linear infinite!important}
-body.cathedral .brand .logo{box-shadow:0 0 22px rgba(255,122,69,.55)!important}
-body.cathedral .sh-sky{background:linear-gradient(180deg,#2b1a3d,#d4572e 25%,#f5a83e 40%,#1b7a86 60%,#062a36)!important;background-size:100% 200%!important}
-body.cathedral .sh-color{background:linear-gradient(135deg,#ff7a45,#f6b73c 30%,#2dd4bf 60%,#0e7490 85%,#ff7a45)!important;background-size:400% 400%!important;opacity:.55!important}
-body.cathedral .sh-art::after{background:linear-gradient(180deg,rgba(3,18,26,.7) 0%,rgba(3,18,26,.1) 30%,rgba(3,18,26,0) 60%,rgba(3,18,26,.8) 100%)!important}
-body.cathedral .sh-halo{background:radial-gradient(circle,rgba(255,244,210,.6),rgba(246,183,60,.2) 45%,transparent 70%)!important}
-body.cathedral .sh-motes i{box-shadow:0 0 10px #fff,0 0 20px #2dd4bf!important}
+body.cathedral .brand .logo{box-shadow:0 0 22px color-mix(in srgb,var(--o1) 55%,transparent)!important}
+body.cathedral .sh-sky{background:linear-gradient(180deg,color-mix(in srgb,var(--obg) 60%,var(--o1)),var(--o1) 25%,var(--o2) 40%,color-mix(in srgb,var(--o3) 60%,var(--o4)) 60%,color-mix(in srgb,var(--o4) 50%,var(--obg)))!important;background-size:100% 200%!important}
+body.cathedral .sh-color{background:linear-gradient(135deg,var(--o1),var(--o2) 30%,var(--o3) 60%,var(--o4) 85%,var(--o1))!important;background-size:400% 400%!important;opacity:.55!important}
+body.cathedral .sh-art::after{background:linear-gradient(180deg,rgba(var(--obgr),.7) 0%,rgba(var(--obgr),.1) 30%,rgba(var(--obgr),0) 60%,rgba(var(--obgr),.8) 100%)!important}
+body.cathedral .sh-halo{background:radial-gradient(circle,rgba(255,244,210,.6),color-mix(in srgb,var(--o2) 20%,transparent) 45%,transparent 70%)!important}
+body.cathedral .sh-motes i{box-shadow:0 0 10px #fff,0 0 20px var(--o3)!important}
 /* Explore tiles in sunset and ocean tones */
 body.cathedral .t-read{background:linear-gradient(150deg,#ff9a4a,#c2410c)!important}
 body.cathedral .t-devo{background:linear-gradient(150deg,#ffd166,#f08a24)!important}
-body.cathedral .t-ask{background:linear-gradient(150deg,#2dd4bf,#0e7490)!important}
+body.cathedral .t-ask{background:linear-gradient(150deg,var(--o3),var(--o4))!important}
 body.cathedral .t-plans{background:linear-gradient(150deg,#38bdf8,#0c4a6e)!important}
-body.cathedral .t-courses{background:linear-gradient(150deg,#f6b73c,#b45309)!important}
+body.cathedral .t-courses{background:linear-gradient(150deg,var(--o2),#b45309)!important}
 body.cathedral .t-trivia{background:linear-gradient(150deg,#fb7185,#9f1239)!important}
 body.cathedral .t-people{background:linear-gradient(150deg,#14b8a6,#134e4a)!important}
 body.cathedral .t-places{background:linear-gradient(150deg,#f97316,#7c2d12)!important}
 body.cathedral .t-videos{background:linear-gradient(150deg,#0891b2,#083344)!important}
-body.cathedral .walk-steps::before{background:linear-gradient(180deg,#ff7a45,#f6b73c,#2dd4bf,#0e7490)}
-body.cathedral .wstep.done:nth-child(1) .wdot{background:#ff7a45;color:#ff7a45}body.cathedral .wstep.done:nth-child(2) .wdot{background:#f6b73c;color:#f6b73c}body.cathedral .wstep.done:nth-child(3) .wdot{background:#2dd4bf;color:#2dd4bf}body.cathedral .wstep.done:nth-child(4) .wdot{background:#0e9fb5;color:#0e9fb5}
-body.cathedral.sanctuary .sheet{background:linear-gradient(180deg,#0a3442,#03121a)!important;border-top-color:rgba(246,183,60,.45)!important}
-body.cathedral .sh-pick{position:absolute;right:12px;top:12px;z-index:3;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(3,18,26,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.cathedral .walk-steps::before{background:linear-gradient(180deg,var(--o1),var(--o2),var(--o3),var(--o4))}
+body.cathedral .wstep.done:nth-child(1) .wdot{background:var(--o1);color:var(--o1)}body.cathedral .wstep.done:nth-child(2) .wdot{background:var(--o2);color:var(--o2)}body.cathedral .wstep.done:nth-child(3) .wdot{background:var(--o3);color:var(--o3)}body.cathedral .wstep.done:nth-child(4) .wdot{background:var(--o4);color:var(--o4)}
+body.cathedral.sanctuary .sheet{background:linear-gradient(180deg,#0a3442,var(--obg))!important;border-top-color:color-mix(in srgb,var(--o2) 45%,transparent)!important}
+body.cathedral .sh-pick{position:absolute;right:12px;top:12px;z-index:3;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(var(--obgr),.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* page change: a beam of light sweeps across */
 #cathBeam{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 body.cathedral #cathBeam{display:block}
@@ -1813,6 +1813,21 @@ body.sanctuary .tile small{display:none!important}
 /* =================== LOGO: black cross, red heart on white =================== */
 .brand .logo,body.modern .brand .logo,body.sanctuary .brand .logo,body.cathedral .brand .logo,body.radiant .brand .logo{background:#fff!important;animation:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.6)!important;padding:3px}
 .brand .logo svg.logo-mark{width:100%!important;height:100%!important;stroke:none!important;filter:none!important}
+
+/* =================== ADMIN =================== */
+body:not(.is-admin) .adm-only{display:none!important}
+.adm-show{display:none!important}body.is-admin .adm-show{display:block!important}
+.adm-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px}
+.adm-tiles div{padding:12px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.adm-tiles b{display:block;font-size:28px;font-weight:800;color:var(--accent,var(--gold));line-height:1.1}
+.adm-tiles span{font-size:12px;color:var(--muted)}
+.adm-bars{display:flex;align-items:flex-end;gap:4px;height:110px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.adm-bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--accent,var(--gold)),var(--accent2,var(--gold)));min-height:3px;position:relative}
+.adm-bars i b{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;font-style:normal;color:var(--muted)}
+.adm-days{display:flex;gap:4px;font-size:9.5px;color:var(--muted);margin-top:4px}.adm-days span{flex:1;text-align:center}
+.adm-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.adm-row small{color:var(--muted);font-size:12px}
+.adm-pin{font-size:28px!important;letter-spacing:.4em;text-align:center}
 /* =================== HIGHLIGHT ANYTHING =================== */
 mark.umark{color:inherit;border-radius:4px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;transition:background .3s}
 mark.umark.hl-pop{animation:hlPop .6s ease}
@@ -2133,9 +2148,10 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
     <div class="card"><div class="label"><span class="dot"></span>Past entries</div><div id="pastNotes"></div></div>
     <div class="card">
       <div class="label"><span class="dot"></span>Settings</div>
-      <div class="field"><label>Your first name</label><input type="text" id="setName" placeholder="Optional"></div>
+      <div class="field"><label>Your first name</label><input type="text" id="setName" placeholder="Optional"><div class="tiny" style="margin-top:6px">If you add your name, the app's owner can see it along with how often you use Daily Bread.</div></div>
+      <button class="btn adm-show" data-admin-open style="width:100%;margin-bottom:12px">🛡️ Admin dashboard</button>
       <div class="field"><label>Reading plan</label><select id="setPlan"></select></div>
-      <div class="field"><label>Menu position</label>
+      <div class="field adm-only"><label>Menu position <small style="opacity:.7">· admin</small></label>
         <div class="seg" id="navSeg" style="margin:0"><button type="button" data-navpos="top">⬆ Top</button><button type="button" data-navpos="bottom">⬇ Bottom</button></div>
         <div class="tiny" style="margin-top:6px">Top keeps the menu clear of anything at the bottom of your screen.</div></div>
       <div class="field"><label>Bible translation</label><select id="setTrans"></select><div class="tiny" id="transNote" style="margin-top:6px"></div></div>
@@ -3190,7 +3206,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="gestures")return gestureGuide();
   if(t.classList.contains("tile")){const ti=t.querySelector(".ti");if(ti){ti.classList.remove("hop");void ti.offsetWidth;ti.classList.add("hop")}}
   if(t.dataset.themePick){S.theme=t.dataset.themePick;S.themeChosen=true;applyTheme(S.theme);save();document.querySelectorAll(".tcard").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(t.dataset.style){S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern()||isRadiant()||isSanct();$("#bgSection").hidden=isModern();return}
+  if(t.dataset.style){if(!document.body.classList.contains("is-admin"))return;S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern()||isRadiant()||isSanct();$("#bgSection").hidden=isModern();return}
   if(t.dataset.mode){S.appearance=t.dataset.mode;save();applyStyle();buzz(10);document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.picPick){const k=t.dataset.picPick;if(k==="photo"&&!myPhoto())return $("#picFile").click();S.bgPic=k;save();applyPic();buzz(10);document.querySelectorAll(".piccard").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.act==="changePhoto")return $("#picFile").click();
@@ -3783,7 +3799,7 @@ function applyPic(){
   const m=document.querySelector('meta[name="theme-color"]');if(m&&u)m.content="#071033";
   if(typeof bgFx==="function"){bgFx();if(u)shootLoop()}
 }
-function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(!S.lookV4){S.lookV4=1;S.style="radiant";ch=true}if(!S.lookV5){S.lookV5=1;S.style="sanctuary";S.navPos="bottom";ch=true}if(!S.lookV6){S.lookV6=1;S.style="cathedral";S.navPos="bottom";ch=true}if(ch)try{save()}catch(e){}}
+function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(!S.lookV4){S.lookV4=1;S.style="radiant";ch=true}if(!S.lookV5){S.lookV5=1;S.style="sanctuary";S.navPos="bottom";ch=true}if(!S.lookV6){S.lookV6=1;S.style="cathedral";S.navPos="bottom";ch=true}if(!S.lookV7){S.lookV7=1;S.theme="galilee";lsSet("db-theme","galilee");ch=true}if(ch)try{save()}catch(e){}}
 function setPhoto(file){
   if(!file)return;const r=new FileReader();
   r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
@@ -3794,6 +3810,7 @@ function setPhoto(file){
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
 function isModern(){const st=S.style||"cathedral";return st==="modern"||st==="radiant"||st==="sanctuary"||st==="cathedral"}
 function isCath(){return (S.style||"cathedral")==="cathedral"}
+const OPAL={galilee:["#ff7a45","#f6b73c","#2dd4bf","#0e7490","#03121a","8,42,54","3,18,26"],glory:["#ff4d6d","#ffd166","#4cc9f0","#1d4ed8","#050b1f","14,28,70","5,11,31"],royal:["#e9a23b","#f6d27a","#8aa6ff","#1d2b64","#060b1f","18,26,64","6,11,31"],aurora:["#ff7eb3","#ffcf5a","#8b7bff","#3fd6c0","#07061a","30,20,64","7,6,26"],eden:["#f9d342","#bef264","#34d399","#15803d","#04140b","10,45,25","4,20,11"],sunrise:["#ff3d77","#ffb347","#ff8a3d","#9d174d","#1a0812","64,16,34","26,8,18"],parchment:["#c2410c","#e9a23b","#e7c99a","#7c4a1a","#140c05","48,32,16","20,12,5"],snow:["#e0457b","#f6b73c","#4facfe","#6a4bff","#070a1f","22,26,66","7,10,31"]};
 function isRadiant(){return S.style==="radiant"}
 function isSanct(){const st=S.style||"cathedral";return st==="sanctuary"||st==="cathedral"}
 const TAB_NAMES={std:{today:"Today",read:"Read",study:"Study",ask:"Helper",journal:"Journal"},sanct:{today:"Home",read:"Bible",study:"Discover",ask:"Guide",journal:"Me"}};
@@ -3807,6 +3824,8 @@ function applyStyle(){
   document.body.style.setProperty("--accent",(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   document.body.style.setProperty("--accent2",(dark?ACCENT2_DARK:ACCENT2)[th]||(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   if(sanct){const c=isCath();document.body.style.setProperty("--accent",c?"#f5c86a":"#e8c27a");document.body.style.setProperty("--accent2",c?"#c084fc":"#c9a0ff")}
+  if(isCath()){const P=OPAL[document.body.dataset.theme]||OPAL.galilee;["--o1","--o2","--o3","--o4","--obg"].forEach((v,i)=>document.body.style.setProperty(v,P[i]));document.body.style.setProperty("--ocard",P[5]);document.body.style.setProperty("--obgr",P[6]);document.body.style.setProperty("--accent",P[1]);document.body.style.setProperty("--accent2",P[2]);document.body.style.setProperty("--gold",P[1]);
+    const m2=document.querySelector('meta[name="theme-color"]');if(m2)m2.content=P[4];try{document.documentElement.style.background=P[4]}catch(e){}}
   const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=isCath()?"#03121a":sanct?"#0c0915":rad?"#07051a":dark?"#000000":"#f5f5f7";
   applyPic();
   if(typeof BGX!=="undefined"){if(modern){if(BGX.mode!=="minimal")BGX.set("minimal")}else if(BGX.mode!==(S.bg||"constellation"))BGX.set(S.bg||"constellation")}
@@ -3816,11 +3835,11 @@ function themePicker(first){
   const cur=document.body.dataset.theme;
   const modern=isModern(),mode=S.appearance||"auto";
   openSheet(`<div style="font-size:38px">🎨</div><div class="plan-title" style="font-size:26px;margin:4px 0">${first?"Pick your new look":"Appearance"}</div>
-   <div class="sub" style="margin-top:10px">Design</div>
+   <div class="adm-only"><div class="sub" style="margin-top:10px">Design <small style="opacity:.7">· admin</small></div>
    <div class="seg" style="margin:0"><button data-style="cathedral" class="${isCath()?"on":""}">💎 Cathedral</button><button data-style="sanctuary" class="${isSanct()&&!isCath()?"on":""}">🕯️ Sanctuary</button><button data-style="radiant" class="${isRadiant()?"on":""}">🔥 Radiant</button><button data-style="modern" class="${modern&&!isRadiant()&&!isSanct()?"on":""}">✨ Clean</button><button data-style="glow" class="${!modern?"on":""}">🌌 Glow</button></div>
    <div id="modeRow" ${modern&&!isRadiant()&&!isSanct()?"":"hidden"}><div class="sub">Light or dark</div>
    <div class="seg" style="margin:0">${[["auto","📱 Auto"],["light","☀️ Light"],["dark","🌙 Dark"]].map(([k,l])=>`<button data-mode="${k}" class="${mode===k?"on":""}">${l}</button>`).join("")}</div></div>
-   <div class="sub">${modern?"Accent color":"Theme"}</div>
+   </div><div class="sub">Colors</div>
    <p class="muted" style="font-size:13.5px;line-height:1.5;margin-bottom:4px">Tap to preview instantly.</p>
    <div class="tgrid">${THEMES.map(t=>`<button class="tcard ${t.id===cur?"on":""}" data-theme-pick="${t.id}">
      <div class="pv" style="background:${t.bg}"><span class="bar2" style="background:${t.grad}"></span>${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
@@ -3829,7 +3848,7 @@ function themePicker(first){
    <div class="picgrid">${PICS.map(([k,l])=>`<button class="piccard ${k===(S.bgPic||"none")?"on":""}" data-pic-pick="${k}"><span class="pth" style="${k==="none"?"":`background-image:${picURL(k)}`}">${k==="none"?"⊘":k==="photo"&&!myPhoto()?"📷":""}</span><small>${l}</small></button>`).join("")}</div>
    <input type="file" id="picFile" accept="image/*" hidden>
    ${myPhoto()?`<button class="btn sm" data-act="changePhoto" style="margin-top:8px">📷 Change my photo</button>`:""}
-   <div id="bgSection" ${modern?"hidden":""}><div class="sub" style="margin-top:18px">Background</div>
+   <div id="bgSection" class="adm-only" ${modern?"hidden":""}><div class="sub" style="margin-top:18px">Background</div>
    <div class="bggrid">${BGS.map(b=>`<button class="bgcard ${b.id===(S.bg||"constellation")?"on":""}" data-bg-pick="${b.id}"><span class="bgi">${b.ic}</span><span><b>${b.name}</b><small>${b.desc}</small></span></button>`).join("")}</div></div>
    <button class="btn gold" data-act="themeDone" style="width:100%;margin-top:14px">Done</button>`);
 }
@@ -4853,6 +4872,77 @@ votdPic();renderWalk();
     r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
       let d=c.toDataURL("image/jpeg",.82);try{localStorage.setItem("db-heropic",d)}catch(x){d=c.toDataURL("image/jpeg",.6);try{localStorage.setItem("db-heropic",d)}catch(y){toast("That picture is too big — try another");return}}
       apply();closeSheet();toast("Header picture set ✓")};im.src=r.result};r.readAsDataURL(f);e.target.value=""});
+})();
+</script>
+<script>
+/* ---------- Usage stats (for the app owner) + admin dashboard ---------- */
+(function(){
+  const API="/api/admin",PINK="dba-pin";
+  const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},st=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let id=g("db-anon-id");if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,"0")).join("").slice(0,20);st("db-anon-id",id)}
+  const dk=()=>todayKey();
+  function tabs(){let t={};try{t=JSON.parse(g("dbs-tabs"))||{}}catch(e){}if(t.d!==dk())t={d:dk(),c:{}};return t}
+  function bump(tab){const t=tabs();t.c[tab]=(t.c[tab]||0)+1;st("dbs-tabs",JSON.stringify(t))}
+  const dev=(()=>{const u=navigator.userAgent||"";return /iPhone|iPad|iPod/.test(u)?"iPhone":/Android/.test(u)?"Android":"Computer"})();
+  function ping(open,keep){try{fetch(API,{method:"POST",keepalive:!!keep,headers:{"content-type":"application/json"},body:JSON.stringify({action:"ping",id,name:(S&&S.name)||"",tabs:tabs().c,open:!!open,device:dev})}).catch(()=>{})}catch(e){}}
+  const _sh=show;show=function(tab){const r=_sh.apply(this,arguments);try{bump(location.hash.slice(1)||tab)}catch(e){}return r};
+  bump(location.hash.slice(1)||"today");setTimeout(()=>ping(true),4000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)ping(false,true)});
+
+  // admin
+  const isAdm=()=>!!g(PINK);
+  function setAdm(on){document.body.classList.toggle("is-admin",on)}
+  setAdm(isAdm());
+  async function call(body){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}}
+  async function openAdmin(){
+    if(isAdm())return dashboard();
+    openSheet(`<div class="label"><span class="dot"></span>Admin</div><p class="muted" style="margin:8px 0">Checking…</p>`);
+    let set=true;try{set=(await call({action:"status"})).j.set}catch(e){}
+    openSheet(`<div class="label"><span class="dot"></span>🛡️ Admin</div>
+      <p style="line-height:1.5;margin:8px 0 12px">${set?"Enter your admin PIN.":"Create your admin PIN (4–8 numbers). Only you should do this — once it's set, nobody else can."}</p>
+      <input type="text" inputmode="numeric" autocomplete="off" id="admPin" class="adm-pin" maxlength="8" placeholder="••••">
+      <div class="err" id="admErr" style="margin-top:8px"></div>
+      <button class="btn gold" id="admGo" data-claim="${set?"":"1"}" style="width:100%;margin-top:10px">${set?"Unlock admin":"Set PIN & unlock"}</button>`);
+    setTimeout(()=>{const i=document.getElementById("admPin");if(i)i.focus()},300);
+  }
+  async function submitPin(btn){
+    const pin=(document.getElementById("admPin").value||"").trim(),err=document.getElementById("admErr");
+    if(!/^\d{4,8}$/.test(pin)){err.textContent="Use 4 to 8 numbers.";return}
+    btn.disabled=true;err.textContent="";
+    try{
+      if(btn.dataset.claim){const c=await call({action:"claim",pin});if(!c.ok&&c.j.error!=="already_set"){err.textContent="Couldn't set the PIN. Try again.";btn.disabled=false;return}}
+      const r=await call({action:"check",pin});
+      if(!r.ok){err.textContent=r.status===401?"That PIN isn't right.":"Couldn't reach the server. Try again.";btn.disabled=false;return}
+      st(PINK,pin);setAdm(true);toast("Admin unlocked ✓");dashboard();
+    }catch(e){err.textContent="No internet connection.";btn.disabled=false}
+  }
+  const ago=iso=>{const m=(Date.now()-new Date(iso))/6e4;return m<2?"just now":m<60?Math.round(m)+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" days ago"};
+  const TN={today:"Home",read:"Bible",study:"Discover",ask:"Guide",journal:"Me"};
+  async function dashboard(){
+    openSheet(`<div class="label"><span class="dot"></span>🛡️ Admin dashboard</div><p class="muted" style="margin:10px 0">Loading who uses Daily Bread…</p>`);
+    let r;try{r=await call({action:"stats",pin:g(PINK)})}catch(e){}
+    if(!r||!r.ok){if(r&&r.status===401){try{localStorage.removeItem(PINK)}catch(e){}setAdm(false);return openAdmin()}
+      document.getElementById("sheetBody").innerHTML=`<div class="label"><span class="dot"></span>🛡️ Admin dashboard</div><div class="err" style="margin:10px 0">Couldn't load the numbers. Check your internet and try again.</div><button class="btn" data-admin-open>↻ Try again</button>`;return}
+    const d=r.j,mx=Math.max(1,...d.days.map(x=>x.n)),tabsArr=Object.entries(d.tabs).sort((a,b)=>b[1]-a[1]);
+    document.getElementById("sheetBody").innerHTML=`<div class="label"><span class="dot"></span>🛡️ Admin dashboard</div>
+      <div class="adm-tiles"><div><b>${d.total}</b><span>people total</span></div><div><b>${d.today}</b><span>used it today</span></div><div><b>${d.week}</b><span>this week</span></div><div><b>${d.newWeek}</b><span>new this week</span></div></div>
+      <div class="sub" style="margin-top:4px">People per day · last 14 days</div>
+      <div class="adm-bars">${d.days.map(x=>`<i style="height:${Math.round(x.n/mx*100)}%"><b>${x.n||""}</b></i>`).join("")}</div>
+      <div class="adm-days">${d.days.map((x,i)=>`<span>${i%2?"":new Date(x.d+"T12:00").toLocaleDateString([], {month:"numeric",day:"numeric"})}</span>`).join("")}</div>
+      <div class="sub">Most used</div>${tabsArr.length?tabsArr.map(([k,v])=>`<div class="adm-row"><span>${esc(TN[k]||k)}</span><b>${v}</b></div>`).join(""):`<p class="muted">No data yet.</p>`}
+      <div class="sub">People (${d.users.length})</div>
+      ${d.users.length?d.users.map(u=>`<div class="adm-row"><span><b>${esc(u.name||"Anonymous")}</b><br><small>${esc(u.device||"")} · since ${new Date(u.first).toLocaleDateString()}</small></span><span style="text-align:right"><small>${ago(u.last)}</small><br><small>${u.opens} opens · ${u.daysUsed} days</small></span></div>`).join(""):`<p class="muted">Nobody yet — share the link!</p>`}
+      <div class="row" style="margin-top:14px"><button class="btn gold" data-admin-open>↻ Refresh</button><button class="btn" data-act="themes">🎨 Design (admin)</button><button class="btn ghost" id="admLock">🔒 Lock admin</button></div>`;
+  }
+  let taps=0,tapT=null;
+  document.addEventListener("click",e=>{
+    const t=e.target;
+    if(t.closest&&t.closest(".brand .logo")){taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2500);if(taps>=5){taps=0;openAdmin()}return}
+    if(t.closest&&t.closest("[data-admin-open]")){e.preventDefault();return isAdm()?dashboard():openAdmin()}
+    if(t.closest&&t.closest("#admGo")){e.preventDefault();return submitPin(t.closest("#admGo"))}
+    if(t.closest&&t.closest("#admLock")){try{localStorage.removeItem(PINK)}catch(x){}setAdm(false);closeSheet();toast("Admin locked")}
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="admPin"){const b=document.getElementById("admGo");if(b)submitPin(b)}});
 })();
 </script>
 <script>
