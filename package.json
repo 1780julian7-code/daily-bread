@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Daily Bread — Bible companion app",
   "dependencies": {
-    "@anthropic-ai/sdk": "latest"
+    "@anthropic-ai/sdk": "latest",
+    "@netlify/blobs": "latest"
   },
   "devDependencies": {
     "@netlify/functions": "latest"

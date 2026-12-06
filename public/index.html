@@ -17,6 +17,7 @@
    features it uses inside Claude, backed by this site's own /api/ai function
    and the phone's local storage. */
 window.DB_STANDALONE = true;
+try{window.DB_HAD_DATA=!!localStorage.getItem("db-state")}catch(e){window.DB_HAD_DATA=true}
 (function(){
   const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
   const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1533,6 +1534,7 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
       <div class="field"><label>Tradition lens for explanations</label><select id="setTrad"></select></div>
       <div class="row"><button class="btn gold" id="saveSettings">Save settings</button><button class="btn" id="restartPlan">Restart plan today</button></div>
       <div class="tiny" id="syncNote" style="margin-top:10px"></div>
+      <button class="btn gold" data-backup style="margin-top:12px;width:100%">☁️ Backup & restore my progress</button>
       <button class="btn" data-act="music" style="margin-top:12px;width:100%">🎵 Background worship music</button>
       <button class="btn tts-only" data-rb="voice" style="margin-top:8px;width:100%" hidden>🗣️ Reading voice & speed</button>
       <button class="btn" data-act="gestures" style="margin-top:8px;width:100%">👆 Fun gestures guide</button>
@@ -3976,7 +3978,7 @@ show(location.hash.slice(1)||"today",false);
     const snap=await stateRef.get();clearTimeout(timer);
     if(snap.exists){S=Object.assign(unlock(DEFAULT),unlock(snap.data()));S.readCh=S.readCh||{};lsSet("db-state",S)}
     else{await flush()}
-    $("#syncNote").textContent=window.DB_STANDALONE?"✓ Your progress, notes and saved items are saved on this device.":"✓ Your progress, notes and saved items sync privately across your devices.";
+    $("#syncNote").textContent=window.DB_STANDALONE?"✓ Your progress, notes and saved items are backed up automatically. Save your backup code below.":"✓ Your progress, notes and saved items sync privately across your devices.";
     lookMigrate();applyTheme(S.theme||lsGet("db-theme")||"royal");applyFont();applyReader();applyNav();applyStyle();if(BGX.mode!==(S.bg||"constellation"))applyBg();
     const tab=location.hash.slice(1)||"today";if(tab==="today")renderToday();if(tab==="journal")renderJournal();
   }catch(e){console.warn(e);$("#syncNote").textContent="Saved on this device only."}
@@ -3986,6 +3988,120 @@ show(location.hash.slice(1)||"today",false);
 })();
 /* If the app stays open past midnight, pick the new day's verse */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!(S.votd&&S.votd.date===todayKey())&&!votdPending)ensureVotd()});
+</script>
+<script>
+/* ---------- Cloud backup & restore ----------
+   Every save is copied to the cloud under this phone's private backup code (DB-XXXX-XXXX-XXXX).
+   On a new phone, or after browser data is cleared, enter the code to bring everything back.
+   A backup file can also be downloaded and restored. */
+(function(){
+  const CODE_KEY="db-sync-code",LAST_KEY="db-sync-last",SKIP=new Set([CODE_KEY,LAST_KEY,"db-app-code","db-restore-dismissed"]);
+  const ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+  const isData=k=>/^(db-|dbx:)/.test(k)&&!SKIP.has(k);
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function newCode(){const r=crypto.getRandomValues(new Uint8Array(12));let s="";r.forEach((b,i)=>{s+=ABC[b%ABC.length];if(i===3||i===7)s+="-"});return "DB-"+s}
+  function normCode(c){const s=String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^DB/,"");return s.length===12?`DB-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`:""}
+  const hadData=window.DB_HAD_DATA!==false;
+  function code(){let c=ls.get(CODE_KEY);if(!c){c=newCode();ls.set(CODE_KEY,c)}return c}
+  function collect(){
+    const out={};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isData(k))out[k]=localStorage.getItem(k)}
+    // A big custom background photo is skipped if it would make the backup too large
+    if(out["db-bgphoto"]&&JSON.stringify(out).length>3500000)delete out["db-bgphoto"];
+    return out;
+  }
+  function applyData(data){
+    const rm=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isData(k))rm.push(k)}
+    rm.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    Object.entries(data||{}).forEach(([k,v])=>{if(isData(k)&&typeof v==="string")ls.set(k,v)});
+  }
+  let timer=null,busy=false,again=false,paused=false;
+  async function push(keepalive){
+    if(paused||!ls.get("db-state"))return;
+    if(busy){again=true;return}
+    busy=true;
+    try{
+      const r=await fetch("/api/sync",{method:"PUT",headers:{"content-type":"application/json"},keepalive:!!keepalive,body:JSON.stringify({code:code(),data:collect()})});
+      if(r.ok){const j=await r.json();ls.set(LAST_KEY,j.savedAt||new Date().toISOString())}
+    }catch(e){}
+    busy=false;if(again){again=false;schedule()}
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(()=>push(false),4000)}
+  // Watch every save the app makes
+  const _set=Storage.prototype.setItem,_rm=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===window.localStorage&&isData(k))schedule()};
+  Storage.prototype.removeItem=function(k){_rm.call(this,k);if(this===window.localStorage&&isData(k))schedule()};
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearTimeout(timer);timer=null;push(true)}});
+  if(hadData){code();setTimeout(()=>push(false),3000)}
+
+  function when(iso){if(!iso)return "not yet";const d=new Date(iso);return isNaN(d)?"not yet":d.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+  async function restoreFromCode(raw){
+    const c=normCode(raw);if(!c){toast("That code doesn't look right — it's DB- plus 12 letters/numbers");return}
+    toast("Looking up your backup…");
+    let r;try{r=await fetch("/api/sync?code="+encodeURIComponent(c),{cache:"no-store"})}catch(e){toast("No internet — try again");return}
+    if(r.status===404){toast("No backup found for that code");return}
+    if(!r.ok){toast("Couldn't restore — try again");return}
+    const j=await r.json();
+    if(!confirm(`Restore your backup from ${when(j.savedAt)}? This replaces what's on this phone now.`))return;
+    paused=true;applyData(j.data);ls.set(CODE_KEY,c);ls.set(LAST_KEY,j.savedAt||"");
+    toast("Restored ✓");setTimeout(()=>location.reload(),600);
+  }
+  function downloadFile(){
+    const blob=new Blob([JSON.stringify({app:"daily-bread",v:1,savedAt:new Date().toISOString(),code:code(),data:collect()})],{type:"application/json"});
+    const name=`daily-bread-backup-${new Date().toISOString().slice(0,10)}.json`;
+    const file=new File([blob],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"Daily Bread backup"}).catch(()=>{});return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  }
+  function restoreFile(f){
+    const rd=new FileReader();
+    rd.onload=()=>{
+      let j;try{j=JSON.parse(rd.result)}catch(e){toast("That isn't a Daily Bread backup file");return}
+      if(!j||j.app!=="daily-bread"||!j.data){toast("That isn't a Daily Bread backup file");return}
+      if(!confirm(`Restore the backup from ${when(j.savedAt)}? This replaces what's on this phone now.`))return;
+      paused=true;applyData(j.data);if(normCode(j.code))ls.set(CODE_KEY,normCode(j.code));
+      toast("Restored ✓");setTimeout(()=>location.reload(),600);
+    };
+    rd.readAsText(f);
+  }
+  function openBackup(){
+    const has=!!ls.get("db-state"),c=has?code():(ls.get(CODE_KEY)||"");
+    openSheet(`<div class="label"><span class="dot"></span>Backup & restore</div>
+      ${has?`<p style="margin:6px 0 10px;line-height:1.5">Your progress, notes and saved items back up to the cloud automatically. <b>Keep this code somewhere safe</b> (a screenshot or a note). It's the only way to get your progress back on a new phone.</p>
+      <div style="font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:14px;border-radius:14px;background:rgba(255,255,255,.08);user-select:all;-webkit-user-select:all" id="bkCode">${esc2(c)}</div>
+      <div class="tiny" style="text-align:center;margin:6px 0 12px">Last backed up: <span id="bkWhen">${esc2(when(ls.get(LAST_KEY)))}</span></div>
+      <div class="row"><button class="btn gold" id="bkCopy">📋 Copy code</button><button class="btn" id="bkShare">✉️ Send to myself</button></div>
+      <button class="btn" id="bkNow" style="margin-top:8px;width:100%">☁️ Back up now</button>`:`<p style="margin:6px 0 10px;line-height:1.5">Nothing to back up yet on this phone.</p>`}
+      <div class="label" style="margin-top:18px"><span class="dot"></span>Restore with a code</div>
+      <div class="field"><input type="text" id="bkIn" placeholder="DB-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+      <button class="btn gold" id="bkRestore" style="width:100%">Restore my progress</button>
+      <div class="label" style="margin-top:18px"><span class="dot"></span>Backup file</div>
+      <div class="row">${has?`<button class="btn" id="bkFile">⬇️ Save backup file</button>`:""}<button class="btn" id="bkOpen">⬆️ Restore from file</button></div>
+      <input type="file" id="bkPick" accept="application/json,.json" hidden>`);
+    const $$=s=>document.querySelector(s);
+    $$("#bkCopy")&&($$("#bkCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c).then(()=>toast("Code copied ✓"),()=>toast("Press and hold the code to copy it"))});
+    $$("#bkShare")&&($$("#bkShare").onclick=()=>{const t=`My Daily Bread backup code: ${c}\nOpen ${location.origin} → Journal → Settings → Backup & restore to get my progress back.`;if(navigator.share)navigator.share({title:"Daily Bread backup code",text:t}).catch(()=>{});else location.href="mailto:?subject=Daily%20Bread%20backup%20code&body="+encodeURIComponent(t)});
+    $$("#bkNow")&&($$("#bkNow").onclick=async()=>{toast("Backing up…");await push(false);const w=$$("#bkWhen");if(w)w.textContent=when(ls.get(LAST_KEY));toast(ls.get(LAST_KEY)?"Backed up ✓":"Couldn't back up — check your internet")});
+    $$("#bkRestore").onclick=()=>restoreFromCode($$("#bkIn").value);
+    $$("#bkFile")&&($$("#bkFile").onclick=downloadFile);
+    $$("#bkOpen").onclick=()=>$$("#bkPick").click();
+    $$("#bkPick").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)restoreFile(f)};
+  }
+  window.openBackup=openBackup;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-backup]");if(b){e.preventDefault();const rb=document.getElementById("dbRestoreBar");if(rb)rb.remove();openBackup()}});
+
+  // Started with nothing saved? Offer to bring old progress back.
+  if(!hadData&&!ls.get("db-restore-dismissed")){
+    const bar=document.createElement("div");bar.id="dbRestoreBar";
+    bar.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:8px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(20,28,60,.94);color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.35";
+    bar.innerHTML=`<span style="flex:1">Used Daily Bread before? Bring back your progress.</span><button class="btn sm gold" data-backup style="white-space:nowrap">Restore</button><button aria-label="Dismiss" style="background:none;border:0;color:#fff;font-size:18px;padding:4px 6px">✕</button>`;
+    bar.lastElementChild.onclick=()=>{ls.set("db-restore-dismissed","1");bar.remove()};
+    bar.querySelector("[data-backup]").addEventListener("click",()=>bar.remove());
+    setTimeout(()=>document.body.appendChild(bar),1500);
+    setTimeout(()=>bar.remove(),45000);
+  }
+})();
 </script>
 </body>
 </html>
