@@ -1652,6 +1652,43 @@ body.cathedral .wstep.done:nth-child(3) .wdot{background:var(--sapph);color:var(
 body.cathedral .wstep.done:nth-child(4) .wdot{background:var(--emer);color:var(--emer)}
 body.cathedral .wstep.next .wdot{animation:cathPulse 2s ease-in-out infinite}
 body.cathedral .walk-ring .wf{stroke:url(#cathRingG)!important}
+
+/* ---- Cathedral v2: color-shifting sky + Jesus kneeling with a lamb ---- */
+body.cathedral #cathSky .jewels{display:none}
+body.cathedral #cathSky{background:linear-gradient(180deg,#120a2e,#2a1060 18%,#6a1f6e 34%,#c2416b 48%,#f08a4b 60%,#3b1d6e 72%,#0f3b5c 84%,#120a2e)!important;background-size:100% 600%!important;animation:skyShift 48s ease-in-out infinite alternate}
+@keyframes skyShift{0%{background-position:0 0}33%{background-position:0 40%}66%{background-position:0 75%}100%{background-position:0 100%}}
+#cathSky .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,20,.55),rgba(8,5,20,.15) 45%,rgba(8,5,20,0) 70%)}
+#cathSky .scene{position:absolute;left:0;right:0;bottom:0;height:min(58vh,520px)}
+#cathSky .scene svg{width:100%;height:100%;display:block}
+#cathSky .sc-halo{animation:haloPulse 4s ease-in-out infinite alternate;transform-origin:186px 214px}
+@keyframes haloPulse{from{opacity:.75;transform:scale(.92)}to{opacity:1;transform:scale(1.12)}}
+body.cathedral #cathSky .glow{top:auto;bottom:18vh;left:46%;width:90vw;height:45vh;margin-left:-45vw;background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,140,90,.25) 40%,transparent 70%)!important;opacity:.8}
+body.cathedral #cathSky .rays{top:auto;bottom:-120vmax;opacity:.22}
+/* plain verse card (no stained glass) */
+body.cathedral.sanctuary .card.hero.votd{min-height:0!important;background:linear-gradient(160deg,rgba(34,26,64,.86),rgba(12,10,26,.9))!important;border:1px solid rgba(245,200,106,.35)!important;border-radius:24px!important;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)!important;padding:26px 22px!important;animation:none!important;filter:none!important}
+body.cathedral.sanctuary .card.hero.votd::after{display:none!important}
+
+/* ---- Home picture header: Jesus kneeling with a lamb under a color-shifting sky ---- */
+.scene-hero{display:contents}
+.scene-hero>.sh-sky,.scene-hero>.sh-sun,.scene-hero>.sh-art,.scene-hero>.sh-motes{display:none}
+body.cathedral .scene-hero{display:block;position:relative;height:360px;margin:-6px -18px 16px;border-radius:0 0 34px 34px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+body.cathedral .scene-hero>*{display:block}
+body.cathedral .sh-sky{position:absolute;inset:0;background:linear-gradient(180deg,#1b0f4a,#5b21b6 14%,#c026d3 28%,#fb7185 42%,#fdba74 54%,#f472b6 66%,#7c3aed 78%,#0ea5e9 90%,#1b0f4a);background-size:100% 700%;animation:shSky 30s ease-in-out infinite alternate}
+@keyframes shSky{0%{background-position:0 0}25%{background-position:0 30%}50%{background-position:0 55%}75%{background-position:0 80%}100%{background-position:0 100%}}
+body.cathedral .sh-sun{position:absolute;left:46%;bottom:96px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95),rgba(255,214,140,.5) 30%,rgba(255,150,100,.15) 55%,transparent 70%);animation:shSun 6s ease-in-out infinite alternate}
+@keyframes shSun{to{transform:scale(1.15);opacity:.85}}
+body.cathedral .sh-sun::before{content:"";position:absolute;left:50%;top:50%;width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(rgba(255,240,200,.28) 0deg 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);animation:cathRays 60s linear infinite}
+body.cathedral .sh-art{position:absolute;left:0;right:0;bottom:0;height:300px}
+body.cathedral .sh-art svg{width:100%;height:100%}
+body.cathedral .sh-motes i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 20px #ffd98a;animation:shMote 9s linear infinite;opacity:0}
+body.cathedral .sh-motes i:nth-child(1){left:12%;animation-delay:0s}body.cathedral .sh-motes i:nth-child(2){left:28%;animation-delay:1.3s;background:#ffd1e8}body.cathedral .sh-motes i:nth-child(3){left:40%;animation-delay:2.6s}body.cathedral .sh-motes i:nth-child(4){left:55%;animation-delay:3.9s;background:#cde4ff}body.cathedral .sh-motes i:nth-child(5){left:68%;animation-delay:5.2s}body.cathedral .sh-motes i:nth-child(6){left:80%;animation-delay:6.5s;background:#ffe9b0}body.cathedral .sh-motes i:nth-child(7){left:90%;animation-delay:7.8s}body.cathedral .sh-motes i:nth-child(8){left:22%;animation-delay:4.4s;background:#e9d5ff}
+@keyframes shMote{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-340px) translateX(20px) scale(1.1);opacity:0}}
+body.cathedral .scene-hero .greet{position:absolute;left:22px;right:22px;top:22px;margin:0!important;z-index:2}
+body.cathedral .scene-hero .greet .tod{display:none}
+body.cathedral .scene-hero .greet .date{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+body.cathedral.sanctuary.modern .scene-hero #hello{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+body.cathedral.on-today #cathSky .scene{opacity:0}
+#cathSky .scene{transition:opacity .6s}
 /* page change: a beam of light sweeps across */
 #cathBeam{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;overflow:hidden}
 body.cathedral #cathBeam{display:block}
@@ -1674,6 +1711,40 @@ body.sanctuary .tile .ti{top:10px!important;left:10px!important;font-size:28px!i
 body.sanctuary .tile b{font-size:15px!important;line-height:1.15}
 body.sanctuary .tile small{display:none!important}
 @media (max-width:350px){body.sanctuary .tile{min-height:92px!important}body.sanctuary .tile b{font-size:13.5px!important}}
+
+/* =================== COURSES: picture cards in swipe rows =================== */
+.crow-h{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--serif);font-size:21px;font-weight:600;margin:22px 2px 10px;color:var(--text)}
+.crow-h small{font-family:var(--sans);font-size:11.5px;color:var(--muted);font-weight:600}
+.crow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}
+.crow::-webkit-scrollbar{display:none}
+.ccard{flex:0 0 228px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;border-radius:24px;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.14);background:rgba(18,14,34,.9);color:var(--text);box-shadow:0 18px 36px -18px rgba(0,0,0,.9);transition:transform .2s;font:inherit;cursor:pointer}
+.ccard:active{transform:scale(.97)}
+.cc-art{position:relative;height:140px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(140deg,var(--a),var(--b));overflow:hidden}
+.cc-art::before{content:"";position:absolute;inset:0;background:var(--facets,none);background-size:cover;opacity:.35;mix-blend-mode:overlay}
+.cc-art::after{content:"";position:absolute;inset:-40% -100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%);animation:ccGlint 5.5s ease-in-out infinite}
+.crow .ccard:nth-child(2) .cc-art::after{animation-delay:.8s}.crow .ccard:nth-child(3) .cc-art::after{animation-delay:1.6s}
+@keyframes ccGlint{0%,65%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.cc-ic{font-size:58px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));animation:ccFloat 4s ease-in-out infinite;position:relative;z-index:1}
+.crow .ccard:nth-child(even) .cc-ic{animation-delay:-2s}
+@keyframes ccFloat{50%{transform:translateY(-6px) rotate(-4deg) scale(1.05)}}
+.cc-n{position:absolute;top:10px;right:10px;z-index:1;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(6px)}
+.cc-body{display:flex;flex-direction:column;gap:5px;padding:13px 14px 14px;flex:1}
+.cc-body b{font-family:var(--serif);font-size:18px;line-height:1.2;font-weight:600}
+.cc-body small{font-size:12.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.cc-bar{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+.cc-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 10px var(--a)}
+.cc-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:4px;gap:6px}
+.cc-go{flex:none;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 6px 16px -6px var(--a)}
+.ccont{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;margin:6px 0 4px;border-radius:24px;border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;cursor:pointer;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,var(--a),var(--b));box-shadow:0 20px 40px -18px var(--b)}
+.ccont .cc-ic{font-size:44px}
+.ccont small{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:800;opacity:.85}
+.ccont b{display:block;font-family:var(--serif);font-size:20px;line-height:1.2;margin:3px 0}
+.ccont span.grow>span{display:block;font-size:13px;opacity:.9}
+.ccont .cc-bar{background:rgba(0,0,0,.25)}.ccont .cc-bar i{background:#fff;box-shadow:0 0 10px #fff}
+.cc-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--b);font-size:17px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5);animation:ccPulse 2.4s ease-in-out infinite}
+@keyframes ccPulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.18),0 8px 20px -6px rgba(0,0,0,.5)}}
+@media (prefers-reduced-motion:reduce){.cc-ic,.cc-art::after,.cc-play{animation:none!important}}
 /* =================== HIGHLIGHT ANYTHING =================== */
 mark.umark{color:inherit;border-radius:4px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;transition:background .3s}
 mark.umark.hl-pop{animation:hlPop .6s ease}
@@ -1749,12 +1820,14 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
 
   <!-- TODAY -->
   <section class="view" id="v-today">
+    <div class="scene-hero" id="sceneHero"><div class="sh-sky"></div><div class="sh-sun"></div><div class="sh-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="hhalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="hhill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#0c0716"/></linearGradient><linearGradient id="hhill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d2a"/><stop offset="1" stop-color="#07040d"/></linearGradient><linearGradient id="hrobe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2350"/><stop offset="1" stop-color="#140a1f"/></linearGradient><linearGradient id="hrim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".25" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><radialGradient id="hwool" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3e9dc"/><stop offset="1" stop-color="#d8c6b4"/></radialGradient></defs><path d="M0 300 C60 270 120 262 190 270 C260 278 330 262 400 248 L400 420 L0 420Z" fill="url(#hhill1)" opacity=".85"/><circle class="sc-halo" cx="186" cy="214" r="46" fill="url(#hhalo)"/><circle cx="186" cy="214" r="24" fill="none" stroke="#ffe3a0" stroke-width="2.2" opacity=".85"/><g><path d="M176 202 C176 190 186 184 195 188 C203 191 205 201 202 210 C200 218 196 224 190 227 C184 229 178 224 176 216 C175 211 175 206 176 202Z" fill="#1d1129"/><path d="M174 205 C170 214 168 228 172 238 L182 232 C178 224 177 214 178 206Z" fill="#1d1129"/><path d="M190 226 C194 230 198 236 197 242 L186 240Z" fill="#1d1129"/><path d="M168 236 C178 228 200 228 210 238 C222 250 232 268 246 282 C254 290 258 296 254 302 C248 306 238 300 230 292 L222 286 C226 300 230 318 232 336 L252 340 C258 342 258 350 250 352 L146 352 C138 352 136 344 142 338 C146 322 150 300 154 282 C156 264 160 246 168 236Z" fill="url(#hrobe)"/><path d="M210 238 C222 250 232 268 246 282 C254 290 258 296 254 302" fill="none" stroke="url(#hrim)" stroke-width="3"/><path d="M232 336 L252 340 C258 342 258 350 250 352" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="2"/><path d="M246 282 C252 288 260 292 268 292 C274 292 276 298 270 300 C262 302 252 300 246 296Z" fill="#2b1838"/></g><g><ellipse cx="300" cy="320" rx="38" ry="24" fill="url(#hwool)"/><circle cx="276" cy="312" r="10" fill="#fff"/><circle cx="290" cy="302" r="11" fill="#fff"/><circle cx="308" cy="300" r="11" fill="#fbf4ea"/><circle cx="324" cy="308" r="10" fill="#f3e9dc"/><circle cx="332" cy="322" r="9" fill="#efe3d4"/><ellipse cx="272" cy="302" rx="12" ry="14" fill="#f6ede2" transform="rotate(-20 272 302)"/><ellipse cx="266" cy="306" rx="7" ry="9" fill="#e8d9c8" transform="rotate(-20 266 306)"/><ellipse cx="282" cy="292" rx="7" ry="3.5" fill="#e6d4c0" transform="rotate(-35 282 292)"/><circle cx="268" cy="300" r="1.8" fill="#2a1a12"/><rect x="282" y="336" width="6" height="16" rx="3" fill="#e6d8c8"/><rect x="296" y="338" width="6" height="14" rx="3" fill="#e6d8c8"/><rect x="312" y="337" width="6" height="15" rx="3" fill="#e0d0be"/><rect x="324" y="334" width="6" height="18" rx="3" fill="#e0d0be"/></g><path d="M0 346 C80 336 150 344 220 350 C290 356 350 344 400 338 L400 420 L0 420Z" fill="url(#hhill2)"/><path d="M40 346 l3-10 2 10M70 343 l2-8 3 8M120 345 l3-9 2 9M330 342 l2-9 3 9M365 340 l3-10 2 10" stroke="#2a1640" stroke-width="2" fill="none"/></svg></div><div class="sh-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="greet">
       <div class="tod" id="todOrb" aria-hidden="true"><span id="todEm">☀️</span></div>
       <div class="greet-txt">
         <div class="date" id="dateLine"></div>
         <div class="hello" id="hello">Good morning</div>
       </div>
+    </div>
     </div>
     <div class="stats-strip">
       <div class="ss s1"><span class="ss-ic">🔥</span><b id="ssStreak">0</b><small>day streak</small></div>
@@ -2510,6 +2583,24 @@ async function saveCourseLessons(id){
   const L=courseCache[id]||{};lsSet(`db-co-${id}`,L);
   if(db&&uid){try{await db.doc(`data/users/${uid}/co-${id}`).set({kind:"course-lessons",lessons:L})}catch(e){console.warn("course save",e)}}
 }
+
+const CCATS=[["⭐ Start here",["systematic","creeds","hermeneutics"]],["✝️ Jesus & salvation",["christology","salvation","spirit"]],["📜 The big story",["covenants","eschatology","history"]],["🛡️ Faith in real life",["apologetics","ethics"]]];
+const CPAL=[["#ff7a59","#b8205a"],["#ffb347","#e0436e"],["#a855f7","#3b1d8e"],["#2dd4bf","#1e3a8a"],["#fbbf24","#c2410c"],["#f472b6","#7c3aed"],["#60a5fa","#4338ca"],["#fb7185","#9f1239"],["#34d399","#0f766e"],["#f97316","#7c2d12"],["#c084fc","#be185d"]];
+function ccard(c,i){const pr=cprog(c.id),d=Object.values(pr.done).filter(Boolean).length,n=c.lessons.length,pc=Math.round(d/n*100),[a,b]=CPAL[i%CPAL.length];
+  return `<button class="ccard" data-course="${c.id}" style="--a:${a};--b:${b}"><span class="cc-art"><span class="cc-ic">${c.ic}</span><span class="cc-n">${n} lessons</span></span>
+   <span class="cc-body"><b>${esc(c.title)}</b><small>${esc(c.desc)}</small>
+   <span class="cc-bar"><i style="width:${pc}%"></i></span><span class="cc-foot"><span>${d===n?"🎓 Completed":d?`${d} of ${n} done · ${pc}%`:"Not started"}</span><span class="cc-go">${d===n?"Review":d?"Continue ▶":"Start ▶"}</span></span></span></button>`}
+function coursesRows(){
+  const idx=Object.fromEntries(COURSES.map((c,i)=>[c.id,i]));const used=new Set();
+  const cont=COURSES.find(c=>{const pr=cprog(c.id),d=Object.values(pr.done).filter(Boolean).length;return d>0&&d<c.lessons.length});
+  let h="";
+  if(cont){const pr=cprog(cont.id),i=cont.lessons.findIndex((_,k)=>!pr.done[k]),d=Object.values(pr.done).filter(Boolean).length,[a,b]=CPAL[idx[cont.id]%CPAL.length];
+    h+=`<button class="ccont" data-lesson="${cont.id}:${i}" style="--a:${a};--b:${b}"><span class="cc-ic">${cont.ic}</span><span class="grow"><small>CONTINUE WHERE YOU LEFT OFF</small><b>${esc(cont.title)}</b><span>Lesson ${i+1}: ${esc(cont.lessons[i])}</span><span class="cc-bar"><i style="width:${Math.round(d/cont.lessons.length*100)}%"></i></span></span><span class="cc-play">▶</span></button>`}
+  const rows=CCATS.map(([t,ids])=>[t,ids.map(id=>COURSES.find(c=>c.id===id)).filter(Boolean)]);
+  rows.forEach(([,cs])=>cs.forEach(c=>used.add(c.id)));const rest=COURSES.filter(c=>!used.has(c.id));if(rest.length)rows.push(["✨ More courses",rest]);
+  h+=rows.map(([t,cs])=>`<div class="crow-h">${t}<small>${cs.length} course${cs.length>1?"s":""} · swipe ›</small></div><div class="crow">${cs.map(c=>ccard(c,idx[c.id])).join("")}</div>`).join("");
+  return h;
+}
 function coursesHome(){
   CV={view:"home"};const lv=CP().level;
   let gi=0;
@@ -2518,10 +2609,7 @@ function coursesHome(){
    <div class="card"><div class="label"><span class="dot"></span>Your level</div>
      <div class="seg" id="lvlSeg" style="margin:0">${Object.keys(LEVELS).map(k=>`<button data-level="${k}" class="${k===lv?"on":""}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>
      <div class="tiny" style="margin-top:8px">${esc(LEVELS[lv].split(" — ")[1])}. Lessons you've already opened keep the level they were written at.</div></div>
-   ${COURSES.map(c=>{const pr=cprog(c.id),d=Object.values(pr.done).filter(Boolean).length,n=c.lessons.length;
-     return `<button class="course g${(gi++)%5}" data-course="${c.id}"><span class="ic">${c.ic}</span><span class="grow"><h4>${esc(c.title)}</h4><div class="muted">${esc(c.desc)}</div>
-       <div class="row" style="margin-top:8px;gap:10px">${d===n?`<span class="badge">🎓 Completed</span>`:`<span class="muted" style="margin:0">${n} lessons${d?` · ${d} done`:""}</span>`}</div>
-       ${d&&d<n?`<div class="bar" style="margin:8px 0 0"><i style="width:${Math.round(d/n*100)}%"></i></div>`:""}</span><span style="color:var(--gold)">›</span></button>`}).join("")}`;
+   ${coursesRows()}`;
 }
 function openCourse(id){
   const c=COURSES.find(x=>x.id===id);if(!c)return coursesHome();
@@ -4545,14 +4633,14 @@ votdPic();renderWalk();
   }
   function facetsURL(){const r=rng(97531);const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 170" preserveAspectRatio="none"><g stroke="rgba(0,0,0,.55)" stroke-width="1.6">${shards(140,170,3,4,r,()=>`rgba(255,255,255,${(r()*.5).toFixed(2)})`)}</g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
   // build layers
-  const sky=document.createElement("div");sky.id="cathSky";sky.setAttribute("aria-hidden","true");sky.innerHTML=`<div class="jewels"><i></i><i></i><i></i><i></i></div><div class="glow"></div><div class="rays"></div><canvas></canvas>`;document.body.prepend(sky);
+  const sky=document.createElement("div");sky.id="cathSky";sky.setAttribute("aria-hidden","true");sky.innerHTML=`<div class="tint"></div><div class="glow"></div><div class="rays"></div><canvas></canvas><div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#0c0716"/></linearGradient><linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d2a"/><stop offset="1" stop-color="#07040d"/></linearGradient><linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2350"/><stop offset="1" stop-color="#140a1f"/></linearGradient><linearGradient id="rim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".25" stop-color="#ffd98a" stop-opacity="0"/></linearGradient><radialGradient id="wool" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3e9dc"/><stop offset="1" stop-color="#d8c6b4"/></radialGradient></defs><path d="M0 300 C60 270 120 262 190 270 C260 278 330 262 400 248 L400 420 L0 420Z" fill="url(#hill1)" opacity=".85"/><circle class="sc-halo" cx="186" cy="214" r="46" fill="url(#halo)"/><circle cx="186" cy="214" r="24" fill="none" stroke="#ffe3a0" stroke-width="2.2" opacity=".85"/><g><path d="M176 202 C176 190 186 184 195 188 C203 191 205 201 202 210 C200 218 196 224 190 227 C184 229 178 224 176 216 C175 211 175 206 176 202Z" fill="#1d1129"/><path d="M174 205 C170 214 168 228 172 238 L182 232 C178 224 177 214 178 206Z" fill="#1d1129"/><path d="M190 226 C194 230 198 236 197 242 L186 240Z" fill="#1d1129"/><path d="M168 236 C178 228 200 228 210 238 C222 250 232 268 246 282 C254 290 258 296 254 302 C248 306 238 300 230 292 L222 286 C226 300 230 318 232 336 L252 340 C258 342 258 350 250 352 L146 352 C138 352 136 344 142 338 C146 322 150 300 154 282 C156 264 160 246 168 236Z" fill="url(#robe)"/><path d="M210 238 C222 250 232 268 246 282 C254 290 258 296 254 302" fill="none" stroke="url(#rim)" stroke-width="3"/><path d="M232 336 L252 340 C258 342 258 350 250 352" fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="2"/><path d="M246 282 C252 288 260 292 268 292 C274 292 276 298 270 300 C262 302 252 300 246 296Z" fill="#2b1838"/></g><g><ellipse cx="300" cy="320" rx="38" ry="24" fill="url(#wool)"/><circle cx="276" cy="312" r="10" fill="#fff"/><circle cx="290" cy="302" r="11" fill="#fff"/><circle cx="308" cy="300" r="11" fill="#fbf4ea"/><circle cx="324" cy="308" r="10" fill="#f3e9dc"/><circle cx="332" cy="322" r="9" fill="#efe3d4"/><ellipse cx="272" cy="302" rx="12" ry="14" fill="#f6ede2" transform="rotate(-20 272 302)"/><ellipse cx="266" cy="306" rx="7" ry="9" fill="#e8d9c8" transform="rotate(-20 266 306)"/><ellipse cx="282" cy="292" rx="7" ry="3.5" fill="#e6d4c0" transform="rotate(-35 282 292)"/><circle cx="268" cy="300" r="1.8" fill="#2a1a12"/><rect x="282" y="336" width="6" height="16" rx="3" fill="#e6d8c8"/><rect x="296" y="338" width="6" height="14" rx="3" fill="#e6d8c8"/><rect x="312" y="337" width="6" height="15" rx="3" fill="#e0d0be"/><rect x="324" y="334" width="6" height="18" rx="3" fill="#e0d0be"/></g><path d="M0 346 C80 336 150 344 220 350 C290 356 350 344 400 338 L400 420 L0 420Z" fill="url(#hill2)"/><path d="M40 346 l3-10 2 10M70 343 l2-8 3 8M120 345 l3-9 2 9M330 342 l2-9 3 9M365 340 l3-10 2 10" stroke="#2a1640" stroke-width="2" fill="none"/></svg></div>`;document.body.prepend(sky);
   const beam=document.createElement("div");beam.id="cathBeam";beam.innerHTML="<i></i>";document.body.appendChild(beam);
   const defs=document.createElementNS("http://www.w3.org/2000/svg","svg");defs.setAttribute("width","0");defs.setAttribute("height","0");defs.style.position="absolute";
   defs.innerHTML=`<defs><linearGradient id="cathRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e63"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82ff"/></linearGradient></defs>`;document.body.appendChild(defs);
   document.body.style.setProperty("--facets",facetsURL());
   function paintGlass(){const u=glassURL();document.querySelectorAll(".card.hero.votd").forEach(c=>c.style.setProperty("--glass",u))}
   function setSky(){const h=new Date().getHours();document.body.dataset.sky=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night"}
-  setSky();paintGlass();setInterval(setSky,600000);
+  setSky();paintGlass();setInterval(setSky,600000);document.body.classList.toggle("on-today",(location.hash.slice(1)||"today")==="today");
   // floating motes of light
   const cv=sky.querySelector("canvas"),cx=cv.getContext("2d");let W=0,H=0,motes=[];
   function size(){const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
@@ -4569,13 +4657,13 @@ votdPic();renderWalk();
   function moveOrb(){if(!inn)return;const b=inn.querySelector("button.on");if(!b){orb.style.opacity=0;return}orb.style.opacity=1;orb.style.width=b.offsetWidth+"px";orb.style.transform=`translateX(${b.offsetLeft}px)`}
   addEventListener("resize",moveOrb);setTimeout(moveOrb,50);setTimeout(moveOrb,600);
   // hook page changes
-  const _show=show;show=function(tab){const prev=(document.querySelector(".view.on")||{}).id;const r=_show.apply(this,arguments);moveOrb();
+  const _show=show;show=function(tab){const prev=(document.querySelector(".view.on")||{}).id;const r=_show.apply(this,arguments);moveOrb();document.body.classList.toggle("on-today",(location.hash.slice(1)||tab)==="today");
     if(on()&&!RMo&&prev&&prev!=="v-"+(location.hash.slice(1)||tab)){beam.classList.remove("go");void beam.offsetWidth;beam.classList.add("go")}
     if((location.hash.slice(1)||tab)==="today"){paintGlass();const v=document.getElementById("votdText");if(v&&on()){v.classList.remove("lit");void v.offsetWidth;v.classList.add("lit")}}
     return r};
   const _applyNav=applyNav;applyNav=function(){const r=_applyNav.apply(this,arguments);setTimeout(moveOrb,30);return r};
   // gentle 3D tilt on touch
-  document.addEventListener("pointermove",e=>{if(!on()||RMo)return;const t=e.target.closest&&e.target.closest(".tile,.card.hero.votd");if(!t)return;const b=t.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;
+  document.addEventListener("pointermove",e=>{if(!on()||RMo)return;const t=e.target.closest&&e.target.closest(".tile");if(!t)return;const b=t.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;
     t.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg) scale(1.02)`},{passive:true});
   ["pointerleave","pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest(".tile,.card.hero.votd");if(t)t.style.transform=""},true));
   // sparkles when tapping buttons
