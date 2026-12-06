@@ -1242,6 +1242,126 @@ body.modern:not(.haspic) .sec-h{background:linear-gradient(90deg,var(--accent),v
 body.modern:not(.haspic) #v-today .greet .hello{background:linear-gradient(90deg,var(--text) 30%,var(--accent) 75%,var(--accent2))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 @media (prefers-reduced-motion:reduce){#mesh i{animation:none!important}}
 
+
+/* =================== RADIANT DESIGN (bold, glowing, eye-catching) =================== */
+body.radiant[data-theme]{
+  --bg:#07051a;--bg2:#120c2e;--card:#151036;--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);
+  --text:#ffffff;--text2:#e4e1ff;--muted:#a9a3d6;--dock:rgba(16,11,42,.78);--sheet:#130e33;
+  --radgrad:linear-gradient(120deg,var(--r1),var(--r3) 55%,var(--r2));
+  --sh:0 18px 40px -20px rgba(0,0,0,.8);--r:24px;
+}
+html:has(body.radiant){background:#07051a!important}
+body.radiant:not(.haspic){--bg:#07051a}
+/* vivid moving light behind everything */
+body.radiant #mesh i{opacity:.85!important;filter:blur(70px)}
+body.radiant #mesh i:nth-child(1){background:var(--r1)}
+body.radiant #mesh i:nth-child(2){background:var(--r2);opacity:.7!important}
+body.radiant #mesh i:nth-child(3){background:var(--r3)}
+body.radiant #mesh i:nth-child(4){background:var(--r1);opacity:.5!important}
+body.radiant #mesh::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(7,5,26,.15),rgba(7,5,26,.72) 75%);}
+body.radiant #mesh::before{content:"";position:absolute;inset:0;z-index:1;opacity:.5;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 85% 46%,#fff,transparent),radial-gradient(1px 1px at 30% 64%,#fff,transparent),radial-gradient(1.2px 1.2px at 58% 84%,#fff,transparent),radial-gradient(1px 1px at 8% 88%,#fff,transparent),radial-gradient(1px 1px at 44% 30%,#fff,transparent);animation:radTw 5s ease-in-out infinite alternate}
+@keyframes radTw{to{opacity:.15}}
+/* glass cards with a glowing edge */
+body.radiant:not(.haspic) .card,body.radiant:not(.haspic) .tiles,body.radiant:not(.haspic) .stats-strip,body.radiant .card{
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035))!important;
+  border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 20px 50px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+body.radiant .label{color:var(--muted);letter-spacing:.14em;font-weight:800}
+body.radiant .label .dot{background:var(--radgrad);box-shadow:0 0 12px var(--r1)}
+/* gradient headlines */
+body.radiant .sec-h,body.radiant .plan-title,body.radiant .chapter h2,body.radiant .devo h2,body.radiant .view>h2,body.radiant .page-h{
+  background:linear-gradient(100deg,#fff 20%,color-mix(in srgb,var(--r3) 60%,#fff) 60%,var(--r2))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body.radiant .sec-h{font-size:24px}
+body.radiant:not(.haspic) #v-today .greet .hello,body.radiant #v-today .greet .hello{font-size:40px;line-height:1.02;letter-spacing:-.04em;
+  background:linear-gradient(100deg,#fff 10%,color-mix(in srgb,var(--r1) 45%,#fff) 45%,var(--r3) 70%,var(--r2))!important;background-size:200% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:radShine 8s ease-in-out infinite alternate}
+@keyframes radShine{to{background-position:100% 0}}
+body.radiant .greet .date{color:color-mix(in srgb,var(--r2) 60%,#fff);letter-spacing:.16em;font-weight:800}
+body.radiant .tod{background:var(--radgrad)!important;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 10px 30px -6px var(--r3)!important}
+/* header & nav */
+body.radiant .brand .logo{background:var(--radgrad);box-shadow:0 8px 24px -4px var(--r3),inset 0 1px 0 rgba(255,255,255,.4)}
+body.radiant .brand h1{color:#fff}
+body.radiant .brand h1 span{background:linear-gradient(90deg,color-mix(in srgb,var(--r1) 50%,#fff),var(--r2))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body.radiant .streak,body.radiant .theme-btn{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:none}
+body.radiant.scrolled header.top{background:rgba(9,6,30,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+body.radiant nav.tabs{background:rgba(16,11,42,.72)!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+body.radiant nav.tabs button{color:#bdb7e8}
+body.radiant nav.tabs button.on{background:var(--radgrad)!important;color:#fff!important;box-shadow:0 6px 20px -6px var(--r3)!important}
+/* buttons, chips, inputs */
+body.radiant .btn{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.1)}
+body.radiant .btn.gold,body.radiant .smart-go,body.radiant #musicFab,body.radiant .song-play,body.radiant .vplay2,body.radiant #readBar #rbToggle,body.radiant .sd-bar #sdToggle,body.radiant .install-banner .ib-go,body.radiant .mchip.on{
+  background:var(--radgrad)!important;background-size:160% 100%!important;color:#fff!important;border:0!important;box-shadow:0 10px 26px -8px var(--r3),inset 0 1px 0 rgba(255,255,255,.3)!important}
+body.radiant #musicFab{animation:radPulse 3s ease-in-out infinite}
+@keyframes radPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--r3) 25%,transparent),0 10px 26px -8px var(--r3)}}
+body.radiant .btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2)}
+body.radiant .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
+body.radiant .chip.on,body.radiant .chip:hover{background:var(--radgrad);color:#fff;border-color:transparent}
+body.radiant .seg{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+body.radiant .seg button{color:#c9c4ef}
+body.radiant .seg button.on{background:var(--radgrad)!important;color:#fff!important;box-shadow:0 6px 18px -8px var(--r3)!important}
+body.radiant select,body.radiant input[type=text],body.radiant textarea{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff}
+body.radiant select option{background:#151036;color:#fff}
+body.radiant input::placeholder,body.radiant textarea::placeholder{color:#8f89c0}
+body.radiant .smart{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 40px -20px var(--r3)!important}
+body.radiant .smart input{background:transparent!important;border:0!important}
+body.radiant .smart:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--r3) 45%,transparent),0 14px 40px -16px var(--r3)!important}
+body.radiant .mic{background:rgba(255,255,255,.1)}
+/* stats: big glowing numbers */
+body.radiant .ss{background:transparent!important;border:0;box-shadow:none}
+body.radiant .ss b{font-size:34px;letter-spacing:-.03em;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text}
+body.radiant .ss.s1 b{background-image:linear-gradient(180deg,#ffd36b,#ff5e3a)}
+body.radiant .ss.s2 b{background-image:linear-gradient(180deg,color-mix(in srgb,var(--r1) 40%,#fff),var(--r1))}
+body.radiant .ss.s3 b{background-image:linear-gradient(180deg,color-mix(in srgb,var(--r2) 40%,#fff),var(--r2))}
+body.radiant .ss small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:700}
+/* verse of the day: a vivid hero */
+body.radiant .card.hero.votd{background:linear-gradient(140deg,var(--r1),var(--r3) 55%,var(--r2))!important;background-size:180% 180%!important;animation:radHero 14s ease-in-out infinite alternate;
+  border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 30px 70px -26px var(--r3),inset 0 1px 0 rgba(255,255,255,.35)!important;overflow:hidden}
+@keyframes radHero{to{background-position:100% 100%}}
+body.radiant .card.hero.votd::before{content:""!important;display:block!important;position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+body.radiant .votd .verse{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25);font-size:26px;line-height:1.4}
+body.radiant .votd .label{color:rgba(255,255,255,.85)}
+body.radiant .votd .label .dot{background:#fff;box-shadow:0 0 12px #fff}
+body.radiant .votd .ref{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)}
+body.radiant .hero-quote{color:rgba(255,255,255,.22)}
+body.radiant .votd .btn.glass{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.3)}
+/* app tiles: glowing icons */
+body.radiant .tile{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important}
+body.radiant .tile b{color:#fff}
+body.radiant .tile .ti{width:44px;height:44px;border-radius:14px;box-shadow:0 8px 20px -6px currentColor,inset 0 1px 0 rgba(255,255,255,.35)}
+body.radiant .t-read .ti{background:linear-gradient(135deg,#ffb347,#ff5e3a);color:#ff5e3a}
+body.radiant .t-devo .ti{background:linear-gradient(135deg,#ffe066,#ff9f1a);color:#ff9f1a}
+body.radiant .t-ask .ti{background:linear-gradient(135deg,#b69cff,#6d3bff);color:#6d3bff}
+body.radiant .t-plans .ti{background:linear-gradient(135deg,#5ef0c8,#13a88a);color:#13a88a}
+body.radiant .t-courses .ti{background:linear-gradient(135deg,#7cc0ff,#2563eb);color:#2563eb}
+body.radiant .t-trivia .ti{background:linear-gradient(135deg,#ff8ac8,#e0207a);color:#e0207a}
+body.radiant .t-people .ti{background:linear-gradient(135deg,#e29bff,#9333ea);color:#9333ea}
+body.radiant .t-places .ti{background:linear-gradient(135deg,#8af59a,#16a34a);color:#16a34a}
+body.radiant .t-videos .ti{background:linear-gradient(135deg,#ff8a8a,#dc2626);color:#dc2626}
+body.radiant .tile .ti{color:#fff!important}
+/* reading & lists */
+body.radiant .ring-fg{stroke:var(--r3);filter:drop-shadow(0 0 6px var(--r3))}
+body.radiant .ring-bg{stroke:rgba(255,255,255,.1)}
+body.radiant .bar{background:rgba(255,255,255,.1)}body.radiant .bar i{background:var(--radgrad);box-shadow:0 0 10px var(--r3)}
+body.radiant .fy,body.radiant .kv,body.radiant .dayrow,body.radiant .active-plan,body.radiant .evt,body.radiant .song,body.radiant .vrow,body.radiant .mchip,body.radiant .hl-note,body.radiant .check,body.radiant .reflect,body.radiant .pcard,body.radiant .course,body.radiant .vcard,body.radiant .opt-row,body.radiant .tcard,body.radiant .bgcard{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff}
+body.radiant .fy-ic,body.radiant .avatar,body.radiant .music-orb{background:var(--radgrad);color:#fff}
+body.radiant .dayrow.next,body.radiant .song.now,body.radiant .vrow.on,body.radiant .tcard.on,body.radiant .bgcard.on,body.radiant .opt-row.on{border-color:var(--r3)!important;background:color-mix(in srgb,var(--r3) 22%,transparent)!important}
+body.radiant .scripture,body.radiant #chText{color:#f3f1ff}
+body.radiant .vh,body.radiant .scripture sup,body.radiant #chText sup{color:color-mix(in srgb,var(--r2) 60%,#fff)}
+body.radiant .devo .scrip,body.radiant .scrip-lite{border-left:3px solid var(--r3);background:color-mix(in srgb,var(--r3) 12%,transparent)}
+body.radiant .sheet{background:linear-gradient(180deg,#1b1442,#0f0b2b)!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#fff}
+body.radiant .sheet-x{background:rgba(255,255,255,.12);color:#fff}
+body.radiant .toast{background:#fff;color:#130e33}
+body.radiant .install-banner{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)}
+body.radiant #readBar,body.radiant #songDock{background:rgba(16,11,42,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body.radiant .err{color:#ff8a8a}
+body.radiant .muted,body.radiant .tiny{color:var(--muted)}
+body.radiant a{color:color-mix(in srgb,var(--r1) 45%,#fff)}
+/* livelier entrances */
+body.radiant .view.on>.card,body.radiant .view.on>.tiles,body.radiant .view.on>.stats-strip{animation:radIn .6s cubic-bezier(.2,.8,.2,1) both}
+body.radiant .view.on>*:nth-child(2){animation-delay:.05s}body.radiant .view.on>*:nth-child(3){animation-delay:.1s}body.radiant .view.on>*:nth-child(4){animation-delay:.15s}body.radiant .view.on>*:nth-child(5){animation-delay:.2s}body.radiant .view.on>*:nth-child(6){animation-delay:.25s}
+@keyframes radIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){body.radiant *{animation:none!important}}
+
 /* =================== READER STUDY AIDS =================== */
 #snBtn.on{background:color-mix(in srgb,var(--accent,var(--gold)) 16%,transparent)!important;color:var(--accent,var(--gold))!important}
 .snote{display:block;margin:8px 0 12px;padding:10px 12px;border-radius:12px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--text2,var(--text));background:color-mix(in srgb,var(--accent,var(--gold)) 8%,transparent);border-left:3px solid var(--accent,var(--gold));animation:stagIn .4s ease both}
@@ -2564,7 +2684,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="gestures")return gestureGuide();
   if(t.classList.contains("tile")){const ti=t.querySelector(".ti");if(ti){ti.classList.remove("hop");void ti.offsetWidth;ti.classList.add("hop")}}
   if(t.dataset.themePick){S.theme=t.dataset.themePick;S.themeChosen=true;applyTheme(S.theme);save();document.querySelectorAll(".tcard").forEach(b=>b.classList.toggle("on",b===t));return}
-  if(t.dataset.style){S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern();$("#bgSection").hidden=isModern();return}
+  if(t.dataset.style){S.style=t.dataset.style;save();applyStyle();buzz(10);document.querySelectorAll("[data-style]").forEach(b=>b.classList.toggle("on",b===t));$("#modeRow").hidden=!isModern()||isRadiant();$("#bgSection").hidden=isModern();return}
   if(t.dataset.mode){S.appearance=t.dataset.mode;save();applyStyle();buzz(10);document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.picPick){const k=t.dataset.picPick;if(k==="photo"&&!myPhoto())return $("#picFile").click();S.bgPic=k;save();applyPic();buzz(10);document.querySelectorAll(".piccard").forEach(b=>b.classList.toggle("on",b===t));return}
   if(t.dataset.act==="changePhoto")return $("#picFile").click();
@@ -3157,7 +3277,7 @@ function applyPic(){
   const m=document.querySelector('meta[name="theme-color"]');if(m&&u)m.content="#071033";
   if(typeof bgFx==="function"){bgFx();if(u)shootLoop()}
 }
-function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(ch)try{save()}catch(e){}}
+function lookMigrate(){let ch=false;if(!S.lookV2){S.lookV2=1;S.theme="glory";lsSet("db-theme","glory");ch=true}if(!S.lookV3){S.lookV3=1;S.bgPic="none";ch=true}if(!S.lookV4){S.lookV4=1;S.style="radiant";ch=true}if(ch)try{save()}catch(e){}}
 function setPhoto(file){
   if(!file)return;const r=new FileReader();
   r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
@@ -3166,14 +3286,17 @@ function setPhoto(file){
   r.readAsDataURL(file);
 }
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function isModern(){return (S.style||"modern")==="modern"}
+function isModern(){const st=S.style||"radiant";return st==="modern"||st==="radiant"}
+function isRadiant(){return (S.style||"radiant")==="radiant"}
+const RAD={glory:["#3b6dff","#ff3b5c","#a63bff"],royal:["#f2b33d","#ff5e3a","#c0399a"],aurora:["#8b5cff","#ff4fa3","#2fd9c4"],galilee:["#1fa2ff","#2ee6c8","#5a5cff"],eden:["#22c55e","#facc15","#14b8a6"],sunrise:["#ff8a3d","#ff2d75","#b84dff"],parchment:["#e9a23b","#c2410c","#d0567a"],snow:["#4facfe","#e0457b","#6a4bff"]};
 function applyStyle(){
-  const modern=isModern(),mode=S.appearance||"auto",dark=modern&&(mode==="dark"||(mode==="auto"&&mqDark.matches));
-  document.body.classList.toggle("modern",modern);document.body.classList.toggle("dark",dark);
+  const modern=isModern(),rad=isRadiant(),mode=S.appearance||"auto",dark=modern&&(rad||mode==="dark"||(mode==="auto"&&mqDark.matches));
+  document.body.classList.toggle("modern",modern);document.body.classList.toggle("dark",dark);document.body.classList.toggle("radiant",rad);
+  {const rc=RAD[document.body.dataset.theme]||RAD.glory;["--r1","--r2","--r3"].forEach((v,i)=>document.body.style.setProperty(v,rc[i]))}
   const th=document.body.dataset.theme||"royal";
   document.body.style.setProperty("--accent",(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
   document.body.style.setProperty("--accent2",(dark?ACCENT2_DARK:ACCENT2)[th]||(dark?ACCENT_DARK:ACCENT)[th]||"#0a84ff");
-  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=dark?"#000000":"#f5f5f7";
+  const m=document.querySelector('meta[name="theme-color"]');if(m&&modern)m.content=rad?"#07051a":dark?"#000000":"#f5f5f7";
   applyPic();
   if(typeof BGX!=="undefined"){if(modern){if(BGX.mode!=="minimal")BGX.set("minimal")}else if(BGX.mode!==(S.bg||"constellation"))BGX.set(S.bg||"constellation")}
 }
@@ -3183,8 +3306,8 @@ function themePicker(first){
   const modern=isModern(),mode=S.appearance||"auto";
   openSheet(`<div style="font-size:38px">🎨</div><div class="plan-title" style="font-size:26px;margin:4px 0">${first?"Pick your new look":"Appearance"}</div>
    <div class="sub" style="margin-top:10px">Design</div>
-   <div class="seg" style="margin:0"><button data-style="modern" class="${modern?"on":""}">✨ Clean & modern</button><button data-style="glow" class="${!modern?"on":""}">🌌 Glow</button></div>
-   <div id="modeRow" ${modern?"":"hidden"}><div class="sub">Light or dark</div>
+   <div class="seg" style="margin:0"><button data-style="radiant" class="${isRadiant()?"on":""}">🔥 Radiant</button><button data-style="modern" class="${modern&&!isRadiant()?"on":""}">✨ Clean</button><button data-style="glow" class="${!modern?"on":""}">🌌 Glow</button></div>
+   <div id="modeRow" ${modern&&!isRadiant()?"":"hidden"}><div class="sub">Light or dark</div>
    <div class="seg" style="margin:0">${[["auto","📱 Auto"],["light","☀️ Light"],["dark","🌙 Dark"]].map(([k,l])=>`<button data-mode="${k}" class="${mode===k?"on":""}">${l}</button>`).join("")}</div></div>
    <div class="sub">${modern?"Accent color":"Theme"}</div>
    <p class="muted" style="font-size:13.5px;line-height:1.5;margin-bottom:4px">Tap to preview instantly.</p>
