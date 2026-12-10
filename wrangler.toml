@@ -1,0 +1,24 @@
+# Daily Bread on Cloudflare Workers (the Netlify address passes everything through to this Worker).
+name = "daily-bread"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[alias]
+"@netlify/blobs" = "./cloudflare/blobs-shim.mjs"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+PUBLIC_URL = "https://daily-bread-bible-0vdi.netlify.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "daily-bread"
+database_id = "1635947c-08a5-4933-ae57-9d2a316947d9"
+
+[observability]
+enabled = true
