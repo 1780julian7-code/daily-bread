@@ -2349,10 +2349,12 @@ async function askJSON(prompt,tier="default"){
   await getSample();
   if(!sample)throw {code:"unavailable",message:"The AI helper couldn't start here. Open Daily Bread from claude.ai (signed in) and allow Claude access when asked."};
   const full=SYS()+"\n\n"+prompt,key=aiKey(tier+"|"+full);
-  if(!(window.__aiFresh>Date.now()-5000)){const hit=aiGet(key);if(hit)return hit}
-  const r=await sample.json(full,{modelTier:tier});
-  aiPut(key,r);return r;
+  const fresh=window.__aiFresh>Date.now()-5000;
+  if(!fresh){const hit=aiGet(key);if(hit)return hit;if(askJSON.wait[key])return askJSON.wait[key]}
+  const pr=sample.json(full,{modelTier:tier}).then(r=>{aiPut(key,r);return r}).finally(()=>{delete askJSON.wait[key]});
+  askJSON.wait[key]=pr;return pr;
 }
+askJSON.wait={};
 /* Saved AI answers: anything opened once opens instantly next time (kept on this phone, oldest cleared first) */
 function aiKey(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return "dbc:"+(h>>>0).toString(36)+t.length.toString(36)}
 function aiIdx(){try{return JSON.parse(localStorage.getItem("dbc-index"))||[]}catch(e){return []}}
@@ -2736,7 +2738,7 @@ function coursesHome(){
 }
 function openCourse(id){
   const c=COURSES.find(x=>x.id===id);if(!c)return coursesHome();
-  CV={view:"course",id};show("study");setStudyMode("courses");
+  show("study");setStudyMode("courses");CV={view:"course",id};
   const pr=cprog(id),d=Object.values(pr.done).filter(Boolean).length,n=c.lessons.length;
   let next=c.lessons.findIndex((_,i)=>!pr.done[i]);
   const qs=Object.values(pr.quiz||{}),qc=qs.reduce((a,q)=>a+(q.c||0),0),qt=qs.reduce((a,q)=>a+(q.t||0),0);
@@ -2924,13 +2926,15 @@ function previewCatalog(title){
     <div class="meta"><span>🗓 ${it[1]} days</span><span>⏱ ~10 min a day</span></div>
     <p class="muted" style="font-size:15px;line-height:1.55;margin:10px 0 16px">${esc(it[3])}</p>
     <button class="btn gold" style="width:100%" data-start-plan="${esc(it[0])}">▶ Start this plan</button>`);
+  previewCatalog.pre=previewCatalog.pre||{};if(!previewCatalog.pre[title]){previewCatalog.pre[title]=1;askJSON(planPrompt(it[0],it[1],it[3],false)).catch(()=>{delete previewCatalog.pre[title]})}
 }
+function planPrompt(title,days,desc,custom){return `Design a ${days}-day guided Bible study plan${custom?` on the topic: "${title}"`:` titled "${title}" (${desc})`}. Each day should build on the last, with one focused passage (a few verses to one chapter) that a reader can study in about 10 minutes.
+JSON: {"title": ${custom?"a fitting plan title":`"${title}"`}, "emoji": one fitting emoji, "description": 1–2 sentence overview, "days":[{"title":"short day title","ref":"Book C:V–V"}] (exactly ${days} items)}`}
 async function buildPlan(title,days,emoji,desc,custom){
   closeSheet();show("study");setStudyMode("plans");
   const box=$("#studyPlans");box.innerHTML=`<div class="card">${loadingHTML(`Building your ${days}-day plan…`)}</div>`;window.scrollTo({top:0});
   try{
-    const r=await askJSON(`Design a ${days}-day guided Bible study plan${custom?` on the topic: "${title}"`:` titled "${title}" (${desc})`}. Each day should build on the last, with one focused passage (a few verses to one chapter) that a reader can study in about 10 minutes.
-JSON: {"title": ${custom?"a fitting plan title":`"${title}"`}, "emoji": one fitting emoji, "description": 1–2 sentence overview, "days":[{"title":"short day title","ref":"Book C:V–V"}] (exactly ${days} items)}`);
+    const r=await askJSON(planPrompt(title,days,desc,custom));
     if(!r||!Array.isArray(r.days)||!r.days.length)throw {message:"Couldn't build the plan. Please try again."};
     const p={id:pid(),title:String(r.title||title),emoji:custom?(r.emoji||"📘"):(emoji||r.emoji||"📘"),desc:r.description||desc||"",outline:r.days.slice(0,days).map(d=>({title:String(d.title||""),ref:String(d.ref||"")})),start:todayKey(),done:{}};
     plans().unshift(p);if(plans().length>12)plans().length=12;markActive();save();
@@ -2939,8 +2943,9 @@ JSON: {"title": ${custom?"a fitting plan title":`"${title}"`}, "emoji": one fitt
 }
 function openPlan(id){
   const p=plans().find(x=>x.id===id);if(!p)return plansHome();
-  PV={view:"plan",id};show("study");setStudyMode("plans");
+  show("study");setStudyMode("plans");PV={view:"plan",id};
   const n=nextDay(p),d=Object.values(p.done).filter(Boolean).length;
+  if(n>=0)setTimeout(()=>genPlanLesson(id,n).catch(()=>{}),400);
   $("#studyPlans").innerHTML=`<button class="btn sm ghost" data-act="plansHome" style="margin-bottom:8px">← All plans</button>
    <div class="card hero"><div style="position:relative;z-index:1"><div style="font-size:38px">${esc(p.emoji)}</div>
      <div class="plan-title" style="font-size:28px;margin:4px 0">${esc(p.title)}</div><p class="muted" style="font-size:14.5px;line-height:1.5">${esc(p.desc)}</p>
