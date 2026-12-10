@@ -1,19 +1,17 @@
+# Daily Bread now runs on Cloudflare (Worker "daily-bread", see wrangler.toml). This Netlify site only keeps the old address working:
+# every page, API call, home-screen icon and sign-in link is passed straight through to Cloudflare.
+# No functions and no schedule run here any more.
 [build]
-  publish = "public"
-  command = "echo 'No build step needed'"
-  # Cloudflare-only changes (cloudflare/, wrangler.toml) don't need a Netlify deploy (each one costs credits)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- public netlify netlify.toml package.json"
+  publish = "netlify-proxy"
+  command = "echo 'daily-bread runs on Cloudflare; Netlify only passes requests through'"
+  # only a change to this pass-through needs a Netlify deploy (each one costs credits)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify-proxy"
 
 [functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
+  directory = "netlify-proxy/no-functions"
 
-[[headers]]
-  for = "/sw.js"
-  [headers.values]
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/index.html"
-  [headers.values]
-    Cache-Control = "no-cache"
+[[redirects]]
+  from = "/*"
+  to = "https://daily-bread.julian-73b.workers.dev/:splat"
+  status = 200
+  force = true
