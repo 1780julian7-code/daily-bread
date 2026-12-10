@@ -1938,6 +1938,25 @@ body.sanctuary .tile{transition:none!important}
 .adm-prog b{display:block;font-size:17px}.adm-prog span{font-size:11.5px;color:var(--muted)}
 .adm-line{font-size:12.5px;color:var(--muted);margin:2px 2px 6px}
 .adm-user{border-bottom:1px solid var(--line);padding-bottom:4px}
+
+/* My progress */
+.mp-top{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.mp-ring{position:relative;width:84px;height:84px;flex:none}.mp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mp-ring circle{fill:none;stroke-width:7}.mp-ring .mp-bg{stroke:var(--line)}.mp-ring .mp-fg{stroke:var(--accent,var(--gold));stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.mp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800}
+.mp-plan{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2}
+.mp-streak{display:flex;gap:12px;margin-top:6px;font-size:13.5px}
+.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mp-grid div{padding:10px 8px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:center}
+.mp-grid b{display:block;font-size:20px;font-weight:800;color:var(--accent,var(--gold))}.mp-grid span{font-size:11px;color:var(--muted)}
+.mp-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.mp-cal i{aspect-ratio:1;border-radius:5px;background:var(--card2);border:1px solid var(--line)}
+.mp-cal i.on{background:var(--accent,var(--gold));border-color:transparent;box-shadow:0 0 6px color-mix(in srgb,var(--accent,var(--gold)) 50%,transparent)}
+.mp-cal i.today{outline:2px solid var(--text);outline-offset:1px}
+.mp-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mp-badges div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);text-align:center;opacity:.45;filter:grayscale(1)}
+.mp-badges div.ok{opacity:1;filter:none;border-color:color-mix(in srgb,var(--accent,var(--gold)) 50%,transparent);background:color-mix(in srgb,var(--accent,var(--gold)) 12%,transparent)}
+.mp-badges span{font-size:22px}.mp-badges small{font-size:10px;line-height:1.2;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2188,6 +2207,7 @@ body.sanctuary .tile{transition:none!important}
   <section class="view" id="v-journal">
     <div class="hello" style="font-size:28px">Journal</div>
     <div class="date" id="jDate"></div>
+    <div class="card myprog" id="myProg"></div>
     <div class="card">
       <div class="label"><span class="dot"></span>Today's reflection</div>
       <textarea id="noteIn" rows="5" placeholder="What is God showing you today? Prayers, insights, gratitude…"></textarea>
@@ -5076,6 +5096,44 @@ votdPic();renderWalk();
   });
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="admPin"){const b=document.getElementById("admGo");if(b)submitPin(b)}});
 })();
+</script>
+<script>
+/* ---------- My progress (each person sees their own) ---------- */
+function myProgData(){
+  const P=planInfo(),tv=T(),cs=COURSES.map(c=>{const d=Object.values(cprog(c.id).done||{}).filter(Boolean).length;return [d,c.lessons.length]}),sp=plans();
+  const act=S.activity||{};let best=0,run=0;const days=Object.keys(act).filter(k=>act[k]).sort();let prev=null;
+  for(const k of days){const d=new Date(k+"T12:00");run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=d}
+  return {streak:streak(),best:Math.max(best,streak()),ch:Object.keys(S.readCh||{}).length,amens:S.amens||0,devos:Object.keys(S.devos||{}).length,
+    planName:(PLANS[S.plan]||PLANS["bible-year"]).name,planDone:P.doneN,planTotal:P.N,
+    lessons:cs.reduce((a,x)=>a+x[0],0),coursesDone:cs.filter(x=>x[0]>=x[1]).length,studyDays:sp.reduce((a,x)=>a+Object.values(x.done||{}).filter(Boolean).length,0),plansDone:sp.filter(x=>x.outline&&Object.values(x.done||{}).filter(Boolean).length>=x.outline.length).length,
+    trivia:tv.games||0,acc:tv.answered?Math.round(tv.correct/tv.answered*100):0,marks:(S.marks||[]).length,
+    walk:Object.values(S.walk||{}).filter(w=>w&&w.verse&&w.read&&w.devo&&w.pray).length,activeDays:days.length}
+}
+function renderMyProg(){
+  const el=document.getElementById("myProg");if(!el)return;let g;try{g=myProgData()}catch(e){return}
+  const pct=g.planTotal?Math.round(g.planDone/g.planTotal*100):0,C=2*Math.PI*34;
+  // last 12 weeks of activity
+  const act=S.activity||{},cells=[];const end=new Date();end.setHours(12,0,0,0);const start=new Date(end);start.setDate(end.getDate()-83-end.getDay());
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const k=dkey(d);cells.push(`<i class="${act[k]?"on":""}${k===todayKey()?" today":""}" title="${k}"></i>`)}
+  const B=[["📖","First chapter",g.ch>=1],["🔥","7-day streak",g.best>=7],["🌟","30-day streak",g.best>=30],["📚","50 chapters",g.ch>=50],["🏛️","100 chapters",g.ch>=100],["☀️","10 devotionals",g.devos>=10],["🎓","Finished a course",g.coursesDone>=1],["🗓","Finished a plan",g.plansDone>=1],["✨","5 Daily Walks",g.walk>=5],["🎯","10 trivia games",g.trivia>=10],["🖍️","25 highlights",g.marks>=25],["🙏","50 prayers",g.amens>=50]];
+  const got=B.filter(b=>b[2]).length;
+  el.innerHTML=`<div class="label"><span class="dot"></span>My progress</div>
+   <div class="mp-top">
+     <div class="mp-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="mp-bg"/><circle cx="40" cy="40" r="34" class="mp-fg" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-Math.max(.01,pct/100))}"/></svg><b>${pct}%</b></div>
+     <div class="grow"><div class="mp-plan">${esc(g.planName)}</div><div class="muted" style="font-size:13px">${g.planDone} of ${g.planTotal} days · ${g.activeDays} days with God</div>
+       <div class="mp-streak"><span>🔥 <b>${g.streak}</b> day streak</span><span>🏅 best <b>${g.best}</b></span></div></div>
+   </div>
+   <div class="mp-grid">
+     <div><b>${g.ch}</b><span>📖 chapters</span></div><div><b>${g.devos}</b><span>☀️ devotionals</span></div><div><b>${g.amens}</b><span>🙏 prayers</span></div>
+     <div><b>${g.lessons}</b><span>🎓 lessons</span></div><div><b>${g.studyDays}</b><span>🗓 plan days</span></div><div><b>${g.walk}</b><span>✨ Daily Walks</span></div>
+     <div><b>${g.trivia}</b><span>🎯 trivia${g.trivia?` · ${g.acc}%`:""}</span></div><div><b>${g.marks}</b><span>🖍️ highlights</span></div><div><b>${g.coursesDone}</b><span>🏆 courses done</span></div>
+   </div>
+   <div class="sub" style="margin-top:12px">Last 12 weeks</div>
+   <div class="mp-cal">${cells.join("")}</div>
+   <div class="sub" style="margin-top:12px">Milestones · ${got} of ${B.length}</div>
+   <div class="mp-badges">${B.map(([e,t,ok])=>`<div class="${ok?"ok":""}"><span>${e}</span><small>${t}</small></div>`).join("")}</div>`;
+}
+(function(){const _s=show;show=function(tab){const r=_s.apply(this,arguments);if((location.hash.slice(1)||tab)==="journal")renderMyProg();return r};renderMyProg()})();
 </script>
 <script>
 /* ---------- Cloud backup & restore ----------
