@@ -38,11 +38,11 @@ try{window.DB_HAD_DATA=!!localStorage.getItem("db-state")}catch(e){window.DB_HAD
     if(c&&c.trim()){try{localStorage.setItem("db-app-code",c.trim())}catch(e){}return c.trim()}
     return null;
   }
-  async function ask(messages,tier,onText,signal,retried){
+  async function ask(messages,tier,onText,signal,retried,cache){
     let r;
-    try{r=await fetch("/api/ai",{method:"POST",headers:{"content-type":"application/json","x-app-code":getCode()},body:JSON.stringify({messages,tier}),signal})}
+    try{r=await fetch("/api/ai",{method:"POST",headers:{"content-type":"application/json","x-app-code":getCode()},body:JSON.stringify({messages,tier,cache:cache||undefined}),signal})}
     catch(e){throw {code:"unavailable",message:"You seem to be offline. Connect to the internet to use the AI features."}}
-    if(r.status===401){if(!retried&&askCode(!!getCode()))return ask(messages,tier,onText,signal,true);throw {code:"not_granted",message:"The AI features need your app code. Tap a button again to enter it."}}
+    if(r.status===401){if(!retried&&askCode(!!getCode()))return ask(messages,tier,onText,signal,true,cache);throw {code:"not_granted",message:"The AI features need your app code. Tap a button again to enter it."}}
     if(r.status===429)throw {code:"rate_limited",message:"Lots of requests just now — please wait a minute and try again."};
     if(!r.ok){let m="";try{m=(await r.json()).error}catch(e){}
       throw {code:"unavailable",message:m==="gateway_inactive"?"The AI isn't switched on for this app yet. Please try again in a few minutes.":"The AI helper couldn't connect. Please try again."}}
@@ -65,7 +65,8 @@ try{window.DB_HAD_DATA=!!localStorage.getItem("db-state")}catch(e){window.DB_HAD
   const sample=async(input,opts={})=>ask(toMsgs(input),opts.modelTier||"default",opts.onText,opts.signal);
   sample.json=async(input,opts={})=>{
     const m=toMsgs(input);m[m.length-1]={...m[m.length-1],content:m[m.length-1].content+"\n\nReply with only the JSON object, no other text."};
-    const r=await ask(m,opts.modelTier||"default",null,opts.signal);return parseJSON(r.text);
+    const fr=(window.__aiFresh>Date.now()-5000)?"refresh":true;const r=await ask(m,opts.modelTier||"default",null,opts.signal,false,fr);
+    try{return parseJSON(r.text)}catch(e){if(fr==="refresh")throw e;const r2=await ask(m,opts.modelTier||"default",null,opts.signal,false,"refresh");return parseJSON(r2.text)}
   };
   sample.limits=async()=>({images:false});
   const key=p=>"dbx:"+p;
@@ -2751,15 +2752,10 @@ function openCourse(id){
   window.scrollTo({top:0});
 }
 let CQ=null;
-async function openCourseLesson(id,i,regen){
-  const c=COURSES.find(x=>x.id===id);if(!c)return;
-  CV={view:"lesson",id,i};show("study");setStudyMode("courses");
-  const box=$("#studyCourses"),head=`<button class="btn sm ghost" data-course="${id}" style="margin-bottom:8px">← ${esc(c.title)}</button>`;
-  box.innerHTML=head+`<div class="card">${loadingHTML(`Preparing Lesson ${i+1}: ${c.lessons[i]}…`)}</div>`;window.scrollTo({top:0});
-  const L=await loadCourseLessons(id);let ls=regen?null:L[i];
-  if(!ls){
-    const lv=CP().level;
-    try{
+async function genCourseLesson(id,i){
+  const c=COURSES.find(x=>x.id===id);if(!c)return null;const L=await loadCourseLessons(id);if(L[i])return L[i];
+  const key=id+":"+i;genCourseLesson.p=genCourseLesson.p||{};if(genCourseLesson.p[key])return genCourseLesson.p[key];
+  return genCourseLesson.p[key]=(async()=>{const lv=CP().level;let ls;
       ls=await askJSON(`You are teaching the course "${c.title}" (${c.desc}). Write Lesson ${i+1} of ${c.lessons.length}: "${c.lessons[i]}".
 Course outline: ${c.lessons.map((t,k)=>`${k+1}. ${t}`).join("; ")}.
 Level: ${LEVELS[lv]}. Be accurate, fair and well-sourced in Scripture. Where Christians genuinely disagree, present the main views charitably and accurately (name who holds them) rather than settling the question. Do NOT invent quotations from theologians or historical figures — describe their views in your own words instead.
@@ -2768,8 +2764,21 @@ JSON: {"objective": one sentence "In this lesson you will…", "teaching":[parag
       ls.level=lv;ls.tr=tr().abbr;
       ls.quiz=(ls.quiz||[]).filter(q=>q&&q.q&&Array.isArray(q.options)).map(q=>{const right=String(q.options[0]);const o=shuffle(q.options.map(String));return {q:q.q,opts:o,a:o.indexOf(right),why:q.why||""}});
       L[i]=ls;saveCourseLessons(id);
+      return ls;})().finally(()=>{delete genCourseLesson.p[key]});
+}
+async function openCourseLesson(id,i,regen){
+  const c=COURSES.find(x=>x.id===id);if(!c)return;
+  show("study");setStudyMode("courses");CV={view:"lesson",id,i};
+  const box=$("#studyCourses"),head=`<button class="btn sm ghost" data-course="${id}" style="margin-bottom:8px">← ${esc(c.title)}</button>`;
+  box.innerHTML=head+`<div class="card">${loadingHTML(`Preparing Lesson ${i+1}: ${c.lessons[i]}…`)}</div>`;window.scrollTo({top:0});
+  const L=await loadCourseLessons(id);let ls=regen?null:L[i];
+  if(!ls){
+    try{
+      if(regen){const L2=await loadCourseLessons(id);delete L2[i]}
+      ls=await genCourseLesson(id,i);if(!ls)throw {message:"Couldn't prepare this lesson. Please try again."};
     }catch(e){if(CV.view==="lesson"&&CV.id===id&&CV.i===i)box.innerHTML=head+`<div class="card">${errHTML(e)}<button class="btn gold" style="margin-top:12px" data-lesson="${id}:${i}">Try again</button></div>`;return}
   }
+  if(i+1<c.lessons.length)setTimeout(()=>genCourseLesson(id,i+1).catch(()=>{}),1500);
   if(!(CV.view==="lesson"&&CV.id===id&&CV.i===i))return;
   const pr=cprog(id),done=!!pr.done[i],last=i===c.lessons.length-1,L2=x=>Array.isArray(x)?x:[];
   CQ={id,i,ans:{}};
@@ -2942,23 +2951,31 @@ function openPlan(id){
    <div class="row"><button class="btn sm" data-act="restartStudyPlan">↻ Restart plan</button><button class="btn sm ghost" data-act="removeStudyPlan">🗑 Remove plan</button></div>`;
   window.scrollTo({top:0});
 }
-async function openLesson(id,i){
-  const p=plans().find(x=>x.id===id);if(!p)return plansHome();
-  PV={view:"lesson",id,day:i};show("study");setStudyMode("plans");
-  const o=p.outline[i],box=$("#studyPlans");
-  const head=`<button class="btn sm ghost" data-plan="${p.id}" style="margin-bottom:8px">← ${esc(p.title)}</button>`;
-  box.innerHTML=head+`<div class="card">${loadingHTML(`Preparing Day ${i+1}: ${o.title}…`)}</div>`;window.scrollTo({top:0});
-  const L=await loadLessons(id);let ls=L[i];
-  if(!ls){
-    try{
+async function genPlanLesson(id,i){
+  const p=plans().find(x=>x.id===id);if(!p)return null;const o=p.outline[i];if(!o)return null;const L=await loadLessons(id);if(L[i])return L[i];
+  const key=id+":"+i;genPlanLesson.p=genPlanLesson.p||{};if(genPlanLesson.p[key])return genPlanLesson.p[key];
+  return genPlanLesson.p[key]=(async()=>{let ls;
       ls=await askJSON(`Write Day ${i+1} of ${p.outline.length} of the Bible study plan "${p.title}" (${p.desc}).
 Plan outline for context: ${p.outline.map((d,k)=>`Day ${k+1}: ${d.title} (${d.ref})`).join("; ")}.
 Today: "${o.title}" — ${o.ref}.
 JSON: {"key_text":{"ref":"the 1–4 most important verses within ${o.ref}","text":"exact ${tr().abbr}"}, "teaching":[3–4 paragraphs, ~300 words total: explain the passage in context, what it reveals about God, and how it connects to the plan's theme and to Jesus], "insight": one memorable sentence to carry through the day, "questions":[3 personal study questions], "action": one concrete step to live it out today, "prayer": a 3–5 sentence first-person prayer}`);
       if(!ls||!ls.teaching)throw {message:"Couldn't prepare this lesson. Please try again."};
       ls.tr=tr().abbr;L[i]=ls;saveLessons(id);
+      return ls;})().finally(()=>{delete genPlanLesson.p[key]});
+}
+async function openLesson(id,i){
+  const p=plans().find(x=>x.id===id);if(!p)return plansHome();
+  show("study");setStudyMode("plans");PV={view:"lesson",id,day:i};
+  const o=p.outline[i],box=$("#studyPlans");
+  const head=`<button class="btn sm ghost" data-plan="${p.id}" style="margin-bottom:8px">← ${esc(p.title)}</button>`;
+  box.innerHTML=head+`<div class="card">${loadingHTML(`Preparing Day ${i+1}: ${o.title}…`)}</div>`;window.scrollTo({top:0});
+  const L=await loadLessons(id);let ls=L[i];
+  if(!ls){
+    try{
+      ls=await genPlanLesson(id,i);if(!ls)throw {message:"Couldn't prepare this lesson. Please try again."};
     }catch(e){if(PV.view==="lesson"&&PV.id===id&&PV.day===i)box.innerHTML=head+`<div class="card">${errHTML(e)}<button class="btn gold" style="margin-top:12px" data-plan-day="${id}:${i}">Try again</button></div>`;return}
   }
+  if(i+1<p.outline.length)setTimeout(()=>genPlanLesson(id,i+1).catch(()=>{}),1500);
   if(!(PV.view==="lesson"&&PV.id===id&&PV.day===i))return;
   const pr=parseRef(o.ref),isDone=!!p.done[i],last=i===p.outline.length-1;
   box.innerHTML=head+`<div class="card devo">
