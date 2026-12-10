@@ -65,7 +65,7 @@ try{window.DB_HAD_DATA=!!localStorage.getItem("db-state")}catch(e){window.DB_HAD
   const sample=async(input,opts={})=>ask(toMsgs(input),opts.modelTier||"default",opts.onText,opts.signal);
   sample.json=async(input,opts={})=>{
     const m=toMsgs(input);m[m.length-1]={...m[m.length-1],content:m[m.length-1].content+"\n\nReply with only the JSON object, no other text."};
-    const fr=(window.__aiFresh>Date.now()-5000)?"refresh":true;const r=await ask(m,opts.modelTier||"default",null,opts.signal,false,fr);
+    const fr=(window.__aiFresh>Date.now()-5000)?"refresh":true;const r=await ask(m,opts.modelTier||"default",opts.onText||null,opts.signal,false,fr);
     try{return parseJSON(r.text)}catch(e){if(fr==="refresh")throw e;const r2=await ask(m,opts.modelTier||"default",null,opts.signal,false,"refresh");return parseJSON(r2.text)}
   };
   sample.limits=async()=>({images:false});
@@ -1923,6 +1923,13 @@ body.cathedral .sh-art img{will-change:transform}
 body.cathedral .streak .flame{animation:none!important}
 body.cathedral .wstep.next .wdot{animation:none!important}
 body.sanctuary .tile{transition:none!important}
+
+.stream-prev{width:100%;text-align:left;margin-top:6px}
+.stream-prev p{margin:0 0 12px;animation:spIn .35s ease-out both;line-height:1.6}
+.stream-prev .sp-live{opacity:.75}
+.stream-prev .sp-live::after{content:"▍";animation:spBlink 1s steps(2) infinite;color:var(--accent,var(--gold))}
+@keyframes spIn{from{opacity:0;transform:translateY(4px)}}
+@keyframes spBlink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -2313,7 +2320,7 @@ const parseKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d
 const daysBetween=(a,b)=>Math.round((parseKey(b)-parseKey(a))/864e5);
 const dayOfYear=()=>{const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2000)}
-function loadingHTML(msg){return `<div class="loading"><div class="orb"></div><div class="muted">${esc(msg)}</div><div style="width:100%"><div class="shimmer"></div><div class="shimmer" style="width:85%"></div><div class="shimmer" style="width:70%"></div></div></div>`}
+function loadingHTML(msg){return `<div class="loading" data-t="${Date.now()}"><div class="orb"></div><div class="muted">${esc(msg)}</div><div style="width:100%"><div class="shimmer"></div><div class="shimmer" style="width:85%"></div><div class="shimmer" style="width:70%"></div></div></div>`}
 const unlock=o=>o==null?o:JSON.parse(JSON.stringify(o));
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2351,10 +2358,28 @@ async function askJSON(prompt,tier="default"){
   const full=SYS()+"\n\n"+prompt,key=aiKey(tier+"|"+full);
   const fresh=window.__aiFresh>Date.now()-5000;
   if(!fresh){const hit=aiGet(key);if(hit)return hit;if(askJSON.wait[key])return askJSON.wait[key]}
-  const pr=sample.json(full,{modelTier:tier}).then(r=>{aiPut(key,r);return r}).finally(()=>{delete askJSON.wait[key]});
+  const ld=[...document.querySelectorAll(".loading[data-t]")].reverse().find(e=>!e.dataset.claimed&&Date.now()-Number(e.dataset.t)<2000&&e.offsetParent);
+  if(ld)ld.dataset.claimed="1";
+  const pr=sample.json(full,{modelTier:tier,onText:ld?streamPreview(ld):null}).then(r=>{aiPut(key,r);return r}).finally(()=>{delete askJSON.wait[key]});
   askJSON.wait[key]=pr;return pr;
 }
 askJSON.wait={};
+/* Show the words as the AI writes them, instead of waiting for the whole answer */
+function streamPreview(ld){
+  let box=null,shown=0,last=0;
+  return ({text})=>{
+    const now=Date.now();if(now-last<200)return;last=now;
+    if(!ld.isConnected)return;
+    const out=[];const re=/"((?:[^"\\]|\\.){50,})"/g;let m;
+    while((m=re.exec(text))){try{out.push(JSON.parse('"'+m[1]+'"'))}catch(e){}}
+    const tail=text.match(/"((?:[^"\\]|\\.){30,})$/);let partial="";if(tail){try{partial=JSON.parse('"'+tail[1].replace(/\\$/,"")+'"')}catch(e){}}
+    if(!out.length&&!partial)return;
+    if(!box){box=document.createElement("div");box.className="stream-prev prose";ld.querySelector("div[style]")&&(ld.querySelector("div[style]").style.display="none");ld.appendChild(box);const mu=ld.querySelector(".muted");if(mu)mu.textContent="Writing…"}
+    for(;shown<out.length;shown++){const pEl=document.createElement("p");pEl.textContent=out[shown];box.insertBefore(pEl,box.querySelector(".sp-live"))}
+    let live=box.querySelector(".sp-live");if(!live){live=document.createElement("p");live.className="sp-live";box.appendChild(live)}
+    live.textContent=partial;
+  };
+}
 /* Saved AI answers: anything opened once opens instantly next time (kept on this phone, oldest cleared first) */
 function aiKey(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return "dbc:"+(h>>>0).toString(36)+t.length.toString(36)}
 function aiIdx(){try{return JSON.parse(localStorage.getItem("dbc-index"))||[]}catch(e){return []}}
