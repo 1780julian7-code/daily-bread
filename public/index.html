@@ -1895,6 +1895,33 @@ body.rd-lines .rd-preview .v{display:block;margin-bottom:6px}body.rd-nonum .rd-p
 .ww-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card2);font-size:18px;flex:none}
 .rem-time{font-size:28px;font-weight:700;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--text);width:100%;box-sizing:border-box}
 #sheet.on .ww-row,#sheet.on .opt-row{animation:stagIn .4s cubic-bezier(.2,.8,.2,1) both}
+
+/* =================== SPEED: keep the look, stop the constant redraws =================== */
+/* animations that repainted large areas every frame -> static */
+body.cathedral #cathSky{animation:none!important;background-size:100% 100%!important}
+body.cathedral .sh-sky{animation:none!important}
+body.cathedral .sh-color{animation:shTintFade 10s ease-in-out infinite alternate!important;background-size:100% 100%!important;will-change:opacity}
+@keyframes shTintFade{from{opacity:.35}to{opacity:.65}}
+body.cathedral.sanctuary.modern .card:not(.votd)::before{animation:none!important}
+body.cathedral.sanctuary .sec-h,body.cathedral.sanctuary .plan-title,body.cathedral.sanctuary .chapter h2,body.cathedral.sanctuary .devo h2,body.cathedral.sanctuary .hello,body.cathedral.sanctuary .brand h1 span,body.cathedral.sanctuary .walk-h h3,body.cathedral.sanctuary #chTitle,body.cathedral.sanctuary.modern #v-today .greet .hello,body.cathedral.sanctuary.modern:not(.haspic) #v-today .greet .hello{animation:none!important;filter:none!important;background-size:100% 100%!important}
+body.cathedral .brand .logo,body.cathedral .nav-orb,body.cathedral #musicFab,body.cathedral #studyMode.icotabs button.on,body.cathedral.sanctuary .btn.gold,body.cathedral.sanctuary .smart-go,body.cathedral .tod{animation:none!important}
+/* blur behind every card is very costly on phones -> solid glass instead */
+body.cathedral.sanctuary.modern .card,body.cathedral .tiles,body.cathedral .stats-strip,body.cathedral .ss,body.cathedral .smart{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.cathedral.sanctuary.modern .card{background:linear-gradient(160deg,rgba(var(--ocard),.94),rgba(var(--obgr),.96))!important}
+/* cheaper motion only (transform/opacity) */
+body.cathedral .view.on.slide-l,body.cathedral .view.on.slide-r{animation:speedIn .18s ease-out!important}
+@keyframes speedIn{from{opacity:.4;transform:translateY(6px)}}
+body.cathedral .tile .ti,body.cathedral .ti{filter:none!important}
+body.cathedral .tile .ti{animation:none!important}
+body.cathedral .tile::after,.cc-art::after{will-change:transform}
+.cc-ic{animation:none!important;filter:none!important}
+body.cathedral .votd .verse.lit{animation:none!important}
+#cathSky .glow{animation:none!important}
+#cathSky .rays{animation-duration:160s!important;will-change:transform}
+body.cathedral .sh-art img{will-change:transform}
+body.cathedral .streak .flame{animation:none!important}
+body.cathedral .wstep.next .wdot{animation:none!important}
+body.sanctuary .tile{transition:none!important}
 </style>
 </head>
 <body>
@@ -4731,11 +4758,13 @@ votdPic();renderWalk();
   const cv=sky.querySelector("canvas"),cx=cv.getContext("2d");let W=0,H=0,motes=[];
   function size(){const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
   function spawn(y){const cols=["255,236,190","255,255,255","150,240,225","255,190,140","170,230,255"];return {x:Math.random()*W,y:y??H+10,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,dr:Math.random()*Math.PI*2,c:cols[Math.floor(Math.random()*cols.length)],tw:Math.random()*Math.PI*2}}
-  size();addEventListener("resize",size);for(let i=0;i<46;i++)motes.push(spawn(Math.random()*H));
-  function frame(){
-    if(on()&&!document.hidden&&!RMo){cx.clearRect(0,0,W,H);
-      for(const m of motes){m.y-=m.v;m.dr+=.01;m.x+=Math.sin(m.dr)*.3;m.tw+=.04;if(m.y<-10)Object.assign(m,spawn());
-        const a=.35+.45*Math.sin(m.tw);cx.beginPath();const g=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r*4);g.addColorStop(0,`rgba(${m.c},${a})`);g.addColorStop(1,`rgba(${m.c},0)`);cx.fillStyle=g;cx.arc(m.x,m.y,m.r*4,0,7);cx.fill()}}
+  size();addEventListener("resize",size);for(let i=0;i<16;i++)motes.push(spawn(Math.random()*H));
+  const spr={};function sprite(c){if(spr[c])return spr[c];const k=document.createElement("canvas");k.width=k.height=32;const x=k.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,32,32);return spr[c]=k}
+  let lastF=0;
+  function frame(t){
+    if(on()&&!document.hidden&&!RMo&&t-lastF>50){lastF=t;cx.clearRect(0,0,W,H);
+      for(const m of motes){m.y-=m.v*3;m.dr+=.03;m.x+=Math.sin(m.dr)*.9;m.tw+=.12;if(m.y<-10)Object.assign(m,spawn());
+        cx.globalAlpha=.35+.45*Math.sin(m.tw);const d=m.r*8;cx.drawImage(sprite(m.c),m.x-d/2,m.y-d/2,d,d)}cx.globalAlpha=1}
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
   // sliding jewel in the tab bar
@@ -4801,7 +4830,7 @@ votdPic();renderWalk();
     });
   }
   let apT=null,applying=false;function schedule(){clearTimeout(apT);apT=setTimeout(()=>{applying=true;try{apply()}catch(e){}applying=false},250)}
-  new MutationObserver(()=>{if(!applying)schedule()}).observe(document.body,{childList:true,subtree:true,characterData:false});
+  new MutationObserver(()=>{if(!applying&&(S.marks||[]).length)schedule()}).observe(document.body,{childList:true,subtree:true,characterData:false});
   // toolbar
   function showBar(rect,html){bar.innerHTML=html;bar.hidden=false;const bw=bar.offsetWidth,bh=bar.offsetHeight;
     let top=rect.bottom+12;if(top+bh>innerHeight-100)top=Math.max(70,rect.top-bh-12);
