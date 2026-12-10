@@ -30,6 +30,15 @@ export default async (req: Request) => {
     u.last = now;
     u.name = String(b.name || "").trim().slice(0, 30);
     if (b.device) u.device = String(b.device).slice(0, 20);
+    if (b.prog && typeof b.prog === "object") {
+      const pr: Record<string, any> = {};
+      for (const [k, v] of Object.entries(b.prog)) {
+        if (!/^[a-zA-Z]{1,16}$/.test(k)) continue;
+        if (typeof v === "number" && isFinite(v)) pr[k] = Math.max(0, Math.min(1e6, Math.round(v)));
+        else if (typeof v === "string") pr[k] = v.slice(0, 60);
+      }
+      u.prog = pr;
+    }
     if (b.open) u.opens = (u.opens || 0) + 1;
     if (!u.days.includes(d)) { u.days.push(d); u.days = u.days.slice(-90); }
     const prevDay: any = (await stats.get(`d/${d}/${id}`, { type: "json" })) || { tabs: {} };
@@ -74,7 +83,7 @@ export default async (req: Request) => {
       week: users.filter((u) => (u.days || []).some((d: string) => wk.has(d))).length,
       newWeek: users.filter((u) => wk.has(day(new Date(u.first)))).length,
       days, tabs,
-      users: users.slice(0, 300).map((u) => ({ name: u.name || "", device: u.device || "", first: u.first, last: u.last, opens: u.opens || 0, daysUsed: (u.days || []).length })),
+      users: users.slice(0, 300).map((u) => ({ name: u.name || "", device: u.device || "", first: u.first, last: u.last, opens: u.opens || 0, daysUsed: (u.days || []).length, prog: u.prog || {} })),
     }, { headers: { "cache-control": "no-store" } });
   }
   return Response.json({ error: "bad_action" }, { status: 400 });
