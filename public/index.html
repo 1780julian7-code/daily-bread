@@ -2064,6 +2064,7 @@ nav.tabs button{position:relative}
 .rb-see{position:relative;background:none;border:0;color:#0f8f8a;font-weight:700;font-size:14px;padding:10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.rb-rays,.rb-hero-badge,.rb-cell.got .rbn{animation:none!important}}
 .upd-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;padding:12px 18px;border:0;border-radius:99px;font:700 14px -apple-system,sans-serif;color:#fff;background:linear-gradient(135deg,#e8a33d,#d9572b);box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.opt-row.rec{border-color:var(--accent,var(--gold));background:color-mix(in srgb,var(--accent,var(--gold)) 12%,var(--card2))}
 </style>
 </head>
 <body>
@@ -5413,13 +5414,25 @@ function shareText(d){
 }
 const appInvite=()=>`📲 Get the free Daily Bread app (iPhone & Android): ${location.origin}/?get=app`;
 let shareCur=null;
+// the verse that goes on the picture: the reading's main scripture, or its first key scripture
+function picVerse(d){if(d.scrip&&d.scrip.t)return {ref:d.scrip.r.split(" · ")[0],text:d.scrip.t};
+  for(const b of d.blocks||[])for(const i of b.items||[])if(i.t&&i.b)return {ref:i.b,text:i.t};return null}
+function verseBlob(v,style){return new Promise(res=>{
+  const old=document.getElementById("vpCanvas");if(old)old.id="vpCanvasSheet";
+  const c=document.createElement("canvas");c.id="vpCanvas";c.width=1080;c.height=1350;c.style.cssText="position:fixed;left:-9999px;top:0;width:10px;height:10px";document.body.appendChild(c);
+  const keep=[vpData,vpStyle];vpData={ref:v.ref,text:v.text};vpStyle=style||"sunset";
+  try{drawVersePic()}catch(e){}
+  vpData=keep[0];vpStyle=keep[1];
+  c.toBlob(b=>{c.remove();if(old)old.id="vpCanvas";res(b)},"image/png");
+})}
 function shareSheet(kind){
   const d=shareDoc(kind);if(!d)return toast("Open the reading first, then share it");shareCur=d;
   openSheet(`<div style="font-size:36px">📤</div><div class="plan-title" style="font-size:25px;margin:4px 0">Share “${esc(d.title)}”</div>
    <p class="muted" style="font-size:14px;line-height:1.5;margin-bottom:10px">Send this ${esc(d.k.toLowerCase())} to a friend, your family or your small group.</p>
+   ${picVerse(d)?`<button class="opt-row rec" data-share-do="piclink"><b>🖼 Send the verse picture + link</b><small>A picture of ${esc(picVerse(d).ref)} with a link to read the whole ${esc(d.k.toLowerCase())}</small></button>`:""}
    <button class="opt-row" data-share-do="link"><b>🔗 Send a link</b><small>Opens a beautiful reading page. Anyone can read it, with no app or sign-in needed.</small></button>
    <button class="opt-row" data-share-do="text"><b>💬 Send the full text</b><small>The whole reading as a message, with a link to open it</small></button>
-   ${d.scrip&&d.scrip.t?`<button class="opt-row" data-share-do="pic"><b>🖼 Share the verse as a picture</b><small>${esc(d.scrip.r)}</small></button>`:""}
+   ${d.scrip&&d.scrip.t?`<button class="opt-row" data-share-do="pic"><b>🎨 Design the verse picture</b><small>${esc(d.scrip.r)}</small></button>`:""}
    <button class="opt-row" data-share-do="copy"><b>⧉ Copy the text</b><small>Paste it anywhere</small></button>
    <button class="opt-row" data-share-do="app"><b>📲 Invite them to the app</b><small>Send a link to download Daily Bread for free</small></button>
    <div class="tiny" style="margin-top:6px">Every share includes a link to this reading and a link to download Daily Bread.</div>`);
@@ -5442,6 +5455,15 @@ async function shareDo(how,btn){
     if(how==="copy"){try{await navigator.clipboard.writeText(txt);toast("Copied ✓ (with the link to the reading)")}catch(e){toast("Couldn't copy")}return}
     return shareSend(txt,null,d.title)}
   if(how==="app"){const url=await readingLink(d);return inviteApp(url?`\n\n📖 Start with this ${d.k.toLowerCase()}: ${url}`:"")}
+  if(how==="piclink"){const small=btn.querySelector("small"),was=small.textContent;small.textContent="Making your picture and link…";
+    const v=picVerse(d),[blob,url]=await Promise.all([verseBlob(v,"sunset"),readingLink(d)]);small.textContent=was;
+    const txt=`📖 ${d.k}: ${d.title}${url?`\nRead it here 👉 ${url}`:""}\n\n${appInvite()}`;
+    if(url){markActive();S.shares=(S.shares||0)+1;save()}
+    const file=blob&&new File([blob],`${v.ref.replace(/[^\w]+/g,"-")}.png`,{type:"image/png"});
+    try{if(file&&navigator.canShare&&navigator.canShare({files:[file],text:txt})){await navigator.share({files:[file],text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+    // can't attach pictures here: send the text now and save the picture
+    if(file){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
+    return shareSend(txt,null,d.title)}
   if(how==="pic"){const s=d.scrip.r.split(" · ")[0];closeSheet();return typeof versePicSheet==="function"?versePicSheet(s,d.scrip.t):toast("Pictures aren't available here")}
   if(how==="link"){
     btn.querySelector("small").textContent="Making your link…";

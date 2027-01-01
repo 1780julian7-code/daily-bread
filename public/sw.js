@@ -1,5 +1,5 @@
 // Daily Bread service worker: works offline, always prefers the newest version.
-const CACHE = "daily-bread-v4";
+const CACHE = "daily-bread-v5";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -11,10 +11,10 @@ self.addEventListener("fetch", e => {
   // Other pages (like shared readings at /share.html) always come straight from the internet.
   if (url.origin === location.origin && url.pathname.endsWith(".html") && url.pathname !== "/index.html") return;
   if (url.origin === location.origin && (url.pathname === "/" || url.pathname === "/index.html" || (req.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname)))) {
-    // open instantly from the saved copy, then fetch the newest version in the background
-    const fresh = fetch(req).then(r => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("/index.html", cp)); } return r; });
-    e.respondWith(caches.match("/index.html").then(hit => hit || fresh).catch(() => fresh));
-    e.waitUntil(fresh.then(r => { if (!r || !r.ok) return; return self.clients.matchAll().then(cs => cs.forEach(c => c.postMessage({ type: "updated" }))); }).catch(() => {}));
+    // always the newest version when online (saved copy only if offline or the internet is very slow)
+    const fresh = fetch(req, { cache: "no-store" }).then(r => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("/index.html", cp)); } return r; });
+    const slow = new Promise(res => setTimeout(res, 4000)).then(() => caches.match("/index.html"));
+    e.respondWith(Promise.race([fresh.then(r => (r && r.ok) ? r : caches.match("/index.html").then(h => h || r)), slow.then(h => h || fresh)]).catch(() => caches.match("/index.html")));
     return;
   }
   if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com/.test(url.host)) {
