@@ -5398,7 +5398,7 @@ function shareDoc(kind){
   return null;
 }
 function shareText(d){
-  const out=[`${d.k}: ${d.title}`];if(d.sub)out.push(d.sub);if(d.scrip&&d.scrip.t)out.push(`\n“${d.scrip.t}”\n— ${d.scrip.r}`);
+  const out=[`📖 ${d.k}: ${d.title}`,`${appInvite()}\n`];if(d.sub)out.push(d.sub);if(d.scrip&&d.scrip.t)out.push(`\n“${d.scrip.t}”\n— ${d.scrip.r}`);
   (d.blocks||[]).forEach(b=>{if(b.h)out.push(`\n${b.h.toUpperCase()}`);if(b.p)out.push((Array.isArray(b.p)?b.p:[b.p]).join("\n\n"));
     if(b.items)b.items.forEach(i=>out.push(`• ${[i.b,i.t?`“${i.t}”`:"",i.n].filter(Boolean).join(" — ")}`));if(b.q)b.q.forEach((q,k)=>out.push(`${k+1}. ${q}`))});
   if(d.prayer)out.push(`\nPRAYER\n${d.prayer}`);out.push(`\nShared from Daily Bread 📖\n${appInvite()}`);return out.join("\n");
@@ -5417,8 +5417,9 @@ function shareSheet(kind){
    <div class="tiny" style="margin-top:6px">Every share also includes a link to download Daily Bread.</div>`);
 }
 async function shareSend(text,url,title){
-  try{if(navigator.share){await navigator.share(url?{title,text,url}:{title,text});return true}}catch(e){if(e&&e.name==="AbortError")return true}
-  try{await navigator.clipboard.writeText(url?`${text}\n${url}`:text);toast(url?"Link copied — paste it in a message":"Copied — paste it in a message");return true}catch(e){toast("Couldn't share — try Copy");return false}
+  if(url)text=`${text}\n${url}`;
+  try{if(navigator.share){await navigator.share({text});return true}}catch(e){if(e&&e.name==="AbortError")return true}
+  try{await navigator.clipboard.writeText(text);toast(url?"Link copied — paste it in a message":"Copied — paste it in a message");return true}catch(e){toast("Couldn't share — try Copy");return false}
 }
 async function shareDo(how,btn){
   const d=shareCur;if(!d)return;
@@ -5432,7 +5433,7 @@ async function shareDo(how,btn){
       catch(e){btn.querySelector("small").textContent="Couldn't make a link (no internet?). Try “Send the full text”.";return}}
     const url=`${location.origin}/share.html?id=${d.id}`;btn.querySelector("small").textContent=url;
     markActive();S.shares=(S.shares||0)+1;save();
-    return shareSend(`${d.k}: ${d.title}${d.from?` — shared by ${d.from}`:""}\n\nRead it here: ${url}\n\n${appInvite()}`,null,d.title);
+    return shareSend(`📖 ${d.k}: ${d.title}\nRead it here 👉 ${url}\n\n${appInvite()}`,null,d.title);
   }
 }
 function inviteApp(){const who=(S.name||"").trim();markActive();S.shares=(S.shares||0)+1;save();
