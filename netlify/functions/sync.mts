@@ -71,7 +71,31 @@ async function account(req: Request) {
   return Response.json({ ok: true, isNew: false, name: rec.name, code: rec.code, savedAt: await backupInfo(rec.code) });
 }
 
+// ---------- Shared readings: a devotional or lesson someone sends to a friend ----------
+// Saved once under a short random id; anyone with the link can read it at /share.html?id=…
+const SHARE_ID = /^[a-z0-9]{10}$/;
+async function share(req: Request) {
+  const store = getStore({ name: "daily-bread-shares", consistency: "strong" });
+  if (req.method === "GET") {
+    const id = String(new URL(req.url).searchParams.get("id") || "");
+    if (!SHARE_ID.test(id)) return Response.json({ error: "bad_id" }, { status: 400 });
+    const doc = await store.get(id, { type: "json" });
+    if (!doc) return Response.json({ error: "not_found" }, { status: 404 });
+    return Response.json(doc, { headers: { "cache-control": "public, max-age=300" } });
+  }
+  if (req.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405 });
+  const raw = await req.text();
+  if (raw.length > 60000) return Response.json({ error: "too_big" }, { status: 413 });
+  let doc: any; try { doc = JSON.parse(raw); } catch { return Response.json({ error: "bad_json" }, { status: 400 }); }
+  if (!doc || typeof doc.title !== "string" || !doc.title.trim()) return Response.json({ error: "bad_doc" }, { status: 400 });
+  const r = crypto.getRandomValues(new Uint8Array(10)), abc = "abcdefghijkmnpqrstuvwxyz23456789";
+  const id = Array.from(r, (b) => abc[b % abc.length]).join("");
+  await store.setJSON(id, { v: 1, ...doc, sharedAt: new Date().toISOString() });
+  return Response.json({ ok: true, id });
+}
+
 export default async (req: Request) => {
+  if (new URL(req.url).pathname.replace(/\/$/, "").endsWith("/api/share")) return share(req);
   if (new URL(req.url).pathname.replace(/\/$/, "").endsWith("/api/account")) return account(req);
   const store = getStore({ name: "daily-bread-backups", consistency: "strong" });
 
@@ -105,7 +129,7 @@ export default async (req: Request) => {
 };
 
 export const config: Config = {
-  path: ["/api/sync", "/api/account"],
+  path: ["/api/sync", "/api/account", "/api/share"],
   method: ["GET", "PUT", "POST"],
   rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 40 },
 };

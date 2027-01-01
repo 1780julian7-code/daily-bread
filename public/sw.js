@@ -1,5 +1,5 @@
 // Daily Bread service worker: works offline, always prefers the newest version.
-const CACHE = "daily-bread-v3";
+const CACHE = "daily-bread-v4";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -8,7 +8,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.pathname.startsWith("/api/")) return;           // never cache AI calls
-  if (req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
+  // Other pages (like shared readings at /share.html) always come straight from the internet.
+  if (url.origin === location.origin && url.pathname.endsWith(".html") && url.pathname !== "/index.html") return;
+  if (url.origin === location.origin && (url.pathname === "/" || url.pathname === "/index.html" || (req.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname)))) {
     // open instantly from the saved copy, then fetch the newest version in the background
     const fresh = fetch(req).then(r => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put("/index.html", cp)); } return r; });
     e.respondWith(caches.match("/index.html").then(hit => hit || fresh).catch(() => fresh));

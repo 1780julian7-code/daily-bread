@@ -2646,7 +2646,7 @@ function renderDevo(){
     <div class="sub">Live it today</div><div class="prose">${paras(d.application)}</div>
     <div class="sub">Prayer</div><div class="prayer">${esc(d.prayer)}</div><button class="amen" type="button"><span class="amen-fill"></span><span class="amen-txt">🙏 Hold to say Amen</span></button>
     <div class="sub">Reflect</div><div class="reflect">${esc(d.reflect)}</div>
-    <div class="row" style="margin-top:14px"><button class="btn sm tts-only" id="devoSpeak" ${tts?"":"hidden"}>🔊 Listen</button><button class="btn sm" id="devoJournal">✎ Journal about this</button><button class="btn sm ghost" id="devoRegen">↻ New devotional</button></div>`;
+    <div class="row" style="margin-top:14px"><button class="btn sm tts-only" id="devoSpeak" ${tts?"":"hidden"}>🔊 Listen</button><button class="btn sm gold" data-share="devo">📤 Share</button><button class="btn sm" id="devoJournal">✎ Journal about this</button><button class="btn sm ghost" id="devoRegen">↻ New devotional</button></div>`;
 }
 function devoArgs(){const P=planInfo(),[vt,vr]=votd();return [`Write today's devotional (date: ${new Date().toDateString()}). The reader's Bible reading today is ${rangeLabel(P.today)}; the verse of the day is ${vr}. Choose ONE central passage of 1–3 verses from today's reading (or the verse of the day if a better fit).
 Return JSON: {"title": short evocative title, "ref": "Book C:V–V", "scripture": exact ${tr().abbr} text of that passage, "body": [3 or 4 paragraphs: context of the passage, its meaning, how it points to God's character / the gospel, and encouragement for ordinary daily life — warm, personal, ~280 words total], "application": 2–3 sentences with one concrete thing to do today, "prayer": a heartfelt first-person prayer of 4–6 sentences, "reflect": one searching journaling question}`];}
@@ -2792,7 +2792,7 @@ function topicHTML(r,saved){
    <div class="sub">Why it matters</div><div class="reflect">${esc(r.application)}</div>
    <div class="sub">Reflect</div><ol class="qs">${(r.questions||[]).map(q=>`<li>${esc(q)}</li>`).join("")}</ol>
    ${(r.related||[]).length?`<div class="sub">Keep exploring</div><div class="chips">${r.related.map(t=>`<button class="chip" data-topic="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
-   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="saveTopic">${saved?"★ Saved":"☆ Save topic"}</button><a class="btn sm" rel="noopener" data-ext="1" href="${yt(r.topic+" Bible teaching")}">▶ Videos</a><button class="btn sm ghost" data-act="closeTopic">✕ Close</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn sm gold" data-share="topic">📤 Share</button><button class="btn sm" data-act="saveTopic">${saved?"★ Saved":"☆ Save topic"}</button><a class="btn sm" rel="noopener" data-ext="1" href="${yt(r.topic+" Bible teaching")}">▶ Videos</a><button class="btn sm ghost" data-act="closeTopic">✕ Close</button></div></div>`;
 }
 
 /* ---------- AI Helper ---------- */
@@ -2972,6 +2972,7 @@ async function openCourseLesson(id,i,regen){
     ${ls.summary?`<div class="sub">Takeaway</div><div class="prayer" style="font-style:normal;font-family:var(--serif);font-size:19px;text-align:center">✦ ${esc(ls.summary)}</div>`:""}
     ${L2(ls.quiz).length?`<div class="sub">Check your understanding</div><div id="cQuiz">${ls.quiz.map((q,qi)=>`<div style="margin-bottom:14px"><div style="font-weight:600;line-height:1.45;margin-bottom:8px">${qi+1}. ${esc(q.q)}</div>${q.opts.map((o,oi)=>`<button class="opt" data-cq="${qi}:${oi}"><span class="k">${"ABCD"[oi]}</span><span>${esc(o)}</span></button>`).join("")}<div id="cqw${qi}"></div></div>`).join("")}</div>`:""}
     ${L2(ls.deeper).length?`<div class="sub">Go deeper</div><ul style="padding-left:18px;font-size:14.5px;line-height:1.7;color:#d6cfc1">${L2(ls.deeper).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+    <button class="btn gold" data-share="course:${id}:${i}" style="width:100%;margin:14px 0 4px">📤 Share this lesson</button>
     <button class="check ${done?"done":""}" data-course-done="${id}:${i}"><span class="box"></span><span>${done?"Lesson complete ✓":"Mark lesson complete"}</span></button>
     <div class="row" style="margin-top:12px;justify-content:space-between">
       ${i>0?`<button class="btn sm" data-lesson="${id}:${i-1}">← Lesson ${i}</button>`:"<span></span>"}
@@ -3171,7 +3172,7 @@ async function openLesson(id,i){
     <button class="check ${isDone?"done":""}" data-complete-day="${id}:${i}"><span class="box"></span><span>${isDone?"Day complete ✓":"Mark Day "+(i+1)+" complete"}</span></button>
     <div class="row" style="margin-top:12px;justify-content:space-between">
       ${i>0?`<button class="btn sm" data-plan-day="${id}:${i-1}">← Day ${i}</button>`:"<span></span>"}
-      <button class="btn sm" data-lesson-journal="${id}:${i}">✎ Journal</button>
+      <button class="btn sm" data-share="plan:${id}:${i}">📤 Share</button><button class="btn sm" data-lesson-journal="${id}:${i}">✎ Journal</button>
       ${!last?`<button class="btn sm" data-plan-day="${id}:${i+1}">Day ${i+2} →</button>`:"<span></span>"}
     </div></div>`;
 }
@@ -5370,6 +5371,70 @@ async function warmAllLessons(btn){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-warm-lessons]");if(b){e.preventDefault();warmAllLessons(b)}});
 </script>
 <script>
+/* ---------- Share a devotional or theology reading ---------- */
+function shareDoc(kind){
+  const L=x=>Array.isArray(x)?x:[];const from=(S.name||"").trim();
+  if(kind==="devo"){const d=S.devos&&S.devos[todayKey()];if(!d)return null;
+    return {k:"Devotional",title:d.title,sub:new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"}),scrip:{t:d.scripture,r:`${d.ref} · ${d.tr||tr().abbr}`},
+      blocks:[{p:L(d.body)},{h:"Live it today",p:d.application},{h:"Reflect",p:d.reflect}],prayer:d.prayer,from}}
+  if(kind==="topic"){let r=null;try{r=JSON.parse($("#topicResult").dataset.json||"null")}catch(e){}if(!r)return null;
+    return {k:"Theology",title:r.topic,scrip:null,blocks:[{p:r.summary},{p:r.explanation},
+      L(r.key_scriptures).length?{h:"Key scriptures",items:r.key_scriptures.map(x=>({b:x.ref,t:x.text,n:x.note}))}:null,
+      L(r.perspectives).length?{h:"How traditions see it",items:r.perspectives.map(x=>({b:x.tradition,n:x.view}))}:null,
+      r.history?{h:"Through church history",p:r.history}:null,
+      L(r.misconceptions).length?{h:"Common misunderstandings",items:r.misconceptions.map(m=>({n:"✕ "+m}))}:null,
+      {h:"Why it matters",p:r.application},L(r.questions).length?{h:"Reflect",q:r.questions}:null].filter(Boolean),from}}
+  if(kind.startsWith("course:")){const [,id,i]=kind.split(":"),c=COURSES.find(x=>x.id===id),ls=(courseCache[id]||{})[i];if(!c||!ls)return null;
+    return {k:"Theology lesson",title:c.lessons[i],sub:`${c.title} · Lesson ${+i+1} of ${c.lessons.length}`,scrip:null,blocks:[ls.objective?{p:ls.objective}:null,{p:ls.teaching},
+      L(ls.key_terms).length?{h:"Key terms",items:ls.key_terms.map(k=>({b:k.term,n:k.def}))}:null,
+      L(ls.scriptures).length?{h:"Scripture",items:ls.scriptures.map(k=>({b:k.ref,t:k.text,n:k.note}))}:null,
+      L(ls.views).length?{h:"Views Christians hold",items:ls.views.map(v=>({b:v.view,n:(v.held_by?"Held by: "+v.held_by+". ":"")+v.summary}))}:null,
+      ls.history?{h:"In church history",p:ls.history}:null,ls.application?{h:"Why it matters",p:ls.application}:null,ls.summary?{h:"Takeaway",p:ls.summary}:null].filter(Boolean),from}}
+  if(kind.startsWith("plan:")){const [,id,i]=kind.split(":"),p=plans().find(x=>x.id===id),ls=(lessonCache[id]||{})[i];if(!p||!ls)return null;const o=p.outline[i];
+    return {k:"Bible study",title:o.title,sub:`${p.title} · Day ${+i+1} · ${o.ref}`,scrip:ls.key_text&&ls.key_text.text?{t:ls.key_text.text,r:`${ls.key_text.ref} · ${ls.tr||tr().abbr}`}:null,
+      blocks:[{p:ls.teaching},ls.insight?{h:"Carry this with you",p:ls.insight}:null,L(ls.questions).length?{h:"Study questions",q:ls.questions}:null,ls.action?{h:"Live it today",p:ls.action}:null].filter(Boolean),prayer:ls.prayer,from}}
+  return null;
+}
+function shareText(d){
+  const out=[`${d.k}: ${d.title}`];if(d.sub)out.push(d.sub);if(d.scrip&&d.scrip.t)out.push(`\n“${d.scrip.t}”\n— ${d.scrip.r}`);
+  (d.blocks||[]).forEach(b=>{if(b.h)out.push(`\n${b.h.toUpperCase()}`);if(b.p)out.push((Array.isArray(b.p)?b.p:[b.p]).join("\n\n"));
+    if(b.items)b.items.forEach(i=>out.push(`• ${[i.b,i.t?`“${i.t}”`:"",i.n].filter(Boolean).join(" — ")}`));if(b.q)b.q.forEach((q,k)=>out.push(`${k+1}. ${q}`))});
+  if(d.prayer)out.push(`\nPRAYER\n${d.prayer}`);out.push(`\nShared from Daily Bread 📖 ${location.origin}`);return out.join("\n");
+}
+let shareCur=null;
+function shareSheet(kind){
+  const d=shareDoc(kind);if(!d)return toast("Open the reading first, then share it");shareCur=d;
+  openSheet(`<div style="font-size:36px">📤</div><div class="plan-title" style="font-size:25px;margin:4px 0">Share “${esc(d.title)}”</div>
+   <p class="muted" style="font-size:14px;line-height:1.5;margin-bottom:10px">Send this ${esc(d.k.toLowerCase())} to a friend, your family or your small group.</p>
+   <button class="opt-row" data-share-do="link"><b>🔗 Send a link</b><small>Opens a beautiful reading page. Anyone can read it, with no app or sign-in needed.</small></button>
+   <button class="opt-row" data-share-do="text"><b>💬 Send the full text</b><small>The whole reading as a message, for texts, WhatsApp or email</small></button>
+   ${d.scrip&&d.scrip.t?`<button class="opt-row" data-share-do="pic"><b>🖼 Share the verse as a picture</b><small>${esc(d.scrip.r)}</small></button>`:""}
+   <button class="opt-row" data-share-do="copy"><b>⧉ Copy the text</b><small>Paste it anywhere</small></button>`);
+}
+async function shareSend(text,url,title){
+  try{if(navigator.share){await navigator.share(url?{title,text,url}:{title,text});return true}}catch(e){if(e&&e.name==="AbortError")return true}
+  try{await navigator.clipboard.writeText(url?`${text}\n${url}`:text);toast(url?"Link copied — paste it in a message":"Copied — paste it in a message");return true}catch(e){toast("Couldn't share — try Copy");return false}
+}
+async function shareDo(how,btn){
+  const d=shareCur;if(!d)return;
+  if(how==="text")return shareSend(shareText(d),null,d.title);
+  if(how==="copy"){try{await navigator.clipboard.writeText(shareText(d));toast("Copied ✓")}catch(e){toast("Couldn't copy")}return}
+  if(how==="pic"){const s=d.scrip.r.split(" · ")[0];closeSheet();return typeof versePicSheet==="function"?versePicSheet(s,d.scrip.t):toast("Pictures aren't available here")}
+  if(how==="link"){
+    if(!d.id){btn.querySelector("small").textContent="Making your link…";
+      try{const r=await fetch("/api/share",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json();if(!r.ok||!j.id)throw 0;d.id=j.id}
+      catch(e){btn.querySelector("small").textContent="Couldn't make a link (no internet?). Try “Send the full text”.";return}}
+    const url=`${location.origin}/share.html?id=${d.id}`;btn.querySelector("small").textContent=url;
+    markActive();S.shares=(S.shares||0)+1;save();
+    return shareSend(`${d.k}: ${d.title}${d.from?` — shared by ${d.from}`:""}`,url,d.title);
+  }
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-share]");if(s){e.preventDefault();return shareSheet(s.dataset.share)}
+  const h=e.target.closest("[data-share-do]");if(h){e.preventDefault();return shareDo(h.dataset.shareDo,h)}
+});
+</script>
+<script>
 /* ---------- Progress tab + achievement ribbons ----------
    Every kind of progress has levels. Reaching a level earns a ribbon (bronze → silver → gold → emerald →
    sapphire → ruby → amethyst → diamond). New ribbons are celebrated the moment they're earned. */
@@ -5383,7 +5448,7 @@ function rbData(){
   const raw={ch:g.ch||0,days:g.activeDays||0,streak:g.best||0,devos:g.devos||0,amens:g.amens||0,lessons:g.lessons||0,courses:g.coursesDone||0,
     planDays:(g.studyDays||0)+(g.planDone||0),plans:g.plansDone||0,walk:g.walk||0,trivia:(g.trivia||0),marks:g.marks||0,
     memory:(S.memory||[]).filter(m=>(m.lvl||0)>=3).length,notes,books:bd.length,answered:(S.prayers||[]).filter(p=>p.ans).length,
-    quiet:Math.round(S.quietMin||0),sermons:(S.sermons||[]).length,saved:(S.savedVerses||[]).length,
+    quiet:Math.round(S.quietMin||0),shares:S.shares||0,sermons:(S.sermons||[]).length,saved:(S.savedVerses||[]).length,
     explore:(S.savedPeople||[]).length+(S.savedPlaces||[]).length+(S.savedTopics||[]).length,
     gospels:has(BK_GOSPELS)?1:0,torah:has(BK_TORAH)?1:0,psalms:bd.includes(18)?1:0,proverbs:bd.includes(19)?1:0,paul:has(BK_PAUL)?1:0,
     nt:bd.filter(i=>i>=39).length===27?1:0,ot:bd.filter(i=>i<39).length===39?1:0,bible:bd.length===66?1:0};
@@ -5412,7 +5477,8 @@ const RIBBONS=[
  ["notes","Journaler","📝","journal entries & notes",[1,10,25,50,100,250],"fun"],
  ["sermons","Faithful Listener","⛪","sermons noted",[1,5,12,26,52,104],"fun"],
  ["saved","Treasure Keeper","⭐","verses saved",[1,10,25,50,100],"fun"],
- ["explore","Explorer","🧭","people, places & topics saved",[1,5,15,30,60],"fun"]];
+ ["explore","Explorer","🧭","people, places & topics saved",[1,5,15,30,60],"fun"],
+ ["shares","Good News Sharer","📤","readings shared",[1,5,10,25,50,100],"fun"]];
 const RB_SPECIAL=[["gospels","The Gospels","✝️","Read all of Matthew, Mark, Luke and John"],["torah","The Law","📜","Read all five books of Moses"],["psalms","Psalmist","🎵","Read all 150 Psalms"],["proverbs","Wisdom Seeker","🦉","Read all 31 chapters of Proverbs"],["paul","Paul's Letters","✉️","Read all 13 of Paul's letters"],["nt","New Testament","🕊️","Read the whole New Testament"],["ot","Old Testament","🏺","Read the whole Old Testament"],["bible","Whole Bible","👑","Read the entire Bible, cover to cover"]];
 const RB_GROUPS={read:"📖 Reading",habit:"🌅 Faithfulness",prayer:"🙏 Prayer",study:"🎓 Study",fun:"⭐ Keeping & exploring"};
 const RANKS=[[0,"Seeker"],[3,"Believer"],[8,"Disciple"],[15,"Faithful Servant"],[25,"Steward"],[40,"Shepherd"],[60,"Elder"],[85,"Pillar of Faith"],[115,"Saint in Training"],[150,"Crown of Life"]];

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Bread · A reading for you</title>
+<meta name="description" content="Someone shared a Bible reading with you from Daily Bread.">
+<meta property="og:title" content="A reading for you · Daily Bread">
+<meta property="og:description" content="Someone shared a devotional or Bible lesson with you. Tap to read it.">
+<meta property="og:image" content="/icons/icon-512.png">
+<meta name="theme-color" content="#fff7ec">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  :root{--ink:#1b2430;--muted:#5b6573;--gold:#d98a2b;--red:#d9572b;--teal:#0f8f8a;--paper:#fffdf8;--line:#ecdfca}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(120% 60% at 0% 0%,#ffe2b5 0%,transparent 55%),radial-gradient(90% 60% at 100% 100%,#bfe9e5 0%,transparent 55%),linear-gradient(170deg,#fff7ec,#eef8f7);background-attachment:fixed;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:22px 16px 60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:16px}
+  .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+  .brand span{color:var(--gold)}
+  .card{background:var(--paper);border-radius:24px;padding:26px 22px;box-shadow:0 20px 50px -24px rgba(40,50,60,.35);animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .from{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .kind{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+  h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .scrip{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:21px;font-style:italic;line-height:1.5;padding:18px 20px;border-radius:18px;margin:16px 0 20px;
+    background:linear-gradient(135deg,#fff1da,#fdf8ee);border-left:4px solid var(--gold)}
+  .scrip .ref{display:block;font-style:normal;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:700;color:var(--gold);margin-top:8px;letter-spacing:.04em}
+  h2{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .item{padding:12px 14px;border-radius:14px;background:#f8f4ec;margin-bottom:8px}
+  .item b{display:block}
+  .item .t{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-style:italic;margin:2px 0}
+  .item .n{color:var(--muted);font-size:15px}
+  ol{padding-left:22px;margin:0 0 10px}li{margin-bottom:6px}
+  .prayer{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-style:italic;font-size:19px;line-height:1.6;text-align:center;padding:18px;border-radius:18px;background:linear-gradient(135deg,#e7f6f4,#f5fbfa)}
+  .cta{margin-top:22px;text-align:center;padding:24px 18px;border-radius:24px;background:#fff;box-shadow:0 20px 50px -24px rgba(40,50,60,.3)}
+  .cta h3{margin:0 0 6px;font-size:20px}
+  .cta p{color:var(--muted);font-size:15px}
+  .btn{display:inline-block;padding:14px 24px;border-radius:15px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#e8a33d,#d9572b);box-shadow:0 10px 22px -10px rgba(217,87,43,.7)}
+  .msg{text-align:center;padding:60px 10px;color:var(--muted)}
+  .spin{width:40px;height:40px;margin:0 auto 14px;border-radius:50%;border:4px solid #f0d9b5;border-top-color:var(--red);animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/icons/icon-192.png" alt="">Daily <span>Bread</span></div>
+  <div id="out"><div class="msg"><div class="spin"></div>Opening the reading…</div></div>
+</div>
+<script>
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const paras=a=>(Array.isArray(a)?a:String(a||"").split(/\n\n+/)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+function render(d){
+  document.title=`${d.title} · Daily Bread`;
+  const blocks=(d.blocks||[]).map(b=>{
+    let h=b.h?`<h2>${esc(b.h)}</h2>`:"";
+    if(b.p)h+=paras(b.p);
+    if(b.items)h+=b.items.map(i=>`<div class="item">${i.b?`<b>${esc(i.b)}</b>`:""}${i.t?`<div class="t">“${esc(i.t)}”</div>`:""}${i.n?`<div class="n">${esc(i.n)}</div>`:""}</div>`).join("");
+    if(b.q)h+=`<ol>${b.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`;
+    return h}).join("");
+  document.getElementById("out").innerHTML=`<div class="card">
+    ${d.from?`<div class="from">🙏 ${esc(d.from)} shared this with you</div>`:""}
+    <div class="kind">${esc(d.k||"Reading")}</div>
+    <h1>${esc(d.title)}</h1>${d.sub?`<div class="sub">${esc(d.sub)}</div>`:""}
+    ${d.scrip&&d.scrip.t?`<div class="scrip">“${esc(d.scrip.t)}”<span class="ref">${esc(d.scrip.r||"")}</span></div>`:""}
+    ${blocks}
+    ${d.prayer?`<h2>Prayer</h2><div class="prayer">${esc(d.prayer)}</div>`:""}
+  </div>
+  <div class="cta"><h3>Read the Bible with Daily Bread</h3><p>Daily devotionals, theology lessons, study plans and more. It's free.</p><a class="btn" href="/">Open Daily Bread</a></div>`;
+}
+(async()=>{
+  const id=new URLSearchParams(location.search).get("id")||"";
+  const out=document.getElementById("out");
+  try{const r=await fetch("/api/share?id="+encodeURIComponent(id));if(!r.ok)throw r.status;render(await r.json())}
+  catch(e){out.innerHTML=`<div class="card msg">This reading couldn't be found. The link may be incomplete.<br><br><a class="btn" href="/">Open Daily Bread</a></div>`}
+})();
+</script>
+</body>
+</html>
