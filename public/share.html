@@ -10,6 +10,8 @@
 <meta property="og:image" content="/icons/icon-512.png">
 <meta name="theme-color" content="#fff7ec">
 <link rel="icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
   :root{--ink:#1b2430;--muted:#5b6573;--gold:#d98a2b;--red:#d9572b;--teal:#0f8f8a;--paper:#fffdf8;--line:#ecdfca}
   *{box-sizing:border-box}
@@ -40,6 +42,8 @@
   .cta h3{margin:0 0 6px;font-size:20px}
   .cta p{color:var(--muted);font-size:15px}
   .btn{display:inline-block;padding:14px 24px;border-radius:15px;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#e8a33d,#d9572b);box-shadow:0 10px 22px -10px rgba(217,87,43,.7)}
+  .steps{text-align:left;margin:14px auto 0;max-width:340px;padding:14px 16px;border-radius:16px;background:#f8f4ec;font-size:15px}
+  .steps ol{margin:6px 0 0;padding-left:20px}
   .msg{text-align:center;padding:60px 10px;color:var(--muted)}
   .spin{width:40px;height:40px;margin:0 auto 14px;border-radius:50%;border:4px solid #f0d9b5;border-top-color:var(--red);animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -69,8 +73,19 @@ function render(d){
     ${blocks}
     ${d.prayer?`<h2>Prayer</h2><div class="prayer">${esc(d.prayer)}</div>`:""}
   </div>
-  <div class="cta"><h3>Read the Bible with Daily Bread</h3><p>Daily devotionals, theology lessons, study plans and more. It's free.</p><a class="btn" href="/">Open Daily Bread</a></div>`;
+  <div class="cta"><img src="/icons/icon-192.png" alt="" style="width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)"><h3>Get the Daily Bread app</h3><p>Free daily devotionals, Bible reading plans, theology lessons, trivia and more, on your iPhone or Android.</p>
+    <a class="btn" href="/?get=app" id="getApp">📲 Download the app</a><div id="steps" class="steps" hidden></div><p style="margin-top:12px"><a href="/" style="color:#0f8f8a;font-weight:700">Or open it in your browser</a></p></div>`;
+  setupInstall();
 }
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+function setupInstall(){const b=document.getElementById("getApp"),st=document.getElementById("steps");if(!b)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  b.onclick=async e=>{
+    if(deferred){e.preventDefault();deferred.prompt();const c=await deferred.userChoice.catch(()=>null);deferred=null;if(c&&c.outcome==="accepted")b.textContent="✓ Installed! Find it on your home screen";return}
+    if(ios){e.preventDefault();st.hidden=false;st.innerHTML=/CriOS|FxiOS/.test(navigator.userAgent)?`<b>Open this page in Safari</b>, then:<ol><li>Tap the <b>Share</b> button ⬆️</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>`:`<ol><li>Tap the <b>Share</b> button ⬆️ at the bottom of Safari</li><li>Scroll and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Daily Bread is now on your home screen!</li></ol>`;return}
+  };
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 (async()=>{
   const id=new URLSearchParams(location.search).get("id")||"";
   const out=document.getElementById("out");

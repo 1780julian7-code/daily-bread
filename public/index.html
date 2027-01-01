@@ -2342,6 +2342,7 @@ nav.tabs button{position:relative}
     <div class="card">
       <div class="label"><span class="dot"></span>Settings</div>
       <div id="acctBox"></div>
+      <button class="btn gold" data-invite-app style="width:100%;margin:0 0 14px">📲 Invite friends to Daily Bread</button>
       <div class="field"><label>Your first name</label><input type="text" id="setName" placeholder="Optional"><div class="tiny" style="margin-top:6px">Your name personalizes your greetings and helps the Daily Bread team see who's part of the community, so we can keep making the app better.</div></div>
       <button class="btn adm-show" data-admin-open style="width:100%;margin-bottom:12px">🛡️ Admin dashboard</button>
       <div class="field"><label>Reading plan</label><select id="setPlan"></select></div>
@@ -4110,6 +4111,7 @@ function themePicker(first){
 const APP_URL=location.origin;
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;renderInstallBanner()});
+if(/[?&]get=app/.test(location.search)&&!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){setTimeout(()=>{try{installGuide()}catch(e){}},2500);try{history.replaceState(null,"",location.pathname)}catch(e){}}
 addEventListener("appinstalled",()=>{deferredInstall=null;S.installDismissed=true;save();renderInstallBanner();toast("Daily Bread installed 🎉")});
 const isInstalled=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function deviceOS(){const u=navigator.userAgent||"";if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return "ios";if(/Android/i.test(u))return "android";return "other"}
@@ -5399,8 +5401,9 @@ function shareText(d){
   const out=[`${d.k}: ${d.title}`];if(d.sub)out.push(d.sub);if(d.scrip&&d.scrip.t)out.push(`\n“${d.scrip.t}”\n— ${d.scrip.r}`);
   (d.blocks||[]).forEach(b=>{if(b.h)out.push(`\n${b.h.toUpperCase()}`);if(b.p)out.push((Array.isArray(b.p)?b.p:[b.p]).join("\n\n"));
     if(b.items)b.items.forEach(i=>out.push(`• ${[i.b,i.t?`“${i.t}”`:"",i.n].filter(Boolean).join(" — ")}`));if(b.q)b.q.forEach((q,k)=>out.push(`${k+1}. ${q}`))});
-  if(d.prayer)out.push(`\nPRAYER\n${d.prayer}`);out.push(`\nShared from Daily Bread 📖 ${location.origin}`);return out.join("\n");
+  if(d.prayer)out.push(`\nPRAYER\n${d.prayer}`);out.push(`\nShared from Daily Bread 📖\n${appInvite()}`);return out.join("\n");
 }
+const appInvite=()=>`📲 Get the free Daily Bread app (iPhone & Android): ${location.origin}/?get=app`;
 let shareCur=null;
 function shareSheet(kind){
   const d=shareDoc(kind);if(!d)return toast("Open the reading first, then share it");shareCur=d;
@@ -5409,7 +5412,9 @@ function shareSheet(kind){
    <button class="opt-row" data-share-do="link"><b>🔗 Send a link</b><small>Opens a beautiful reading page. Anyone can read it, with no app or sign-in needed.</small></button>
    <button class="opt-row" data-share-do="text"><b>💬 Send the full text</b><small>The whole reading as a message, for texts, WhatsApp or email</small></button>
    ${d.scrip&&d.scrip.t?`<button class="opt-row" data-share-do="pic"><b>🖼 Share the verse as a picture</b><small>${esc(d.scrip.r)}</small></button>`:""}
-   <button class="opt-row" data-share-do="copy"><b>⧉ Copy the text</b><small>Paste it anywhere</small></button>`);
+   <button class="opt-row" data-share-do="copy"><b>⧉ Copy the text</b><small>Paste it anywhere</small></button>
+   <button class="opt-row" data-share-do="app"><b>📲 Invite them to the app</b><small>Send a link to download Daily Bread for free</small></button>
+   <div class="tiny" style="margin-top:6px">Every share also includes a link to download Daily Bread.</div>`);
 }
 async function shareSend(text,url,title){
   try{if(navigator.share){await navigator.share(url?{title,text,url}:{title,text});return true}}catch(e){if(e&&e.name==="AbortError")return true}
@@ -5418,6 +5423,7 @@ async function shareSend(text,url,title){
 async function shareDo(how,btn){
   const d=shareCur;if(!d)return;
   if(how==="text")return shareSend(shareText(d),null,d.title);
+  if(how==="app")return inviteApp();
   if(how==="copy"){try{await navigator.clipboard.writeText(shareText(d));toast("Copied ✓")}catch(e){toast("Couldn't copy")}return}
   if(how==="pic"){const s=d.scrip.r.split(" · ")[0];closeSheet();return typeof versePicSheet==="function"?versePicSheet(s,d.scrip.t):toast("Pictures aren't available here")}
   if(how==="link"){
@@ -5426,10 +5432,13 @@ async function shareDo(how,btn){
       catch(e){btn.querySelector("small").textContent="Couldn't make a link (no internet?). Try “Send the full text”.";return}}
     const url=`${location.origin}/share.html?id=${d.id}`;btn.querySelector("small").textContent=url;
     markActive();S.shares=(S.shares||0)+1;save();
-    return shareSend(`${d.k}: ${d.title}${d.from?` — shared by ${d.from}`:""}`,url,d.title);
+    return shareSend(`${d.k}: ${d.title}${d.from?` — shared by ${d.from}`:""}\n\nRead it here: ${url}\n\n${appInvite()}`,null,d.title);
   }
 }
+function inviteApp(){const who=(S.name||"").trim();markActive();S.shares=(S.shares||0)+1;save();
+  return shareSend(`${who?who+" invited you to":"Try"} Daily Bread 📖 — daily devotionals, Bible reading plans, theology lessons, trivia and more. It's free!\n\n${appInvite()}`,null,"Daily Bread")}
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-invite-app]")){e.preventDefault();return inviteApp()}
   const s=e.target.closest("[data-share]");if(s){e.preventDefault();return shareSheet(s.dataset.share)}
   const h=e.target.closest("[data-share-do]");if(h){e.preventDefault();return shareDo(h.dataset.shareDo,h)}
 });
