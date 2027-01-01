@@ -2063,6 +2063,7 @@ nav.tabs button{position:relative}
 .rb-pop .rb-ok{position:relative;width:100%;padding:14px;font-size:16px}
 .rb-see{position:relative;background:none;border:0;color:#0f8f8a;font-weight:700;font-size:14px;padding:10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.rb-rays,.rb-hero-badge,.rb-cell.got .rbn{animation:none!important}}
+.upd-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;padding:12px 18px;border:0;border-radius:99px;font:700 14px -apple-system,sans-serif;color:#fff;background:linear-gradient(135deg,#e8a33d,#d9572b);box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -5373,6 +5374,13 @@ async function warmAllLessons(btn){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-warm-lessons]");if(b){e.preventDefault();warmAllLessons(b)}});
 </script>
 <script>
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{
+  if(!e.data||e.data.type!=="updated"||window.__dbUpd)return;window.__dbUpd=1;
+  if(performance.now()<20000&&!document.querySelector("#sheet.on,#dbGate"))location.reload();
+  else{const b=document.createElement("button");b.className="upd-bar";b.textContent="✨ New version ready — tap to update";b.onclick=()=>location.reload();document.body.appendChild(b)}
+});
+</script>
+<script>
 /* ---------- Share a devotional or theology reading ---------- */
 function shareDoc(kind){
   const L=x=>Array.isArray(x)?x:[];const from=(S.name||"").trim();
@@ -5410,36 +5418,43 @@ function shareSheet(kind){
   openSheet(`<div style="font-size:36px">📤</div><div class="plan-title" style="font-size:25px;margin:4px 0">Share “${esc(d.title)}”</div>
    <p class="muted" style="font-size:14px;line-height:1.5;margin-bottom:10px">Send this ${esc(d.k.toLowerCase())} to a friend, your family or your small group.</p>
    <button class="opt-row" data-share-do="link"><b>🔗 Send a link</b><small>Opens a beautiful reading page. Anyone can read it, with no app or sign-in needed.</small></button>
-   <button class="opt-row" data-share-do="text"><b>💬 Send the full text</b><small>The whole reading as a message, for texts, WhatsApp or email</small></button>
+   <button class="opt-row" data-share-do="text"><b>💬 Send the full text</b><small>The whole reading as a message, with a link to open it</small></button>
    ${d.scrip&&d.scrip.t?`<button class="opt-row" data-share-do="pic"><b>🖼 Share the verse as a picture</b><small>${esc(d.scrip.r)}</small></button>`:""}
    <button class="opt-row" data-share-do="copy"><b>⧉ Copy the text</b><small>Paste it anywhere</small></button>
    <button class="opt-row" data-share-do="app"><b>📲 Invite them to the app</b><small>Send a link to download Daily Bread for free</small></button>
-   <div class="tiny" style="margin-top:6px">Every share also includes a link to download Daily Bread.</div>`);
+   <div class="tiny" style="margin-top:6px">Every share includes a link to this reading and a link to download Daily Bread.</div>`);
 }
 async function shareSend(text,url,title){
   if(url)text=`${text}\n${url}`;
   try{if(navigator.share){await navigator.share({text});return true}}catch(e){if(e&&e.name==="AbortError")return true}
   try{await navigator.clipboard.writeText(text);toast(url?"Link copied — paste it in a message":"Copied — paste it in a message");return true}catch(e){toast("Couldn't share — try Copy");return false}
 }
+async function readingLink(d){
+  if(!d.id){try{const r=await fetch("/api/share",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json();if(r.ok&&j.id)d.id=j.id}catch(e){}}
+  return d.id?`${location.origin}/share.html?id=${d.id}`:"";
+}
 async function shareDo(how,btn){
   const d=shareCur;if(!d)return;
-  if(how==="text")return shareSend(shareText(d),null,d.title);
-  if(how==="app")return inviteApp();
-  if(how==="copy"){try{await navigator.clipboard.writeText(shareText(d));toast("Copied ✓")}catch(e){toast("Couldn't copy")}return}
+  if(how==="text"||how==="copy"){const small=btn&&btn.querySelector("small"),was=small&&small.textContent;if(small)small.textContent="Adding the link to the reading…";
+    const url=await readingLink(d);if(small)small.textContent=was;
+    const txt=url?shareText(d).replace(/^(📖 [^\n]*)\n/,`$1\nRead it here 👉 ${url}\n`):shareText(d);
+    if(url){markActive();S.shares=(S.shares||0)+1;save()}
+    if(how==="copy"){try{await navigator.clipboard.writeText(txt);toast("Copied ✓ (with the link to the reading)")}catch(e){toast("Couldn't copy")}return}
+    return shareSend(txt,null,d.title)}
+  if(how==="app"){const url=await readingLink(d);return inviteApp(url?`\n\n📖 Start with this ${d.k.toLowerCase()}: ${url}`:"")}
   if(how==="pic"){const s=d.scrip.r.split(" · ")[0];closeSheet();return typeof versePicSheet==="function"?versePicSheet(s,d.scrip.t):toast("Pictures aren't available here")}
   if(how==="link"){
-    if(!d.id){btn.querySelector("small").textContent="Making your link…";
-      try{const r=await fetch("/api/share",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json();if(!r.ok||!j.id)throw 0;d.id=j.id}
-      catch(e){btn.querySelector("small").textContent="Couldn't make a link (no internet?). Try “Send the full text”.";return}}
-    const url=`${location.origin}/share.html?id=${d.id}`;btn.querySelector("small").textContent=url;
+    btn.querySelector("small").textContent="Making your link…";
+    const url=await readingLink(d);if(!url){btn.querySelector("small").textContent="Couldn't make a link (no internet?). Try “Send the full text”.";return}
+    btn.querySelector("small").textContent=url;
     markActive();S.shares=(S.shares||0)+1;save();
     return shareSend(`📖 ${d.k}: ${d.title}\nRead it here 👉 ${url}\n\n${appInvite()}`,null,d.title);
   }
 }
-function inviteApp(){const who=(S.name||"").trim();markActive();S.shares=(S.shares||0)+1;save();
-  return shareSend(`${who?who+" invited you to":"Try"} Daily Bread 📖 — daily devotionals, Bible reading plans, theology lessons, trivia and more. It's free!\n\n${appInvite()}`,null,"Daily Bread")}
+function inviteApp(extra){const who=(S.name||"").trim();markActive();S.shares=(S.shares||0)+1;save();
+  return shareSend(`${who?who+" invited you to":"Try"} Daily Bread 📖 — daily devotionals, Bible reading plans, theology lessons, trivia and more. It's free!\n\n${appInvite()}${typeof extra==="string"?extra:""}`,null,"Daily Bread")}
 document.addEventListener("click",e=>{
-  if(e.target.closest("[data-invite-app]")){e.preventDefault();return inviteApp()}
+  if(e.target.closest("[data-invite-app]")){e.preventDefault();return inviteApp("")}
   const s=e.target.closest("[data-share]");if(s){e.preventDefault();return shareSheet(s.dataset.share)}
   const h=e.target.closest("[data-share-do]");if(h){e.preventDefault();return shareDo(h.dataset.shareDo,h)}
 });
